@@ -1,0 +1,10 @@
+{
+  "_comment": "Fill in once full-text review is complete for a round. Identification/screening numbers are computed automatically from archive.json + decisions.json + state.json. Leave null until known: the website then shows a dash, never an invented number.",
+  "search_through": null,
+  "other_sources": null,
+  "full_text_excluded_total": null,
+  "full_text_exclusion_reasons": [],
+  "included_trials": null,
+  "included_patients": null,
+  "subgroups": []
+}

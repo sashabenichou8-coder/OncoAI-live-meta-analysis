@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The OncoAI Times</title>
+<style>
+  :root {
+    --paper: #FDFDFB;
+    --ink: #121212;
+    --ink-soft: #55524A;
+    --rule: #121212;
+    --hair: #D9D6CC;
+    --tag-pubmed: #4A4A4A;
+    --tag-embase: #2C4E6E;
+    --tag-new: #B32424;
+    --tag-included: #1F6F43;
+    --tag-excluded: #8A2E2E;
+    --link: #326891;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sans { font-family: Helvetica, Arial, sans-serif; }
+
+  .page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 22px 24px 90px;
+  }
+
+  .utility-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .account-status { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: normal; }
+  .account-status button {
+    font-family: Helvetica, Arial, sans-serif; font-size: 11px; background: none;
+    border: 1px solid var(--ink-soft); padding: 3px 9px; cursor: pointer; color: var(--ink);
+  }
+  .account-dot { width: 7px; height: 7px; border-radius: 50%; background: #B0AC9C; display: inline-block; }
+  .account-dot.connected { background: var(--tag-included); }
+
+  .masthead { text-align: center; padding: 20px 0 8px; }
+  .masthead h1 {
+    margin: 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 700;
+    font-size: clamp(40px, 6.4vw, 72px); letter-spacing: -0.01em;
+  }
+  .masthead .motto { font-style: italic; font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; }
+
+  .dateline-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.03em;
+    text-transform: uppercase; color: var(--ink); padding: 10px 0 6px;
+    flex-wrap: wrap; gap: 4px 16px;
+  }
+  @media (max-width: 600px) {
+    #editionDate { display: none; }
+    .utility-bar { flex-wrap: wrap; gap: 6px; }
+    .prisma-row, .prisma-substage { flex-direction: column; }
+    .prisma-caption { flex-direction: column; gap: 4px; }
+  }
+
+  .rule-thick { border: none; border-top: 3px solid var(--rule); margin: 0 0 2px; }
+  .rule-thin  { border: none; border-top: 1px solid var(--rule); margin: 0 0 16px; }
+
+  .glance { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0; margin-bottom: 24px; }
+  .glance-label { font-family: Helvetica, Arial, sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+  .glance-row { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .glance-row div { text-align: center; border-right: 1px solid var(--hair); }
+  .glance-row div:last-child { border-right: none; }
+  .glance-row .num { display: block; font-family: Georgia, serif; font-weight: 700; font-size: 22px; }
+  .glance-row .lbl { display: block; font-family: Helvetica, Arial, sans-serif; font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-top: 3px; }
+
+  .tabs { display: flex; gap: 22px; margin-bottom: 4px; font-family: Helvetica, Arial, sans-serif; flex-wrap: wrap; }
+  .tab {
+    background: none; border: none; border-bottom: 2px solid transparent; padding: 6px 0;
+    font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer;
+  }
+  .tab.active { color: var(--ink); border-bottom-color: var(--tag-new); font-weight: 700; }
+
+  .columns { columns: 2; column-gap: 34px; margin-top: 14px; }
+  @media (max-width: 720px) { .columns { columns: 1; } }
+
+  .story { break-inside: avoid; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--hair); }
+  .story.decided-included { border-left: 3px solid var(--tag-included); padding-left: 12px; }
+  .story.decided-excluded { border-left: 3px solid var(--tag-excluded); padding-left: 12px; opacity: 0.75; }
+
+  .kicker-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+  .kicker { font-family: Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .kicker.pubmed { color: var(--tag-pubmed); }
+  .kicker.embase { color: var(--tag-embase); }
+  .kicker .new-flag { color: #fff; background: var(--tag-new); padding: 1px 6px; margin-left: 6px; border-radius: 2px; font-size: 9.5px; }
+  .decision-badge {
+    font-family: Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; color: #fff;
+  }
+  .decision-badge.included { background: var(--tag-included); }
+  .decision-badge.excluded { background: var(--tag-excluded); }
+
+  .story h2 { font-size: 20px; line-height: 1.28; margin: 0 0 6px; font-weight: 700; }
+  .byline { font-family: Helvetica, Arial, sans-serif; font-size: 11.5px; color: var(--ink-soft); margin-bottom: 9px; }
+  .byline em { font-style: italic; }
+
+  .abstract {
+    font-size: 14.5px; line-height: 1.58; color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .abstract.expanded { display: block; -webkit-line-clamp: unset; }
+
+  .story-meta { margin-top: 8px; font-family: Helvetica, Arial, sans-serif; font-size: 10.5px; color: var(--ink-soft); font-style: italic; }
+
+  .story-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    font-family: Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em;
+    text-transform: uppercase; padding: 6px 14px; border: 1.5px solid var(--ink); background: var(--paper);
+    color: var(--ink); cursor: pointer;
+  }
+  .btn.include:hover { background: var(--tag-included); border-color: var(--tag-included); color: #fff; }
+  .btn.exclude:hover { background: var(--tag-excluded); border-color: var(--tag-excluded); color: #fff; }
+  .btn.active.include { background: var(--tag-included); border-color: var(--tag-included); color: #fff; }
+  .btn.active.exclude { background: var(--tag-excluded); border-color: var(--tag-excluded); color: #fff; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .link-btn { background: none; border: none; padding: 0; color: var(--ink-soft); cursor: pointer; font-family: Helvetica, Arial, sans-serif; font-size: 11.5px; }
+  .link-btn:hover { text-decoration: underline; }
+  a.link-btn { color: var(--link); }
+
+  .columns:has(> .empty-state) { columns: 1; }
+  .empty-state { break-inside: avoid; text-align: center; padding: 60px 20px; font-style: italic; color: var(--ink-soft); border: 1px dashed var(--hair); }
+
+  .archive-week {
+    font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-soft); margin: 26px 0 4px; padding-top: 12px; border-top: 1px solid var(--ink);
+  }
+
+  footer {
+    margin-top: 44px; padding-top: 16px; border-top: 3px solid var(--rule); font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px; color: var(--ink-soft); text-align: center; line-height: 1.6;
+  }
+
+  .settings-overlay {
+    position: fixed; inset: 0; background: rgba(18,18,18,0.5); display: none;
+    align-items: flex-start; justify-content: center; padding-top: 8vh; z-index: 50;
+  }
+  .settings-overlay.open { display: flex; }
+  .settings-panel { background: var(--paper); border: 1px solid var(--ink); max-width: 460px; width: 90%; padding: 24px; font-family: Helvetica, Arial, sans-serif; }
+  .settings-panel h3 { font-family: Georgia, serif; margin-top: 0; }
+  .settings-panel label { display: block; font-size: 12px; margin: 14px 0 4px; font-weight: 700; }
+  .settings-panel input { width: 100%; padding: 8px; font-family: Helvetica, Arial, sans-serif; font-size: 13px; border: 1px solid var(--hair); box-sizing: border-box; }
+  .settings-panel p { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+  .settings-panel .actions { margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end; }
+  .settings-panel .actions button { font-family: Helvetica, Arial, sans-serif; font-size: 12px; padding: 7px 14px; cursor: pointer; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper);
+    padding: 10px 18px; font-family: Helvetica, Arial, sans-serif; font-size: 12.5px; z-index: 60; display: none;
+  }
+
+  /* ---------- PRISMA diagram ---------- */
+  .prisma-wrap { font-family: Helvetica, Arial, sans-serif; padding: 10px 0 30px; }
+  .prisma-caption {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px;
+  }
+  .prisma-caption h2 { font-family: Georgia, serif; font-size: 22px; margin: 0; }
+  .prisma-caption .subrange { font-size: 12px; color: var(--ink-soft); font-style: italic; }
+  .prisma-stage-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft); margin: 22px 0 8px;
+  }
+  .prisma-row { display: flex; gap: 18px; align-items: stretch; }
+  .prisma-box {
+    border: 1.5px solid var(--ink); padding: 14px 18px; font-size: 13px; line-height: 1.5; flex: 1;
+  }
+  .prisma-box .big { font-size: 17px; font-weight: 700; }
+  .prisma-box.id-box { background: #EAF5EF; }
+  .prisma-box.excl-box { background: #FBEAEA; font-size: 12px; }
+  .prisma-box.incl-box { background: var(--ink); color: var(--paper); }
+  .prisma-box.incl-box .big { font-size: 19px; }
+  .prisma-box.manual-box { background: #FFF6E8; }
+  .prisma-arrow-down { text-align: center; font-size: 18px; color: var(--ink-soft); margin: 4px 0; }
+  .prisma-note {
+    font-size: 11.5px; color: var(--ink-soft); font-style: italic; margin-top: 6px; line-height: 1.5;
+  }
+  .prisma-substage { display: flex; gap: 18px; margin-top: 14px; }
+  .prisma-substage .prisma-box { text-align: center; }
+  @media (max-width: 600px) {
+    .glance-row { grid-template-columns: repeat(3, 1fr); row-gap: 12px; }
+    .glance-row div:nth-child(3) { border-right: none; }
+    .glance-row .num { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="utility-bar">
+    <span id="topLeftDate"></span>
+    <div class="account-status">
+      <span class="account-dot" id="accountDot"></span>
+      <span id="accountLabel">Not connected</span>
+      <button id="settingsBtn">Screening access</button>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <h1>The OncoAI Times</h1>
+    <div class="motto">&ldquo;All the Algorithms Fit to Screen&rdquo;</div>
+  </div>
+
+  <div class="dateline-row">
+    <span id="editionTag">Weekly Science Edition</span>
+    <span id="editionDate"></span>
+    <span>Living Review &middot; AI in Oncology</span>
+  </div>
+  <hr class="rule-thick">
+  <hr class="rule-thin">
+
+  <div class="glance">
+    <div class="glance-label">At a Glance</div>
+    <div class="glance-row">
+      <div><span class="num" id="tickerIncluded">&mdash;</span><span class="lbl">Trials Included</span></div>
+      <div><span class="num" id="tickerPatients">&mdash;</span><span class="lbl">Patients Pooled</span></div>
+      <div><span class="num" id="tickerPending">0</span><span class="lbl">Pending Screening</span></div>
+      <div><span class="num" id="tickerScreened">0</span><span class="lbl">Screened This Round</span></div>
+      <div><span class="num" id="tickerLastRun">&mdash;</span><span class="lbl">Last Updated</span></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="new">To Screen</button>
+    <button class="tab" data-tab="included">Eligible for Full Text</button>
+    <button class="tab" data-tab="excluded">Excluded</button>
+    <button class="tab" data-tab="archive">Archive</button>
+    <button class="tab" data-tab="prisma">PRISMA</button>
+  </div>
+  <div class="dateline-row" style="border:none; padding-top:0;">
+    <span id="sourceCounts" class="sans" style="text-transform:none; letter-spacing:normal;"></span>
+  </div>
+
+  <div id="newView"><div class="columns" id="newColumns"></div></div>
+  <div id="includedView" style="display:none;"><div class="columns" id="includedColumns"></div></div>
+  <div id="excludedView" style="display:none;"><div class="columns" id="excludedColumns"></div></div>
+  <div id="archiveView" style="display:none;"><div id="archiveList"></div></div>
+  <div id="prismaView" style="display:none;"><div id="prismaContent"></div></div>
+
+  <footer>
+    <strong>The OncoAI Times</strong> is the screening front page of <a href="../index.html" style="color:inherit;">OncoAI Live</a>, a living systematic review and meta-analysis.<br>
+    Sources: PubMed (automated, weekly via GitHub Action) and EMBASE (manually submitted, deduplicated). Randomized controlled trials of artificial-intelligence interventions in oncology.<br>
+    Include/Exclude decisions are shared with the whole team and stored directly in the GitHub repository (<code>living-search/data/decisions.json</code>) for a full audit trail.
+  </footer>
+</div>
+
+<div class="settings-overlay" id="settingsOverlay">
+  <div class="settings-panel">
+    <h3>Screening access</h3>
+    <p>
+      Include/Exclude decisions are shared with your whole team by writing them
+      directly to the GitHub repository. To do that from your browser, you need
+      a GitHub <strong>personal access token</strong> with write access to this repo.
+      It's stored only in your own browser (localStorage) and sent only to
+      <code>api.github.com</code> &mdash; never anywhere else.
+    </p>
+    <p>
+      Create one at GitHub &rarr; Settings &rarr; Developer settings &rarr;
+      Personal access tokens &rarr; Fine-grained tokens &rarr; Repository access:
+      only this repo &rarr; Permissions: <strong>Contents: Read and write</strong>.
+    </p>
+    <label for="nameInput">Your name (shown next to your decisions)</label>
+    <input type="text" id="nameInput" placeholder="e.g. Dr Martin">
+    <label for="tokenInput">GitHub personal access token</label>
+    <input type="password" id="tokenInput" placeholder="github_pat_...">
+    <div class="actions">
+      <button class="link-btn" id="settingsCancel">Cancel</button>
+      <button class="btn" id="settingsSave" style="text-transform:none; letter-spacing:normal;">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  // >>> EDIT THESE TWO LINES to match your GitHub account and repository name <<<
+  const GITHUB_OWNER = 'YOUR-GITHUB-ACCOUNT';
+  const GITHUB_REPO = 'OncoAI-live-meta-analysis';
+  const GITHUB_BRANCH = 'main';
+  const DECISIONS_PATH = 'living-search/data/decisions.json';
+
+  const els = {
+    topLeftDate: document.getElementById('topLeftDate'),
+    editionDate: document.getElementById('editionDate'),
+    tickerPending: document.getElementById('tickerPending'),
+    tickerScreened: document.getElementById('tickerScreened'),
+    tickerLastRun: document.getElementById('tickerLastRun'),
+    sourceCounts: document.getElementById('sourceCounts'),
+    newColumns: document.getElementById('newColumns'),
+    includedColumns: document.getElementById('includedColumns'),
+    excludedColumns: document.getElementById('excludedColumns'),
+    archiveList: document.getElementById('archiveList'),
+    newView: document.getElementById('newView'),
+    includedView: document.getElementById('includedView'),
+    excludedView: document.getElementById('excludedView'),
+    archiveView: document.getElementById('archiveView'),
+    prismaView: document.getElementById('prismaView'),
+    prismaContent: document.getElementById('prismaContent'),
+    accountDot: document.getElementById('accountDot'),
+    accountLabel: document.getElementById('accountLabel'),
+    settingsBtn: document.getElementById('settingsBtn'),
+    settingsOverlay: document.getElementById('settingsOverlay'),
+    settingsCancel: document.getElementById('settingsCancel'),
+    settingsSave: document.getElementById('settingsSave'),
+    nameInput: document.getElementById('nameInput'),
+    tokenInput: document.getElementById('tokenInput'),
+    toast: document.getElementById('toast'),
+  };
+
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  els.topLeftDate.textContent = dateStr;
+  els.editionDate.textContent = dateStr;
+
+  function safeGet(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function safeSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function getAuth() {
+    return { name: safeGet('oncoai_times_name', ''), token: safeGet('oncoai_times_token', '') };
+  }
+  function refreshAccountUI() {
+    const { name, token } = getAuth();
+    if (token) {
+      els.accountDot.classList.add('connected');
+      els.accountLabel.textContent = name ? `Connected as ${name}` : 'Connected';
+    } else {
+      els.accountDot.classList.remove('connected');
+      els.accountLabel.textContent = 'Not connected';
+    }
+  }
+  refreshAccountUI();
+
+  els.settingsBtn.addEventListener('click', () => {
+    const { name, token } = getAuth();
+    els.nameInput.value = name || '';
+    els.tokenInput.value = token || '';
+    els.settingsOverlay.classList.add('open');
+  });
+  els.settingsCancel.addEventListener('click', () => els.settingsOverlay.classList.remove('open'));
+  els.settingsSave.addEventListener('click', () => {
+    safeSet('oncoai_times_name', els.nameInput.value.trim());
+    safeSet('oncoai_times_token', els.tokenInput.value.trim());
+    refreshAccountUI();
+    els.settingsOverlay.classList.remove('open');
+    showToast('Screening access saved on this device.');
+  });
+
+  let toastTimer;
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { els.toast.style.display = 'none'; }, 3200);
+  }
+
+  function recordKey(r) {
+    return r.pmid ? ('pmid:' + r.pmid) : (r.doi ? ('doi:' + r.doi.toLowerCase()) : ('title:' + (r.title || '').toLowerCase()));
+  }
+
+  async function fetchJSON(path) {
+    try {
+      const res = await fetch(path, { cache: 'no-store' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  }
+
+  function b64EncodeUnicode(str) {
+    return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (m, p1) => String.fromCharCode('0x' + p1)));
+  }
+  function b64DecodeUnicode(str) {
+    return decodeURIComponent(atob(str).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+  }
+
+  async function githubGetDecisions(token) {
+    const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DECISIONS_PATH}?ref=${GITHUB_BRANCH}`;
+    const res = await fetch(url, { headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github+json' } });
+    if (!res.ok) throw new Error(`GitHub read failed (${res.status})`);
+    const data = await res.json();
+    const content = data.content ? b64DecodeUnicode(data.content.replace(/\n/g, '')) : '{}';
+    return { decisions: JSON.parse(content || '{}'), sha: data.sha };
+  }
+
+  async function githubSaveDecisions(token, decisions, sha, message) {
+    const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DECISIONS_PATH}`;
+    const body = {
+      message,
+      content: b64EncodeUnicode(JSON.stringify(decisions, null, 2)),
+      sha,
+      branch: GITHUB_BRANCH,
+    };
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`GitHub write failed (${res.status}): ${errText}`);
+    }
+    return res.json();
+  }
+
+  async function setDecision(key, decision) {
+    const { name, token } = getAuth();
+    if (!token) {
+      els.settingsOverlay.classList.add('open');
+      showToast('Add your GitHub access token first to save a decision.');
+      return false;
+    }
+    try {
+      const { decisions, sha } = await githubGetDecisions(token);
+      decisions[key] = { decision, by: name || 'Unknown', date: new Date().toISOString().slice(0, 10) };
+      await githubSaveDecisions(token, decisions, sha, `${decision}: ${key} (by ${name || 'unknown'})`);
+      state.decisions = decisions;
+      showToast(`Saved: marked as ${decision}.`);
+      render();
+      return true;
+    } catch (e) {
+      console.error(e);
+      showToast('Could not save — check your access token, or ask a maintainer.');
+      return false;
+    }
+  }
+
+  const readIds = new Set(safeGet('oncoai_times_read_ids', []));
+  const state = { newHits: [], archive: [], decisions: {}, lastRun: null };
+
+  function esc(v) {
+    return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function storyCard(r, opts) {
+    opts = opts || {};
+    const key = recordKey(r);
+    const decisionEntry = state.decisions[key];
+    const decision = decisionEntry ? decisionEntry.decision : null;
+    const decisionLabel = decision === 'included' ? 'Eligible for full text' : decision === 'excluded' ? 'Excluded' : null;
+    const isUnread = !readIds.has(key) && !decision;
+    const kickerClass = r.source === 'Embase' ? 'embase' : 'pubmed';
+    const sourceLabel = r.source === 'Embase' ? 'EMBASE' : 'PUBMED';
+
+    const div = document.createElement('div');
+    div.className = 'story' + (decision ? ` decided-${decision}` : '');
+    div.innerHTML = `
+      <div class="kicker-row">
+        <span class="kicker ${kickerClass}">${sourceLabel}${isUnread ? '<span class="new-flag">NEW</span>' : ''}</span>
+        ${decision ? `<span class="decision-badge ${decision}">${decisionLabel}</span>` : ''}
+      </div>
+      <h2>${esc(r.title || 'Untitled record')}</h2>
+      <div class="byline">By ${esc(r.authors || 'Unknown authors')} &middot; <em>${esc(r.journal || '')}</em>${r.pubdate ? (', ' + esc(r.pubdate)) : ''}</div>
+      <div class="abstract">${esc(r.abstract || 'No abstract available.')}</div>
+      <div class="story-actions">
+        <button class="link-btn" data-action="toggle">Read full abstract</button>
+        ${/^https?:\/\//.test(r.url || '') ? `<a class="link-btn" href="${esc(r.url)}" target="_blank" rel="noopener">Open source &rarr;</a>` : ''}
+        ${!opts.readOnly ? `
+          <button class="btn include${decision === 'included' ? ' active' : ''}" data-action="include">Eligible for full text</button>
+          <button class="btn exclude${decision === 'excluded' ? ' active' : ''}" data-action="exclude">Exclude</button>
+        ` : ''}
+      </div>
+      ${decisionEntry ? `<div class="story-meta">Marked ${decisionLabel} by ${esc(decisionEntry.by)} on ${esc(decisionEntry.date)}</div>` : ''}
+    `;
+    div.querySelector('[data-action="toggle"]').addEventListener('click', (e) => {
+      const abs = div.querySelector('.abstract');
+      abs.classList.toggle('expanded');
+      e.target.textContent = abs.classList.contains('expanded') ? 'Show less' : 'Read full abstract';
+    });
+    const incBtn = div.querySelector('[data-action="include"]');
+    const excBtn = div.querySelector('[data-action="exclude"]');
+    if (incBtn) incBtn.addEventListener('click', async () => {
+      incBtn.disabled = true; excBtn.disabled = true;
+      const ok = await setDecision(key, 'included');
+      if (!ok) { incBtn.disabled = false; excBtn.disabled = false; }
+    });
+    if (excBtn) excBtn.addEventListener('click', async () => {
+      incBtn.disabled = true; excBtn.disabled = true;
+      const ok = await setDecision(key, 'excluded');
+      if (!ok) { incBtn.disabled = false; excBtn.disabled = false; }
+    });
+    return div;
+  }
+
+  function renderEmpty(container, message) {
+    const div = document.createElement('div');
+    div.className = 'empty-state';
+    div.textContent = message;
+    container.appendChild(div);
+  }
+
+  function groupByWeek(records) {
+    const groups = {};
+    for (const r of records) {
+      const wk = r.date_added || 'unknown date';
+      groups[wk] = groups[wk] || [];
+      groups[wk].push(r);
+    }
+    return groups;
+  }
+
+  function render() {
+    const allCandidates = state.newHits;
+    const decided = key => state.decisions[key];
+
+    const undecided = allCandidates.filter(r => !decided(recordKey(r)));
+    const included = allCandidates.filter(r => decided(recordKey(r)) && decided(recordKey(r)).decision === 'included');
+    const excluded = allCandidates.filter(r => decided(recordKey(r)) && decided(recordKey(r)).decision === 'excluded');
+
+    els.tickerPending.textContent = undecided.length;
+    els.tickerScreened.textContent = included.length + excluded.length;
+    els.tickerLastRun.textContent = state.lastRun ? String(state.lastRun).slice(0, 10) : '—';
+
+    const pubmedCount = state.archive.filter(r => r.source === 'PubMed').length;
+    const embaseCount = state.archive.filter(r => r.source === 'Embase').length;
+    els.sourceCounts.textContent = `PubMed: ${pubmedCount} in archive · Embase: ${embaseCount} in archive`;
+
+    els.newColumns.innerHTML = '';
+    if (undecided.length === 0) {
+      renderEmpty(els.newColumns, 'No unscreened candidates right now. New PubMed hits appear here automatically every Monday; EMBASE hits appear once submitted.');
+    } else {
+      undecided.forEach(r => els.newColumns.appendChild(storyCard(r)));
+    }
+
+    els.includedColumns.innerHTML = '';
+    if (included.length === 0) {
+      renderEmpty(els.includedColumns, 'No trials marked eligible for full text yet.');
+    } else {
+      included.forEach(r => els.includedColumns.appendChild(storyCard(r)));
+    }
+
+    els.excludedColumns.innerHTML = '';
+    if (excluded.length === 0) {
+      renderEmpty(els.excludedColumns, 'No trials excluded yet.');
+    } else {
+      excluded.forEach(r => els.excludedColumns.appendChild(storyCard(r)));
+    }
+
+    els.archiveList.innerHTML = '';
+    if (state.archive.length === 0) {
+      renderEmpty(els.archiveList, 'The archive is empty so far.');
+    } else {
+      const groups = groupByWeek(state.archive);
+      const weeks = Object.keys(groups).sort().reverse();
+      for (const wk of weeks) {
+        const label = document.createElement('div');
+        label.className = 'archive-week';
+        label.textContent = `Added on ${wk} (${groups[wk].length})`;
+        els.archiveList.appendChild(label);
+        const cols = document.createElement('div');
+        cols.className = 'columns';
+        groups[wk].forEach(r => cols.appendChild(storyCard(r, { readOnly: true })));
+        els.archiveList.appendChild(cols);
+      }
+    }
+  }
+
+  function renderPrisma() {
+    const identified = state.totalIdentified;
+    const uniqueScreened = state.archive.length;
+    const duplicatesRemoved = identified !== null ? Math.max(0, identified - uniqueScreened) : null;
+
+    const excludedCount = Object.values(state.decisions).filter(d => d.decision === 'excluded').length;
+    const eligibleCount = Object.values(state.decisions).filter(d => d.decision === 'included').length;
+
+    const mp = state.manualPrisma;
+
+    let html = `
+      <div class="prisma-wrap">
+        <div class="prisma-caption">
+          <h2>PRISMA flow diagram</h2>
+          <span class="subrange">Study selection — living update, auto-computed where possible</span>
+        </div>
+
+        <div class="prisma-stage-label">Identification</div>
+        <div class="prisma-row">
+          <div class="prisma-box id-box">
+            <div class="big">${identified !== null ? identified.toLocaleString() : '—'}</div>
+            Records identified<br>PubMed + Embase (cumulative, all searches to date)
+          </div>
+        </div>
+        <div class="prisma-note">
+          ${identified === null
+            ? 'Not available yet — run any search/import workflow at least once after this update to start tracking.'
+            : 'Cumulative across every PubMed search (baseline, weekly runs and backfills) and every Embase import. Counted with duplicates, by design — see below.'}
+        </div>
+
+        <div class="prisma-arrow-down">&darr;</div>
+        <div class="prisma-row">
+          <div class="prisma-box excl-box">
+            <span class="big">${duplicatesRemoved !== null ? duplicatesRemoved.toLocaleString() : '—'}</span> duplicates removed
+          </div>
+        </div>
+
+        <div class="prisma-stage-label">Screening</div>
+        <div class="prisma-arrow-down">&darr;</div>
+        <div class="prisma-row">
+          <div class="prisma-box id-box">
+            <div class="big">${uniqueScreened.toLocaleString()}</div>
+            Unique records screened
+          </div>
+        </div>
+        <div class="prisma-arrow-down">&darr;</div>
+        <div class="prisma-row">
+          <div class="prisma-box excl-box">
+            <span class="big">${excludedCount.toLocaleString()}</span> excluded on title/abstract
+          </div>
+        </div>
+
+        <div class="prisma-stage-label">Eligibility (manual — full-text review)</div>
+        <div class="prisma-arrow-down">&darr;</div>
+        <div class="prisma-row">
+          <div class="prisma-box id-box">
+            <div class="big">${eligibleCount.toLocaleString()}</div>
+            Marked "Eligible for full text" &mdash; awaiting/undergoing full-text assessment
+          </div>
+        </div>
+    `;
+
+    if (mp) {
+      html += `
+        <div class="prisma-arrow-down">&darr;</div>
+        <div class="prisma-row">
+          <div class="prisma-box excl-box">
+            Excluded — full text (n=${esc(mp.full_text_excluded_total ?? '—')})<br>
+            ${(mp.full_text_exclusion_reasons || []).map(r => `${esc(r.label)} (n=${esc(r.n ?? '—')})`).join('<br>')}
+          </div>
+        </div>
+
+        <div class="prisma-stage-label">Inclusion</div>
+        <div class="prisma-arrow-down">&darr;</div>
+        <div class="prisma-row">
+          <div class="prisma-box incl-box">
+            <div class="big">${typeof mp.included_trials === 'number' ? 'n = ' + mp.included_trials.toLocaleString('en-US') + ' randomized trial' + (mp.included_trials === 1 ? '' : 's') : 'n = —'}</div>
+            ${typeof mp.included_patients === 'number' ? mp.included_patients.toLocaleString('en-US') + ' patients' : 'patients: —'}
+          </div>
+        </div>
+        ${Array.isArray(mp.subgroups) && mp.subgroups.length ? `
+        <div class="prisma-substage">
+          ${mp.subgroups.map(sg => `
+            <div class="prisma-box">
+              <div class="big">${esc(sg.trials ?? '—')} trials</div>
+              ${esc(sg.label || '')}<br>${(sg.outcomes || []).map(esc).join(' &middot; ')}
+            </div>
+          `).join('')}
+        </div>` : ''}
+        <div class="prisma-note">Eligibility and Inclusion numbers are entered manually in
+          <code>living-search/data/manual_prisma_stats.json</code> once full-text review is complete for this round —
+          that judgment isn't something the Include/Exclude screening step captures.</div>
+      `;
+    } else {
+      html += `
+        <div class="prisma-note" style="margin-top:14px;">
+          Eligibility (full-text) and Inclusion figures aren't set yet for this round.
+          Add <code>living-search/data/manual_prisma_stats.json</code> once full-text review is complete
+          (see README for the expected format) to show them here.
+        </div>
+      `;
+    }
+
+    html += `</div>`;
+    els.prismaContent.innerHTML = html;
+  }
+
+  async function init() {
+    const [newHits, archive, stateFile, decisionsFile, manualPrisma] = await Promise.all([
+      fetchJSON('./data/new_hits.json'),
+      fetchJSON('./data/archive.json'),
+      fetchJSON('./data/state.json'),
+      fetchJSON('./data/decisions.json'),
+      fetchJSON('./data/manual_prisma_stats.json'),
+    ]);
+    state.newHits = newHits || [];
+    state.archive = archive || [];
+    state.lastRun = stateFile && stateFile.last_run ? stateFile.last_run : null;
+    state.totalIdentified = stateFile && typeof stateFile.total_records_identified === 'number'
+      ? stateFile.total_records_identified : null;
+    state.decisions = decisionsFile || {};
+    state.manualPrisma = manualPrisma || null;
+    const mp0 = state.manualPrisma || {};
+    document.getElementById('tickerIncluded').textContent =
+      typeof mp0.included_trials === 'number' ? mp0.included_trials.toLocaleString('en-US') : '—';
+    document.getElementById('tickerPatients').textContent =
+      typeof mp0.included_patients === 'number' ? mp0.included_patients.toLocaleString('en-US') : '—';
+    render();
+    renderPrisma();
+  }
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const which = tab.dataset.tab;
+      els.newView.style.display = which === 'new' ? 'block' : 'none';
+      els.includedView.style.display = which === 'included' ? 'block' : 'none';
+      els.excludedView.style.display = which === 'excluded' ? 'block' : 'none';
+      els.archiveView.style.display = which === 'archive' ? 'block' : 'none';
+      els.prismaView.style.display = which === 'prisma' ? 'block' : 'none';
+    });
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>

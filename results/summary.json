@@ -1,0 +1,78 @@
+{
+  "generated": "2026-12-01",
+  "model": "Random-effects (REML), metafor",
+  "comparisons": {
+    "assist": {
+      "label": "AI-assisted care vs standard care",
+      "trials": 41,
+      "patients": 70088,
+      "endpoints": {
+        "DET": {
+          "label": "Detection rate (cancer or precancerous lesion)",
+          "measure": "RR",
+          "k": 41,
+          "pooled": {
+            "k": 41,
+            "patients": 70088,
+            "est": 1.19,
+            "lo": 1.14,
+            "hi": 1.24,
+            "p": "<0.001",
+            "i2": 65.8,
+            "tau2": 0.0093
+          },
+          "by_domain": {
+            "precancerous colorectal lesions (colonoscopy)": {
+              "k": 35,
+              "patients": 32479,
+              "est": 1.16,
+              "lo": 1.12,
+              "hi": 1.21,
+              "p": "<0.001",
+              "i2": 58.4,
+              "tau2": 0.0064
+            },
+            "screening and early detection": {
+              "k": 4,
+              "patients": 36963,
+              "est": 1.6,
+              "lo": 1.12,
+              "hi": 2.3,
+              "p": "0.010",
+              "i2": 87.3,
+              "tau2": 0.101
+            },
+            "diagnosis and staging": {
+              "k": 2,
+              "patients": 646,
+              "est": 1.31,
+              "lo": 1.12,
+              "hi": 1.54,
+              "p": "<0.001",
+              "i2": 0,
+              "tau2": 0
+            }
+          }
+        }
+      }
+    },
+    "replace": {
+      "label": "AI replacing a human step vs standard workflow",
+      "trials": 1,
+      "patients": 1261,
+      "endpoints": {
+        "DET": {
+          "label": "Detection rate (cancer or precancerous lesion)",
+          "measure": "RR",
+          "k": 1,
+          "pooled": null,
+          "by_domain": {
+            "precancerous colorectal lesions (colonoscopy)": {
+              "k": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

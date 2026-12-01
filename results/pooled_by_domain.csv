@@ -1,0 +1,5 @@
+"Comparison","Endpoint","Domain","k","Pooled","p","I2"
+"assist","DET","Precancerous colorectal lesions (colonoscopy)",35,"1.16 [1.12, 1.21]","<0.001",58.4
+"assist","DET","Screening & early detection",4,"1.60 [1.12, 2.30]","0.010",87.3
+"assist","DET","Diagnosis & staging",2,"1.31 [1.12, 1.54]","<0.001",0
+"replace","DET","Precancerous colorectal lesions (colonoscopy)",1,NA,NA,NA

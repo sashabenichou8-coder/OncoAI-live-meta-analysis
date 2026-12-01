@@ -1,0 +1,21 @@
+{
+  "assist": {
+    "domains": {
+      "all": ["DET"],
+      "precancerous colorectal lesions (colonoscopy)": ["DET"],
+      "screening and early detection": ["DET"],
+      "diagnosis and staging": ["DET"]
+    },
+    "subgroups": {
+      "Tumortype": ["DET"],
+      "Publication_period": ["DET"]
+    }
+  },
+  "replace": {
+    "domains": {
+      "all": ["DET"],
+      "precancerous colorectal lesions (colonoscopy)": ["DET"]
+    },
+    "subgroups": []
+  }
+}

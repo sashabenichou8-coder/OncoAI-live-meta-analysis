@@ -1,0 +1,1147 @@
+{
+"snapshot_date": "2026-12-01",
+"stage": "Preliminary evidence map: title/abstract screening by AI agents, PubMed only; not yet verified by human reviewers or full text.",
+"prisma": {
+"identified": 1899,
+"duplicates_removed": 587,
+"screened": 1312,
+"excluded": 1157,
+"excluded_reasons": [
+{
+"label": "Not RCT / protocol",
+"n": 719
+},
+{
+"label": "AI not the randomized intervention",
+"n": 271
+},
+{
+"label": "Secondary/post-hoc analysis",
+"n": 120
+},
+{
+"label": "Non-clinical (simulation/reader study without patients)",
+"n": 43
+},
+{
+"label": "Other",
+"n": 4
+}
+],
+"uncertain": 45,
+"included": 110,
+"sources": [
+{
+"label": "PubMed, main search (RCT publication type)",
+"n": 1427
+},
+{
+"label": "PubMed, complementary search (randomized in title/abstract, not yet tagged RCT)",
+"n": 472
+}
+],
+"fulltext_assessed": null
+},
+"trials": [
+{
+"pmid": "41805548",
+"year": 2026,
+"title": "A Telemedicine App for Nonrigid Facial Rehabilitation Training Enhanced by Efficient Fully Convolutional Neural Network With Residual Network (EffiFCNN-ResNet) to Improve Accessibility for Patients With Nasopharyngeal Carcinoma Cancer: Randomized Controlled Trial.",
+"author": "Wu",
+"journal": "JMIR Mhealth Uhealth",
+"theme": "Patient-facing tools (LLM, chatbots, apps)",
+"domain": "supportive care and follow-up",
+"comparison": "replace"
+},
+{
+"pmid": "41689094",
+"year": 2026,
+"title": "A fine-tuned large language model chatbot for multi-scenario radiology cancer care: randomized controlled trial on interaction optimization, emotional support, and provider burnout reduction.",
+"author": "Liu",
+"journal": "J Transl Med",
+"theme": "Patient-facing tools (LLM, chatbots, apps)",
+"domain": "supportive care and follow-up",
+"comparison": "assist"
+},
+{
+"pmid": "41539978",
+"year": 2026,
+"title": "AI-Enhanced Versus Clinician-Guided Expressive Writing for Improving Psychological Well-Being in Cancer Survivors: A Randomized Controlled Trial.",
+"author": "Yang",
+"journal": "Psychooncology",
+"theme": "Patient-facing tools (LLM, chatbots, apps)",
+"domain": "supportive care and follow-up",
+"comparison": "replace"
+},
+{
+"pmid": "42172520",
+"year": 2026,
+"title": "AI-assisted versus conventional ultrasound-guided PECS II block: A randomized study in mastectomy patients.",
+"author": "Yazar",
+"journal": "Agri",
+"theme": "Procedural guidance (surgery, anaesthesia)",
+"domain": "supportive care and follow-up",
+"comparison": "assist"
+},
+{
+"pmid": "41876649",
+"year": 2026,
+"title": "AI-based chest X-ray prioritization in the lung cancer diagnostic pathway: the LungIMPACT randomized controlled trial.",
+"author": "Woznitza",
+"journal": "Nat Med",
+"theme": "Imaging (breast, lung)",
+"domain": "diagnosis and staging",
+"comparison": "assist"
+},
+{
+"pmid": "41087293",
+"year": 2026,
+"title": "Artificial Intelligence 3D Augmented Reality-guided Robotic Prostatectomy Versus Cognitive MRI Intervention: Results of the Prospective Randomized RIDERS Trial.",
+"author": "Porpiglia",
+"journal": "Eur Urol",
+"theme": "Procedural guidance (surgery, anaesthesia)",
+"domain": "systemic therapy and decision support",
+"comparison": "assist"
+},
+{
+"pmid": "41848489",
+"year": 2026,
+"title": "Artificial Intelligence-Assisted Lung Nodule Evaluation on Low-Dose Chest CT in Asymptomatic Individuals: A Prospective Randomized Controlled Trial.",
+"author": "Hwang",
+"journal": "AJR Am J Roentgenol",
+"theme": "Imaging (breast, lung)",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "41922731",
+"year": 2026,
+"title": "Artificial intelligence assisted colorectal lesion detection in private practices a randomized controlled study.",
+"author": "Lux",
+"journal": "NPJ digital medicine",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "42462747",
+"year": 2026,
+"title": "Artificial intelligence-assisted detection and optical differentiation of colorectal lesions in Lynch syndrome surveillance (CADLY2): a multicentre, open-label, randomised controlled superiority trial.",
+"author": "Hüneburg",
+"journal": "Lancet Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41306099",
+"year": 2026,
+"title": "Clinical Efficacy of Real-Time Artificial Intelligence-Assisted Colonoscopy in Colorectal Polyp Detection: A Prospective Multicenter Randomized Controlled Trial.",
+"author": "Jeon",
+"journal": "Gut Liver",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41984482",
+"year": 2026,
+"title": "Computer-Assisted Colonoscopy in High-Adenoma Detection Rate Settings in a High-Risk Population: A Randomized Clinical Trial.",
+"author": "Hsu",
+"journal": "JAMA Netw Open",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "42365851",
+"year": 2026,
+"title": "Computer-aided detection in surveillance colonoscopy: a population-based randomized trial.",
+"author": "Codesido-Prado",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41548723",
+"year": 2026,
+"title": "Computer-aided polyp detection multicenter international randomized controlled study with a focus on community clinics: Geriatric Assessment-Driven Intervention clinical trial.",
+"author": "Leggett",
+"journal": "Gastrointest Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41935575",
+"year": 2026,
+"title": "Computer-assisted adenoma detection colonoscopy with an ENDO-AID artificial intelligence system and Endocuff- versus Endocuff-assisted colonoscopy: A randomized controlled trial.",
+"author": "Gimeno-García",
+"journal": "Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "42331035",
+"year": 2026,
+"title": "Computer-assisted versus standard colonoscopy for adenoma detection in a population-based colorectal cancer screening program: a randomized clinical trial.",
+"author": "Davila-Piñón",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41801173",
+"year": 2026,
+"title": "Effect of a Computer-Aided Device for Detecting Gastric Neoplasms: A Multicenter, Randomized Controlled Trial.",
+"author": "Dong",
+"journal": "Gastroenterology",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "41854124",
+"year": 2026,
+"title": "Efficacy of an artificial intelligence system for lesion detection and characterization (CADe and CADx) during colonoscopy following positive faecal immunochemical test in a colorectal cancer screening programme: A randomized clinical trial.",
+"author": "Robles de la Osa",
+"journal": "Colorectal Dis",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "40789324",
+"year": 2026,
+"title": "Efficacy of artificial intelligence for adenoma detection in water exchange colonoscopy: a two-center randomized controlled trial.",
+"author": "Cheng",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "42838765",
+"year": 2026,
+"title": "Efficacy of artificial intelligence in detecting precancerous lesions among a colorectal cancer screening population undergoing surveillance colonoscopies in Italy: a randomized control trial (GENIAL-CO Follow-Up study).",
+"author": "Spada",
+"journal": "Dig Liver Dis",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41563802",
+"year": 2026,
+"title": "Impact of Artificial Intelligence for Detection of Precancerous Colonic Lesions in a Fecal Immunochemical Blood Test-Based Organized Screening Program in Italy: A Randomized Control Trial.",
+"author": "Spada",
+"journal": "United European Gastroenterol J",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "42250891",
+"year": 2026,
+"title": "Impact of Availability of Computer-Aided Detection Devices on Adenoma Detection During Colonoscopy: A Cluster Randomized Study.",
+"author": "Dominitz",
+"journal": "Gastroenterology",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41866135",
+"year": 2026,
+"title": "Impact of Computer-Aided Detection on Endoscopist's Gaze-Shift Distance During Colonoscopy: a Randomized Controlled Trial (With Video).",
+"author": "Ito",
+"journal": "J Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41022225",
+"year": 2026,
+"title": "Impact of artificial intelligence-assisted colonoscopy on gastroenterology fellow performance: a pragmatic randomized controlled trial.",
+"author": "Chang",
+"journal": "Gastrointest Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41620232",
+"year": 2026,
+"title": "Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study: a randomised, controlled, non-inferiority, single-blinded, population-based, screening-accuracy trial.",
+"author": "Gommers",
+"journal": "Lancet",
+"theme": "Imaging (breast, lung)",
+"domain": "screening and early detection",
+"comparison": "replace"
+},
+{
+"pmid": "41943654",
+"year": 2026,
+"title": "Linked color imaging versus artificial intelligence-assisted linked color imaging for neoplasia detection in the colorectum: a randomized trial in Brazil.",
+"author": "Santos",
+"journal": "Clinical endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "42185305",
+"year": 2026,
+"title": "Machine learning model-guided selective use of temporary diverting ileostomy in rectal cancer surgery: a randomized controlled trial.",
+"author": "Shao",
+"journal": "Nat Commun",
+"theme": "Risk prediction / clinical decision support",
+"domain": "systemic therapy and decision support",
+"comparison": "assist"
+},
+{
+"pmid": "41287376",
+"year": 2026,
+"title": "Man Plus Machine: A Randomized Control Trial of Artificial Intelligence Including the Impact of Adjunctive Polyp Detection Techniques.",
+"author": "Schauer",
+"journal": "J Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "40293139",
+"year": 2026,
+"title": "No Effect of Computer-Aided Diagnosis on Colonoscopic Adenoma Detection in a Large Pragmatic Multicenter Randomized Study.",
+"author": "Zimmermann-Fraedrich",
+"journal": "Am J Gastroenterol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "40812472",
+"year": 2026,
+"title": "Real-time Use of Computer-aided Diagnosis in the Optical Diagnosis of Gastric Neoplasia: A Multicenter Randomized Controlled Trial.",
+"author": "Higuchi",
+"journal": "Clin Gastroenterol Hepatol",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "diagnosis and staging",
+"comparison": "assist"
+},
+{
+"pmid": "42744673",
+"year": 2026,
+"title": "The yield of artificial intelligence (GI genius) in Lynch syndrome -A randomized tandem-colonoscopy trial.",
+"author": "Ido",
+"journal": "Dig Liver Dis",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41973864",
+"year": 2026,
+"title": "Web-Based Personalized Machine Learning Recommendations to Enhance Shared Decision-Making in Prostate-Specific Antigen Screening: Randomized Controlled Trial.",
+"author": "Lin",
+"journal": "JMIR Aging",
+"theme": "Risk prediction / clinical decision support",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "39814659",
+"year": 2025,
+"title": "A comprehensive RCT in screening, surveillance, and diagnostic AI-assisted colonoscopies (ACCENDO-Colo study).",
+"author": "Spada",
+"journal": "Dig Liver Dis",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "40592476",
+"year": 2025,
+"title": "A novel artificial intelligence-based system for quality monitoring during esophagogastroduodenoscopy: a multicenter randomized controlled study.",
+"author": "Chen",
+"journal": "Endoscopy",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "41449203",
+"year": 2025,
+"title": "A novel cloud-based artificial intelligence for real-time detection of colorectal neoplasia - a randomized controlled trial (EAGLE).",
+"author": "Kader",
+"journal": "NPJ digital medicine",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "39860586",
+"year": 2025,
+"title": "Artificial Intelligence for Adenoma and Polyp Detection During Screening and Surveillance Colonoscopy: A Randomized-Controlled Trial.",
+"author": "Alali",
+"journal": "Journal of clinical medicine",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "39348179",
+"year": 2025,
+"title": "Automated patient selection and care coaches to increase advance care planning for patients with cancer.",
+"author": "Gensheimer",
+"journal": "J Natl Cancer Inst",
+"theme": "Risk prediction / clinical decision support",
+"domain": "supportive care and follow-up",
+"comparison": "assist"
+},
+{
+"pmid": "41226043",
+"year": 2025,
+"title": "Clinical Evaluation of PolyDeep, A Computer-Aided Detection System: A Multicenter Randomized Tandem Colonoscopy Trial.",
+"author": "Davila-Piñón",
+"journal": "Diagnostics (Basel, Switzerland)",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "40257799",
+"year": 2025,
+"title": "Clinical Trial Notifications Triggered by Artificial Intelligence-Detected Cancer Progression: A Randomized Trial.",
+"author": "Mazor",
+"journal": "JAMA Netw Open",
+"theme": "Risk prediction / clinical decision support",
+"domain": "systemic therapy and decision support",
+"comparison": "assist"
+},
+{
+"pmid": "40611562",
+"year": 2025,
+"title": "Effect of Computer-Aided Detection During Colonoscopy on Adenoma Detection Rate in a Community Hospital Setting: Randomized Controlled Trial.",
+"author": "Yabuuchi",
+"journal": "Dig Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "40215593",
+"year": 2025,
+"title": "Effect of a ChatGPT-based digital counseling intervention on anxiety and depression in patients with cancer: A prospective, randomized trial.",
+"author": "Akdogan",
+"journal": "Eur J Cancer",
+"theme": "Patient-facing tools (LLM, chatbots, apps)",
+"domain": "supportive care and follow-up",
+"comparison": "replace"
+},
+{
+"pmid": "40897874",
+"year": 2025,
+"title": "Evaluation efficacy and accuracy of a real-time computer-aided polyp detection system during colonoscopy: a prospective, multicentric, randomized, parallel-controlled study trial.",
+"author": "Xu",
+"journal": "Surg Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41345775",
+"year": 2025,
+"title": "Quantitative ultrasound imaging for predicting response and guiding personalized neoadjuvant chemotherapy in breast cancer: randomized phase 2 clinical trial results.",
+"author": "Moore-Palhares",
+"journal": "NPJ precision oncology",
+"theme": "Risk prediction / clinical decision support",
+"domain": "systemic therapy and decision support",
+"comparison": "assist"
+},
+{
+"pmid": "39317205",
+"year": 2025,
+"title": "Randomized controlled trial of an artificial intelligence diagnostic system for the detection of esophageal squamous cell carcinoma in clinical practice.",
+"author": "Nakao",
+"journal": "Endoscopy",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "40090348",
+"year": 2025,
+"title": "Software-based versus visual assessment of the minimal ablative margin in patients with liver tumours undergoing percutaneous thermal ablation (COVER-ALL): a randomised phase 2 trial.",
+"author": "Odisio",
+"journal": "Lancet Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "replace"
+},
+{
+"pmid": "39881074",
+"year": 2025,
+"title": "Triaging mammography with artificial intelligence: an implementation study.",
+"author": "Friedewald",
+"journal": "Breast Cancer Res Treat",
+"theme": "Imaging (breast, lung)",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "41530068",
+"year": 2025,
+"title": "White light imaging versus artificial intelligence-assisted white light imaging for colorectal neoplasia detection: a randomised trial.",
+"author": "Dos Santos",
+"journal": "Rev Gastroenterol Peru",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "38749482",
+"year": 2024,
+"title": "A computer-aided detection system in the everyday setting of diagnostic, screening, and surveillance colonoscopy: an international, randomized trial.",
+"author": "Maas",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "38395537",
+"year": 2024,
+"title": "A computer-aided polyp detection system in screening and surveillance colonoscopy: an international, multicentre, randomised, tandem trial.",
+"author": "Maas",
+"journal": "Lancet Digit Health",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "39455850",
+"year": 2024,
+"title": "A prospective multicenter randomized controlled trial on artificial intelligence assisted colonoscopy for enhanced polyp detection.",
+"author": "Park",
+"journal": "Sci Rep",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "39033774",
+"year": 2024,
+"title": "An artificial intelligence-assisted system versus white light endoscopy alone for adenoma detection in individuals with Lynch syndrome (TIMELY): an international, multicentre, randomised controlled trial.",
+"author": "Ortiz",
+"journal": "Lancet Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "39533250",
+"year": 2024,
+"title": "Comparison of MRI artificial intelligence-guided cognitive fusion-targeted biopsy versus routine cognitive fusion-targeted prostate biopsy in prostate cancer diagnosis: a randomized controlled trial.",
+"author": "Deng",
+"journal": "BMC Med",
+"theme": "AI-guided diagnosis / biopsy (prostate, skin)",
+"domain": "diagnosis and staging",
+"comparison": "assist"
+},
+{
+"pmid": "38630847",
+"year": 2024,
+"title": "Deep learning assists detection of esophageal cancer and precursor lesions in a prospective, randomized controlled study.",
+"author": "Li",
+"journal": "Sci Transl Med",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "37918685",
+"year": 2024,
+"title": "Effect of Real-Time Computer-Aided Polyp Detection System (ENDO-AID) on Adenoma Detection in Endoscopists-in-Training: A Randomized Trial.",
+"author": "Lau",
+"journal": "Clin Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "37952555",
+"year": 2024,
+"title": "Effect of an artificial intelligence-assisted system on endoscopic diagnosis of superficial oesophageal squamous cell carcinoma and precancerous lesions: a multicentre, tandem, double-blind, randomised controlled trial.",
+"author": "Yuan",
+"journal": "Lancet Gastroenterol Hepatol",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "37536635",
+"year": 2024,
+"title": "Effect of artificial intelligence on novice-performed colonoscopy: a multicenter randomized controlled tandem study.",
+"author": "Yao",
+"journal": "Gastrointest Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "39329071",
+"year": 2024,
+"title": "Effectiveness of the Medical Chatbot PROSCA to Inform Patients About Prostate Cancer: Results of a Randomized Controlled Trial.",
+"author": "Baumgärtner",
+"journal": "European urology open science",
+"theme": "Patient-facing tools (LLM, chatbots, apps)",
+"domain": "supportive care and follow-up",
+"comparison": "assist"
+},
+{
+"pmid": "39281103",
+"year": 2024,
+"title": "Efficacy of a real-time intelligent quality-control system for the detection of early upper gastrointestinal neoplasms: a multicentre, single-blinded, randomised controlled trial.",
+"author": "Zhou",
+"journal": "EClinicalMedicine",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "38305278",
+"year": 2024,
+"title": "Endocuff With or Without Artificial Intelligence-Assisted Colonoscopy in Detection of Colorectal Adenoma: A Randomized Colonoscopy Trial.",
+"author": "Lui",
+"journal": "Am J Gastroenterol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "38290758",
+"year": 2024,
+"title": "Impact of AI-aided colonoscopy in clinical practice: a prospective randomised controlled trial.",
+"author": "Schöler",
+"journal": "BMJ Open Gastroenterol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "37079002",
+"year": 2024,
+"title": "Impact of an artificial intelligence-aided endoscopic diagnosis system on improving endoscopy quality for trainees in colonoscopy: Prospective, randomized, multicenter study.",
+"author": "Yamaguchi",
+"journal": "Dig Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "37963587",
+"year": 2024,
+"title": "Improvement of adenoma detection rate by two computer-aided colonic polyp detection systems in high adenoma detectors: a randomized multicenter trial.",
+"author": "Tiankanon",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "38191000",
+"year": 2024,
+"title": "Linked-color imaging with or without artificial intelligence for adenoma detection: a randomized trial.",
+"author": "Miyaguchi",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "39325575",
+"year": 2024,
+"title": "Managing Postembolization Syndrome Through a Machine Learning-Based Clinical Decision Support System: A Randomized Controlled Trial.",
+"author": "Kang",
+"journal": "Comput Inform Nurs",
+"theme": "Risk prediction / clinical decision support",
+"domain": "supportive care and follow-up",
+"comparison": "assist"
+},
+{
+"pmid": "39153491",
+"year": 2024,
+"title": "Polyp detection with colonoscopy assisted by the GI Genius artificial intelligence endoscopy module compared with standard colonoscopy in routine colonoscopy practice (COLO-DETECT): a multicentre, open-label, parallel-arm, pragmatic randomised controlled trial.",
+"author": "Seager",
+"journal": "The lancet. Gastroenterology & hepatology",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "38437999",
+"year": 2024,
+"title": "The Efficacy of Real-time Computer-aided Detection of Colonic Neoplasia in Community Practice: A Pragmatic Randomized Controlled Trial.",
+"author": "Thiruvengadam",
+"journal": "Clin Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "38235741",
+"year": 2024,
+"title": "Use of a Novel Artificial Intelligence System Leads to the Detection of Significantly Higher Number of Adenomas During Screening and Surveillance Colonoscopy: Results From a Large, Prospective, US Multicenter, Randomized Clinical Trial.",
+"author": "Desai",
+"journal": "Am J Gastroenterol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "37567976",
+"year": 2023,
+"title": "A Randomized Trial Comparing the Effectiveness of Pre-test Genetic Counseling Using an Artificial Intelligence Automated Chatbot and Traditional In-person Genetic Counseling in Women Newly Diagnosed with Breast Cancer.",
+"author": "Al-Hilli",
+"journal": "Ann Surg Oncol",
+"theme": "Patient-facing tools (LLM, chatbots, apps)",
+"domain": "systemic therapy and decision support",
+"comparison": "replace"
+},
+{
+"pmid": "38327275",
+"year": 2023,
+"title": "A computer-aided system improves the performance of endoscopists in detecting colorectal polyps: a multi-center, randomized controlled trial.",
+"author": "Zhang",
+"journal": "Frontiers in medicine",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "35852595",
+"year": 2023,
+"title": "A prospective multi-center randomized comparative trial evaluating outcomes of transrectal ultrasound (TRUS)-guided 12-core systematic biopsy, mpMRI-targeted 12-core biopsy, and artificial intelligence ultrasound of prostate (AIUSP) 6-core targeted biopsy for prostate cancer diagnosis.",
+"author": "Wang",
+"journal": "World J Urol",
+"theme": "AI-guided diagnosis / biopsy (prostate, skin)",
+"domain": "diagnosis and staging",
+"comparison": "assist"
+},
+{
+"pmid": "36749213",
+"year": 2023,
+"title": "AI Improves Nodule Detection on Chest Radiographs in a Health Screening Population: A Randomized Controlled Trial.",
+"author": "Nam",
+"journal": "Radiology",
+"theme": "Imaging (breast, lung)",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "35863686",
+"year": 2023,
+"title": "Artificial Intelligence-Assisted Colonoscopy for Colorectal Cancer Screening: A Multicenter Randomized Controlled Trial.",
+"author": "Xu",
+"journal": "Clinical gastroenterology and hepatology : the official clinical practice journal of the American Gastroenterological Association",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36686571",
+"year": 2023,
+"title": "Artificial intelligence empowers the second-observer strategy for colonoscopy: a randomized clinical trial.",
+"author": "Wang",
+"journal": "Gastroenterology report",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "replace"
+},
+{
+"pmid": "36599306",
+"year": 2023,
+"title": "Clinical Evaluation of Computer-Aided Colorectal Neoplasia Detection Using a Novel Endoscopic Artificial Intelligence: A Single-Center Randomized Controlled Trial.",
+"author": "Nakashima",
+"journal": "Digestion",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36220382",
+"year": 2023,
+"title": "Computer-aided detection, mucosal exposure device, their combination, and standard colonoscopy for adenoma detection: a randomized controlled trial.",
+"author": "Aniwan",
+"journal": "Gastrointest Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36208795",
+"year": 2023,
+"title": "Computer-assisted detection versus conventional colonoscopy for proximal colonic lesions: a multicenter, randomized, tandem-colonoscopy study.",
+"author": "Lui",
+"journal": "Gastrointest Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36606571",
+"year": 2023,
+"title": "Contrast-enhanced harmonic endoscopic ultrasound (CH-EUS) MASTER: A novel deep learning-based system in pancreatic mass diagnosis.",
+"author": "Tang",
+"journal": "Cancer Med",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "diagnosis and staging",
+"comparison": "assist"
+},
+{
+"pmid": "36754065",
+"year": 2023,
+"title": "Deep learning-based clinical decision support system for gastric neoplasms in real-time endoscopy: development and validation study.",
+"author": "Gong",
+"journal": "Endoscopy",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "37269872",
+"year": 2023,
+"title": "Effect of real-time computer-aided detection of colorectal adenoma in routine colonoscopy (COLO-GENIUS): a single-centre randomised controlled trial.",
+"author": "Karsenti",
+"journal": "Lancet Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36892545",
+"year": 2023,
+"title": "Evaluation of Computer-Aided Detection During Colonoscopy in the Community (AI-SEE): A Multicenter Randomized Clinical Trial.",
+"author": "Wei",
+"journal": "Am J Gastroenterol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36509103",
+"year": 2023,
+"title": "Evaluation of a real-time computer-aided polyp detection system during screening colonoscopy: AI-DETECT study.",
+"author": "Ahmad",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "41647953",
+"year": 2023,
+"title": "Novel artificial intelligence-enabled deep learning system to enhance adenoma detection: a prospective randomized controlled study.",
+"author": "Lachter",
+"journal": "iGIE : innovation, investigation and insights",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "37191195",
+"year": 2023,
+"title": "Prospective study of computer-aided detection of colorectal adenomas in hospitalized patients.",
+"author": "Engelke",
+"journal": "Scand J Gastroenterol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36571259",
+"year": 2023,
+"title": "Real-time use of artificial intelligence (CADEYE) in colorectal cancer surveillance of patients with Lynch syndrome-A randomized controlled pilot trial (CADLY).",
+"author": "Hüneburg",
+"journal": "United European Gastroenterol J",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "37639723",
+"year": 2023,
+"title": "Role of Artificial Intelligence in Colonoscopy Detection of Advanced Neoplasias : A Randomized Trial.",
+"author": "Mangas-Sanjuan",
+"journal": "Ann Intern Med",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36832189",
+"year": 2023,
+"title": "The Role of an Artificial Intelligence Method of Improving the Diagnosis of Neoplasms by Colonoscopy.",
+"author": "Vilkoite",
+"journal": "Diagnostics (Basel, Switzerland)",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36228695",
+"year": 2023,
+"title": "Usefulness of a novel computer-aided detection system for colorectal neoplasia: a randomized controlled trial.",
+"author": "Gimeno-García",
+"journal": "Gastrointest Endosc",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "37775472",
+"year": 2023,
+"title": "Validation of a real-time biliopancreatic endoscopic ultrasonography analytical device in China: a prospective, single-centre, randomised, controlled trial.",
+"author": "Wu",
+"journal": "Lancet Digit Health",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "diagnosis and staging",
+"comparison": "assist"
+},
+{
+"pmid": "34187845",
+"year": 2022,
+"title": "Artificial intelligence and colonoscopy experience: lessons from two randomised trials.",
+"author": "Repici",
+"journal": "Gut",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "36175457",
+"year": 2022,
+"title": "Artificial intelligence-enhanced volumetric laser endomicroscopy improves dysplasia detection in Barrett's esophagus in a randomized cross-over study.",
+"author": "Kahn",
+"journal": "Sci Rep",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "35643173",
+"year": 2022,
+"title": "Computer-Aided Detection Improves Adenomas per Colonoscopy for Screening and Surveillance Colonoscopy: A Randomized Trial.",
+"author": "Shaukat",
+"journal": "Gastroenterology",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "34530161",
+"year": 2022,
+"title": "Deep Learning Computer-aided Polyp Detection Reduces Adenoma Miss Rate: A United States Multi-center Randomized Tandem Colonoscopy Study (CADeT-CS Trial).",
+"author": "Glissen Brown",
+"journal": "Clin Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "34823258",
+"year": 2022,
+"title": "Effect of an artificial intelligence-based quality improvement system on efficacy of a computer-aided detection system in colonoscopy: a four-group parallel study.",
+"author": "Yao",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "35545122",
+"year": 2022,
+"title": "Efficacy of a computer-aided detection system in a fecal immunochemical test-based organized colorectal cancer screening program: a randomized controlled trial (AIFIT study).",
+"author": "Rondonotti",
+"journal": "Endoscopy",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "35183551",
+"year": 2022,
+"title": "Evaluation of Artificial Intelligence-Assisted Diagnosis of Skin Neoplasms: A Single-Center, Paralleled, Unmasked, Randomized Controlled Trial.",
+"author": "Han",
+"journal": "J Invest Dermatol",
+"theme": "AI-guided diagnosis / biopsy (prostate, skin)",
+"domain": "diagnosis and staging",
+"comparison": "assist"
+},
+{
+"pmid": "35304117",
+"year": 2022,
+"title": "Impact of Artificial Intelligence on Miss Rate of Colorectal Neoplasia.",
+"author": "Wallace",
+"journal": "Gastroenterology",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "32968933",
+"year": 2021,
+"title": "Artificial Intelligence-Assisted Colonoscopy for Detection of Colon Polyps: a Prospective, Randomized Cohort Study.",
+"author": "Luo",
+"journal": "J Gastrointest Surg",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "34477306",
+"year": 2021,
+"title": "Artificial intelligence-assisted colonoscopy: A prospective, multicenter, randomized controlled trial of polyp detection.",
+"author": "Xu",
+"journal": "Cancer Med",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "34297944",
+"year": 2021,
+"title": "Effect of a deep learning-based system on the miss rate of gastric neoplasms during upper gastrointestinal endoscopy: a single-centre, tandem, randomised controlled trial.",
+"author": "Wu",
+"journal": "Lancet Gastroenterol Hepatol",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "33429441",
+"year": 2021,
+"title": "Evaluation of the effects of an artificial intelligence system on endoscopy quality and preliminary testing of its performance in detecting early gastric cancer: a randomized controlled trial.",
+"author": "Wu",
+"journal": "Endoscopy",
+"theme": "Upper GI endoscopy / EUS",
+"domain": "screening and early detection",
+"comparison": "assist"
+},
+{
+"pmid": "34887491",
+"year": 2021,
+"title": "Randomized trial of two artificial intelligence coaching interventions to increase physical activity in cancer survivors.",
+"author": "Hassoon",
+"journal": "NPJ digital medicine",
+"theme": "Patient-facing tools (LLM, chatbots, apps)",
+"domain": "supportive care and follow-up",
+"comparison": "replace"
+},
+{
+"pmid": "34218329",
+"year": 2021,
+"title": "Reducing adenoma miss rate of colonoscopy assisted by artificial intelligence: a multicenter randomized controlled trial.",
+"author": "Kamba",
+"journal": "J Gastroenterol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "32317241",
+"year": 2020,
+"title": "Conventional vs machine learning-based treatment planning in prostate brachytherapy: Results of a Phase I randomized controlled trial.",
+"author": "Nicolae",
+"journal": "Brachytherapy",
+"theme": "Radiotherapy",
+"domain": "radiotherapy",
+"comparison": "replace"
+},
+{
+"pmid": "31981518",
+"year": 2020,
+"title": "Detection of colorectal adenomas with a real-time computer-aided system (ENDOANGEL): a randomised controlled study.",
+"author": "Gong",
+"journal": "Lancet Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "33057696",
+"year": 2020,
+"title": "Effect of Integrating Machine Learning Mortality Estimates With Behavioral Nudges to Clinicians on Serious Illness Conversations Among Patients With Cancer: A Stepped-Wedge Cluster Randomized Clinical Trial.",
+"author": "Manz",
+"journal": "JAMA Oncol",
+"theme": "Risk prediction / clinical decision support",
+"domain": "supportive care and follow-up",
+"comparison": "assist"
+},
+{
+"pmid": "31981517",
+"year": 2020,
+"title": "Effect of a deep-learning computer-aided detection system on adenoma detection during colonoscopy (CADe-DB trial): a double-blind randomised study.",
+"author": "Wang",
+"journal": "Lancet Gastroenterol Hepatol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "32371116",
+"year": 2020,
+"title": "Efficacy of Real-Time Computer-Aided Detection of Colorectal Neoplasia in a Randomized Trial.",
+"author": "Repici",
+"journal": "Gastroenterology",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "32562721",
+"year": 2020,
+"title": "Lower Adenoma Miss Rate of Computer-Aided Detection-Assisted Colonoscopy vs Routine White-Light Colonoscopy in a Prospective Tandem Study.",
+"author": "Wang",
+"journal": "Gastroenterology",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "31898644",
+"year": 2020,
+"title": "Study on detection rate of polyps and adenomas in artificial-intelligence-aided colonoscopy.",
+"author": "Liu",
+"journal": "Saudi J Gastroenterol",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "33403003",
+"year": 2020,
+"title": "The single-monitor trial: an embedded CADe system increased adenoma detection during colonoscopy: a prospective randomized study.",
+"author": "Liu",
+"journal": "Therapeutic advances in gastroenterology",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+},
+{
+"pmid": "30814121",
+"year": 2019,
+"title": "Real-time automatic detection system increases colonoscopic polyp and adenoma detection rates: a prospective randomised controlled study.",
+"author": "Wang",
+"journal": "Gut",
+"theme": "Colonoscopy — precancerous colorectal lesions",
+"domain": "precancerous colorectal lesions (colonoscopy)",
+"comparison": "assist"
+}
+]
+}
