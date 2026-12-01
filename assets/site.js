@@ -1,6 +1,13 @@
 /* OncoAI Live — shared code for every page */
 window.OA = (() => {
-const CONFIG = { authors: 'Dr Sasha Benichou (HEGP, AP-HP) · Pr Jean-Emmanuel Bibault (HEGP, AP-HP)', contact: '' };
+const CONFIG = {
+  authors: [{ name: 'Sasha Benichou', aff: [1] }, { name: 'Jean-Emmanuel Bibault', aff: [1] }],
+  affiliations: ['Radiation Oncology Department, Georges Pompidou European Hospital, Assistance Publique – Hôpitaux de Paris, Paris Descartes University, Paris Sorbonne Cité, Paris, France'],
+  short: 'Benichou S, Bibault JE',
+  site: 'https://sashabenichou8-coder.github.io/OncoAI-live-meta-analysis/',
+  contact: ''
+};
+const authorLine = (html = true) => CONFIG.authors.map(a => html ? `${esc(a.name)}<sup>${a.aff.join(',')}</sup>` : a.name).join(', ');
 const DOMAINS = [
   ['precancerous colorectal lesions (colonoscopy)', 'Precancer: colonoscopy', '--d0', 'colonoscopy'],
   ['screening and early detection', 'Cancer screening', '--d1', 'screening'],
@@ -45,7 +52,7 @@ function chrome(current) {
   t.innerHTML = Object.keys(short).map(u => `<a href="${u}" aria-label="${short[u]}"${u === current ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[u]}</svg><span class="fl">${short[u]}</span><span class="ab" aria-hidden="true">${abbr[u] || short[u]}</span></a>`).join('');
   document.body.append(t);
   const f = document.createElement('footer'); f.className = 'site wrap';
-  f.innerHTML = `<div class="glass"><span>OncoAI Live · living systematic review of randomized trials of AI in oncology${CONFIG.authors ? '<br>' + esc(CONFIG.authors) : ''}</span><span><a href="living-search/oncoai_times.html">The OncoAI Times</a> · <a href="about.html">About</a></span></div>`;
+  f.innerHTML = `<div class="glass"><span>OncoAI Live · living systematic review of randomized trials of AI in oncology${CONFIG.authors.length ? `<br>${authorLine(false)} · Radiation Oncology Department, Georges Pompidou European Hospital (AP-HP), Paris` : ''}</span><span><a href="living-search/oncoai_times.html">The OncoAI Times</a> · <a href="about.html">About</a></span></div>`;
   document.body.append(f);
 }
 async function load(paths) {
@@ -113,5 +120,5 @@ function trialRow(t) {
   const meta = `${t.author}${t.author ? ', ' : ''}${t.journal} · PMID ${t.pmid}${t.n ? ' · n = ' + fmt(t.n) : ''}`;
   return `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a>${t.in_meta ? '<span class="badge">in meta-analysis</span>' : ''}${t.swim ? `<span class="badge" style="background:color-mix(in srgb,${SWIM[t.swim][1]} 22%,transparent);color:var(--ink)">${SWIM[t.swim][0]}</span>` : ''}</div><div class="m">${esc(meta)}</div>${t.swim_basis ? `<div class="res"><b>Direction of effect:</b> ${esc(t.swim_basis)}</div>` : ''}${t.main_result ? `<div class="res">${t.primary_endpoint ? '<b>' + esc(t.primary_endpoint) + ':</b> ' : ''}${esc(t.main_result)}</div>` : ''}</div><span class="tag"><span class="dot" style="background:${DCOL[t.domain] || 'var(--faint)'}"></span>${esc(DLABEL[t.domain] || t.domain || '')}</span></div>`;
 }
-return { SWIM, swimBars, CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
+return { authorLine, SWIM, swimBars, CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
 })();

@@ -27,21 +27,24 @@
 </section>
 <section style="padding-top:0">
   <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(16em,1fr))">
-    <div class="glass panel"><h3>Team</h3><p id="authors" style="margin:8px 0 0;color:var(--mute)">Authors and contact to be added.</p></div>
+    <div class="glass panel"><h3>Authors</h3><p id="authors" style="margin:8px 0 0;font-weight:600"></p><p id="affs" style="margin:6px 0 0;color:var(--mute);font-size:14px"></p></div>
     <div class="glass panel"><h3>Registration</h3><p style="margin:8px 0 0;color:var(--mute)">PROSPERO registration pending. Journal: not yet submitted.</p></div>
     <div class="glass panel"><h3>Screening workspace</h3><p style="margin:8px 0 0;color:var(--mute)">New PubMed records are screened weekly by the team in <a href="living-search/oncoai_times.html">The OncoAI Times</a>.</p></div>
   </div>
-  <div class="glass panel prose" style="margin-top:16px">
-    <p><b>Status of the data.</b> The current evidence map and meta-analysis are preliminary: records were screened on title and abstract, effect sizes were taken from PubMed abstracts and checked word for word against them, but full-text review, double human extraction, risk-of-bias assessment and the EMBASE search are still to be done.</p>
+  <div class="glass panel prose" style="margin-top:16px;max-width:none">
+    <p><b>How to cite.</b> <span id="cite"></span></p>
+    <p><b>Status of the data.</b> The current evidence map and meta-analysis are preliminary: records were screened on title and abstract, effect sizes were taken from PubMed abstracts, extracted twice independently by AI agents (κ = 0.90) and checked word for word against them, but full-text review, double human extraction, risk-of-bias assessment and the EMBASE search are still to be done.</p>
     <p><b>Disclaimer.</b> For scientific communication only; not medical advice. Results between publications are preliminary and not peer reviewed. No rights can be derived from the data shown here.</p>
   </div>
 </section>
 </main>
 <script>
 {
-const { CONFIG, $, chrome } = OA;
+const { CONFIG, $, esc, chrome, authorLine } = OA;
 chrome('about.html');
-if (CONFIG.authors || CONFIG.contact) $('authors').textContent = [CONFIG.authors, CONFIG.contact].filter(Boolean).join(' · ');
+$('authors').innerHTML = authorLine(true);
+$('affs').innerHTML = CONFIG.affiliations.map((a, i) => `<sup>${i + 1}</sup>${esc(a)}`).join('<br>') + (CONFIG.contact ? `<br>Contact: ${esc(CONFIG.contact)}` : '');
+$('cite').textContent = `${CONFIG.short}. OncoAI Live: a living systematic review and meta-analysis of randomized controlled trials of artificial intelligence in oncology. Version of 1 December 2026. Available at: ${CONFIG.site}`;
 }
 </script>
 </body>
