@@ -64,7 +64,7 @@ chrome('index.html');
     .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
   const years = []; for (let y = 2019; y <= lastYear; y++) years.push(y);
   const cnt = years.map(y => trials.filter(t => t.year === y).length), max = Math.max(1, ...cnt);
-  $('cols').innerHTML = years.map((y, i) => `<div class="col${i === years.length - 1 ? ' last' : ''}"><em>${cnt[i]}</em><i style="height:${Math.max(2, 80 * cnt[i] / max)}%"></i><small>${innerWidth < 600 ? "'" + String(y).slice(2) : y}</small></div>`).join('');
+  $('cols').innerHTML = years.map((y, i) => `<div class="col${i === years.length - 1 ? ' last' : ''}"><em>${cnt[i]}</em><i style="height:${Math.max(2, 80 * cnt[i] / max)}%"></i><small>${$('cols').clientWidth / years.length < 52 ? "'" + String(y).slice(2) : y}</small></div>`).join('');
   const box = $('mapfig');
   const draw = () => {
     const W = box.clientWidth, H = box.clientHeight, mx = Math.max(1, ...Object.values(byDom)), vertical = W < 640, k = DOMAINS.length;
