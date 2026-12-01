@@ -108,21 +108,53 @@ footer.site .glass{padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;ju
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pico{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:first-child{grid-column:1/-1}}
 @media(max-width:700px){.prisma{grid-template-columns:minmax(0,1fr);row-gap:8px}.prisma .st{justify-self:start;margin-top:8px}.pb.side{margin-left:18px}.pb.side::before,.pb.side::after{display:none}.pdown{grid-column:1;height:18px}.prisma .gap{display:none}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bar nav{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}.bar nav a{white-space:nowrap}.cards,.pico,.filters{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3.2em minmax(0,1fr)}.row .tag{grid-column:2}}
-/* iPhone: bottom tab bar, safe areas, no sideways scrolling */
+/* iPhone / iOS Safari: bottom tab bar, safe areas, no sideways scrolling */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tabbar{display:none}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 a,button,select,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* touch screens and phones: no fixed full-screen layers, no backdrop blur while scrolling (both make iOS Safari lag and jump
+   while its toolbars collapse/expand). The decorative wash moves to the html background and scrolls with the page. */
+@media (max-width:700px), (pointer:coarse){
+html{background-color:var(--bg);background-image:radial-gradient(800px 520px at 6% -4%,color-mix(in srgb,var(--lav) 22%,transparent),transparent 65%),radial-gradient(760px 560px at 98% 300px,color-mix(in srgb,var(--mint) 18%,transparent),transparent 65%);background-repeat:no-repeat;background-size:100% 1000px}
+body{background:transparent}
+body::after{display:none}
+.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass2)}
+}
 /* phones, and foldables / tablets with touch (e.g. iPhone Duo unfolded) */
 @media (max-width:700px), (max-width:1100px) and (pointer:coarse){
+:root{--tabh:58px;--headh:52px}
+html{scroll-padding-top:calc(var(--headh) + env(safe-area-inset-top,0px) + 12px);scroll-padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 12px)}
+body::before{display:none}
+/* compact sticky header: full-width opaque band that also covers the status-bar inset */
+header.site{top:0;padding-top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--edge);transform:translateZ(0)}
+header.site .bar{background:none;border:0;border-radius:0;padding:0;min-height:var(--headh);-webkit-backdrop-filter:none;backdrop-filter:none}
 .bar nav{display:none}
-.bar{padding:10px 16px}
-.tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:max(8px,calc(50% - 320px));right:max(8px,calc(50% - 320px));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:40;padding:6px 4px;border-radius:22px}
-.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:48px;justify-content:center;text-decoration:none;color:var(--mute);font-size:11px;font-weight:600;border-radius:14px}
+/* tab bar flush with the bottom edge, full width, near-opaque, above content */
+.tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;
+ padding:4px max(4px,env(safe-area-inset-right,0px),calc(50% - 330px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px),calc(50% - 330px));
+ background:var(--bg);border-top:1px solid var(--edge);box-shadow:0 -4px 16px rgba(35,37,63,.06);
+ transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform;contain:layout paint}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;min-height:50px;justify-content:center;text-decoration:none;color:var(--mute);font-size:11px;line-height:1.2;font-weight:600;letter-spacing:-.01em;border-radius:12px;margin:0 1px;-webkit-user-select:none;user-select:none}
+.tabbar a .ab{display:none}
+@media (max-width:359px){.tabbar a .fl{display:none}.tabbar a .ab{display:block}}
+.tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabbar a:active{background:color-mix(in srgb,var(--lav) 10%,transparent)}
 .tabbar a[aria-current=page]{color:var(--lead);background:color-mix(in srgb,var(--lav) 16%,transparent)}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.tabbar a[aria-current=page] span{font-weight:800}
+body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
+footer.site{padding-bottom:24px}
 .fwrap svg{min-width:0}
 h1{font-size:clamp(28px,8vw,36px)}
 .panel{padding:14px}
-.chip,.seg button,.more{min-height:40px}
+.chip,.seg button,.more{min-height:44px}
+}
+/* synthesis by-category rows: stack label over bars on phones (two columns pushed the page wider than the screen, so iOS zoomed out) */
+
+/* phone in landscape: little height, so the header scrolls away and only the tab bar stays */
+@media (max-height:500px) and (pointer:coarse){
+header.site{position:relative}
+:root{--tabh:50px}
+.tabbar a{min-height:44px;flex-direction:row;gap:6px;font-size:12px}
 }
 @media(prefers-reduced-transparency:reduce){.glass{background:var(--glass2);backdrop-filter:none}}

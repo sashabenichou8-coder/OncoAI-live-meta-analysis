@@ -40,8 +40,9 @@ function chrome(current) {
     'methods.html': '<path d="M4 4h16v4H4zM8 10h8v4H8zM10 16h4v4h-4z"/><path d="M12 8v2M12 14v2"/>'
   };
   const short = { 'index.html': 'Home', 'trials.html': 'Trials', 'meta-analysis.html': 'Meta', 'synthesis.html': 'Synthesis', 'category.html': 'Categories', 'methods.html': 'Methods' };
-  const t = document.createElement('nav'); t.className = 'tabbar glass'; t.setAttribute('aria-label', 'Sections');
-  t.innerHTML = Object.keys(short).map(u => `<a href="${u}"${u === current ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[u]}</svg><span>${short[u]}</span></a>`).join('');
+  const abbr = { 'synthesis.html': 'Synth.', 'category.html': 'Categ.' };
+  const t = document.createElement('nav'); t.className = 'tabbar'; t.setAttribute('aria-label', 'Sections');
+  t.innerHTML = Object.keys(short).map(u => `<a href="${u}" aria-label="${short[u]}"${u === current ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[u]}</svg><span class="fl">${short[u]}</span><span class="ab" aria-hidden="true">${abbr[u] || short[u]}</span></a>`).join('');
   document.body.append(t);
   const f = document.createElement('footer'); f.className = 'site wrap';
   f.innerHTML = `<div class="glass"><span>OncoAI Live · living systematic review of randomized trials of AI in oncology</span><span><a href="living-search/oncoai_times.html">The OncoAI Times</a> · <a href="about.html">About</a></span></div>`;

@@ -203,6 +203,30 @@
     .glance-row div:nth-child(3) { border-right: none; }
     .glance-row .num { font-size: 19px; }
   }
+
+  /* ---------- phones (iPhone): no sideways scroll, tappable controls ---------- */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .page, .story, .abstract, .byline, .prisma-box { overflow-wrap: anywhere; }
+  .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 32px); }
+  @media (max-width: 720px) {
+    .columns { columns: auto; }
+    .page { padding: 14px 16px 60px; }
+    .tabs { gap: 4px 18px; }
+    .tab { min-height: 44px; font-size: 12px; }
+    .btn { min-height: 44px; padding: 8px 16px; font-size: 12px; }
+    .link-btn { min-height: 44px; padding: 0 4px; font-size: 12.5px; }
+    .account-status button { min-height: 36px; padding: 6px 12px; }
+    .settings-panel .actions button { min-height: 44px; }
+    .settings-panel input { font-size: 16px; } /* no iOS zoom on focus */
+    .prisma-substage .prisma-box, .prisma-row .prisma-box { flex: none; }
+    .glance-row div { padding: 0 4px; }
+    .glance-row .lbl { letter-spacing: 0.02em; }
+  }
+  @media (hover: none) {
+    .btn.include:hover, .btn.exclude:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+    .btn.active.include { background: var(--tag-included); border-color: var(--tag-included); color: #fff; }
+    .btn.active.exclude { background: var(--tag-excluded); border-color: var(--tag-excluded); color: #fff; }
+  }
 </style>
 </head>
 <body>
