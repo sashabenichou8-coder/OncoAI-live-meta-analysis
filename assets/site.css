@@ -8,7 +8,7 @@
 --bg:light-dark(#f4f5f9,#11121a);--ink:light-dark(#23253f,#e9eaf4);--mute:light-dark(#5d6080,#a7aac6);--faint:light-dark(#8a8daa,#7c7f9c);
 --glass:light-dark(rgba(255,255,255,.66),rgba(30,32,48,.62));--glass2:light-dark(rgba(255,255,255,.9),rgba(40,42,62,.88));
 --edge:light-dark(rgba(35,37,63,.09),rgba(255,255,255,.09));--lead:#6f6bb8;--lav:#8c86d6;--mint:#6fbf9f;--coral:#e0806f;
---d0:#8c86d6;--d1:#6fb3d6;--d2:#6fbf9f;--d3:#e0806f;--d4:#d9a95a;--d5:#cf86ad}
+--d0:#8c86d6;--d1:#6fb3d6;--d2:#6fbf9f;--d3:#e0806f;--d4:#d9a95a;--d5:#cf86ad;--d6:#7f9fc4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}

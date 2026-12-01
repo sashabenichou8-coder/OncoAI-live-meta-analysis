@@ -68,7 +68,8 @@ domain_order <- c(
   "diagnosis and staging",
   "radiotherapy",
   "systemic therapy and decision support",
-  "supportive care and follow-up"
+  "supportive care and follow-up",
+  "ai scribes and ambient documentation"
 )
 domain_pretty <- c(
   "precancerous colorectal lesions (colonoscopy)" = "Precancerous colorectal lesions (colonoscopy)",
@@ -76,7 +77,8 @@ domain_pretty <- c(
   "diagnosis and staging"                 = "Diagnosis & staging",
   "radiotherapy"                          = "Radiotherapy",
   "systemic therapy and decision support" = "Systemic therapy & decision support",
-  "supportive care and follow-up"         = "Supportive care & follow-up"
+  "supportive care and follow-up"         = "Supportive care & follow-up",
+  "ai scribes and ambient documentation"  = "AI scribes & ambient AI"
 )
 
 # Subgroup factors (column names in the extraction sheet)

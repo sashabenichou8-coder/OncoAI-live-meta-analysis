@@ -37,6 +37,10 @@
   <div class="sec-head"><div><h2>Trials in this category</h2><p class="note">Main result summarised from each abstract (not yet verified). Meta-analysis numbers were checked word for word.</p></div><a id="allLink" href="trials.html">Open with filters →</a></div>
   <div class="list glass" id="list"></div>
 </section>
+<section id="ctx" style="padding-top:0" hidden>
+  <div class="sec-head"><div><h2>Related trials outside the review scope</h2><p class="note" id="ctxNote"></p></div></div>
+  <div class="list glass" id="ctxList"></div>
+</section>
 </main>
 <script>
 {
@@ -48,6 +52,7 @@ const LEDE = {
   diagnosis: 'AI that guides diagnosis and staging, such as targeted prostate biopsy or skin-lesion classification.',
   radiotherapy: 'AI in radiotherapy: auto-contouring, treatment planning and adaptive workflows.',
   systemic: 'AI-driven decisions around systemic treatment, surgery and procedures: risk prediction, decision support, guidance.',
+  scribes: 'AI scribes and ambient AI that listen to the consultation and draft clinical documentation, to reduce documentation burden and free time for patients.',
   supportive: 'AI tools for patients and care teams during and after treatment: chatbots, language models, apps, symptom management.'
 };
 let D = {}, cmp = 'assist';
@@ -67,7 +72,7 @@ function render() {
   const st = F ? F.studies.filter(t => t.domain === dm[0]).sort((a, c) => a.est - c.est) : [];
   if (!st.length) {
     $('est').innerHTML = '';
-    $('fp').innerHTML = `<div class="empty">No pooled analysis for this category yet: ${trials.length ? 'the included trials do not share a common endpoint with extracted effect sizes (detection rate).' : 'no trial included.'} Their individual results are listed below.</div>`;
+    $('fp').innerHTML = `<div class="empty">No pooled analysis for this category yet: ${trials.length ? 'the included trials do not share a common endpoint with extracted effect sizes (detection rate). Their individual results are listed below.' : 'no eligible trial yet.'}</div>`;
   } else {
     const rows = st.map(t => ({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col }));
     rows.push(poolRow(st.length > 1 ? 'Pooled (random effects)' : 'Single trial, not pooled', st.length > 1 ? b : null, col));
@@ -75,6 +80,9 @@ function render() {
     $('est').innerHTML = estBoxes(b, F.measure);
   }
   $('swim').innerHTML = swimBars(trials.filter(t => !t.in_meta));
+  const ctx = D.map && D.map.context && D.map.context[dm[0]];
+  $('ctx').hidden = !ctx;
+  if (ctx) { $('ctxNote').textContent = ctx.note; $('ctxList').innerHTML = ctx.trials.map(t => `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a></div><div class="m">${esc(t.author)}, ${esc(t.journal)} · PMID ${esc(t.pmid)}</div></div><span class="tag">not cancer-specific</span></div>`).join(''); }
   $('list').innerHTML = trials.map(trialRow).join('') || '<div class="row"><span></span><span>No trial in this category yet.</span></div>';
 }
 $('cmp').querySelectorAll('button').forEach(x => x.onclick = () => { cmp = x.dataset.c; $('cmp').querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); render(); });

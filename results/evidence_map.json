@@ -1721,5 +1721,54 @@
 "n": 1058,
 "in_meta": true
 }
+],
+"context": {
+"ai scribes and ambient documentation": {
+"note": "Randomized trials of ambient AI scribes exist in primary care and multispecialty settings, but none of their abstracts reports a cancer population, so none is eligible for this review. Listed for context only (PubMed search, 1 December 2026). The weekly search now includes ambient-AI and scribe terms.",
+"trials": [
+{
+"pmid": "41935758",
+"title": "Evaluating the Impact of Artificial Intelligence Scribes on Clinical Workflow and Documentation Quality: A Randomized Controlled Trial.",
+"year": 2026,
+"journal": "J Arthroplasty",
+"author": "Etagiuri"
+},
+{
+"pmid": "41729180",
+"title": "Comparing ambient scribes: a randomized crossover clinical trial addressing ambient scribe technologies' impact on physician burnout.",
+"year": 2026,
+"journal": "J Am Med Inform Assoc",
+"author": "Chowdhury"
+},
+{
+"pmid": "41625485",
+"title": "A Pragmatic Randomized Controlled Trial of Ambient Artificial Intelligence to Improve Health Practitioner Well-Being.",
+"year": 2025,
+"journal": "NEJM AI",
+"author": "Afshar"
+},
+{
+"pmid": "41497288",
+"title": "Ambient AI Scribes in Clinical Practice: A Randomized Trial.",
+"year": 2025,
+"journal": "NEJM AI",
+"author": "Lukac"
+},
+{
+"pmid": "40672471",
+"title": "A Randomized-Clinical Trial of Two Ambient Artificial Intelligence Scribes: Measuring Documentation Efficiency and Physician Burnout.",
+"year": 2025,
+"journal": "medRxiv",
+"author": "Lukac"
+},
+{
+"pmid": "40097146",
+"title": "The STREAMLINE Pilot Study on Time Reduction and Efficiency in AI-Mediated Logging for Improved Note-Taking Experience.",
+"year": 2025,
+"journal": "Appl Clin Inform",
+"author": "Kakaday"
+}
 ]
+}
+}
 }

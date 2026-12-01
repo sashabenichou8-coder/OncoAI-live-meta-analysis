@@ -8,6 +8,7 @@ const DOMAINS = [
   ['radiotherapy', 'Radiotherapy', '--d3', 'radiotherapy'],
   ['systemic therapy and decision support', 'Systemic therapy & decisions', '--d4', 'systemic'],
   ['supportive care and follow-up', 'Supportive care & follow-up', '--d5', 'supportive'],
+  ['ai scribes and ambient documentation', 'AI scribes & ambient AI', '--d6', 'scribes'],
 ];
 const DLABEL = Object.fromEntries(DOMAINS.map(d => [d[0], d[1]]));
 const DCOL = Object.fromEntries(DOMAINS.map(d => [d[0], `var(${d[2]})`]));

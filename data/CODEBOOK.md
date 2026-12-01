@@ -13,7 +13,7 @@ UTF-8 CSV, comma-separated, decimal point `.` (a decimal comma is also accepted)
 | `Acronym` | Trial acronym, if any | `AI-SCREEN` |
 | `Citation` | Full reference shown on the Citations tab | `Smith J, et al. Title. Journal. 2025;12(3):100–10.` |
 | `Comparison` | `assist` or `replace` (see below) | `assist` |
-| `Domain` | One of the 6 values below (lower case, exact text) | `screening and early detection` |
+| `Domain` | One of the 7 values below (lower case, exact text) | `screening and early detection` |
 | `Tumortype` | Free text, but keep it consistent (also used as a subgroup factor) | `breast` |
 | `N_total` | Total randomized participants | `1200` |
 
@@ -25,6 +25,7 @@ UTF-8 CSV, comma-separated, decimal point `.` (a decimal comma is also accepted)
 **Domain** (exact values)
 
 - `precancerous colorectal lesions (colonoscopy)` — AI during colonoscopy for adenoma/polyp detection or characterisation (CADe/CADx, quality AI). Kept separate because the target is a precancerous lesion, not cancer.
+- `ai scribes and ambient documentation` — ambient AI / AI scribes drafting clinical documentation in oncology care
 - `screening and early detection` — screening/early detection of cancer itself (e.g. mammography, lung CT, upper GI endoscopy)
 - `diagnosis and staging`
 - `radiotherapy`

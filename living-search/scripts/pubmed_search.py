@@ -73,7 +73,10 @@ DETERMINANT_AI = (
     'OR "auto-segmentation"[Title/Abstract] OR autosegmentation[Title/Abstract] '
     'OR "auto-contour*"[Title/Abstract] OR autocontour*[Title/Abstract] '
     'OR "automated segmentation"[Title/Abstract] OR "automated contour*"[Title/Abstract] '
-    'OR "knowledge-based planning"[Title/Abstract] OR "automated planning"[Title/Abstract])'
+    'OR "knowledge-based planning"[Title/Abstract] OR "automated planning"[Title/Abstract] '
+    'OR "ambient listening"[Title/Abstract] OR "ambient artificial intelligence"[Title/Abstract] '
+    'OR "ambient AI"[Title/Abstract] OR "ambient clinical"[Title/Abstract] OR "ambient documentation"[Title/Abstract] '
+    'OR scribe[Title/Abstract] OR scribes[Title/Abstract])'
 )
 
 DESIGN_RCT = (

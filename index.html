@@ -47,8 +47,7 @@ chrome('index.html');
   const byDom = Object.fromEntries(DOMAINS.map(d => [d[0], trials.filter(t => t.domain === d[0]).length]));
   $('stage').textContent = 'Preliminary map · ' + fmtDate(em.snapshot_date);
   $('stageNote').textContent = em.stage;
-  const share = Math.round(100 * byDom[DOMAINS[0][0]] / n);
-  $('headline').textContent = `${n} randomized trials of AI in cancer care, ${share}% of them in colonoscopy`;
+  $('headline').textContent = `${n} randomized trials of AI in cancer care`;
   const det = D.forest && D.forest.assist && D.forest.assist.DET;
   const lastYear = Math.max(...trials.map(t => t.year || 0));
   $('figs').innerHTML = [[fmt(n), 'trials included'], [fmt(em.prisma.meta_included), 'in the meta-analysis'],
