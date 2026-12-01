@@ -59,7 +59,10 @@
 "n": 109,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Mouth opening improved vs control (P=.04)"
+"swim_basis": "Mouth opening improved vs control (P=.04)",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41689094",
@@ -75,7 +78,10 @@
 "n": 2062,
 "in_meta": false,
 "swim": "mixed",
-"swim_basis": "Better dialogue quality and less burnout, but worse empathy in emotionally complex scenarios"
+"swim_basis": "Better dialogue quality and less burnout, but worse empathy in emotionally complex scenarios",
+"swim_coder1": "mixed",
+"swim_coder2": "mixed",
+"swim_double": true
 },
 {
 "pmid": "41539978",
@@ -90,8 +96,12 @@
 "main_result": "Depression reduction vs usual care d=0.92 (AI) and 0.98 (clinician); anxiety d=0.59 vs 0.66",
 "n": 120,
 "in_meta": false,
-"swim": "mixed",
-"swim_basis": "Comparator clinician-guided writing: AI reduced depression/anxiety, clinician-guided better for fear of progression"
+"swim": "ai",
+"swim_basis": "AI-enhanced writing vs usual care (arm without AI): depression and anxiety significantly reduced; clinician-guided arm better than AI for fear of progression",
+"swim_coder1": "mixed",
+"swim_coder2": "ai",
+"swim_adjudication": "comparator = usual care (no AI), per protocol",
+"swim_double": true
 },
 {
 "pmid": "42172520",
@@ -107,7 +117,10 @@
 "n": 70,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Improved analgesic outcomes"
+"swim_basis": "Improved analgesic outcomes",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41876649",
@@ -123,7 +136,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No significant impact on the lung cancer pathway"
+"swim_basis": "No significant impact on the lung cancer pathway",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "41087293",
@@ -139,7 +155,10 @@
 "n": 133,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Improved surgical margin control"
+"swim_basis": "Improved surgical margin control",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41848489",
@@ -154,8 +173,12 @@
 "main_result": "Interpretation time 187 vs 172 s (p=.23); Lung-RADS-positive nodule detection 16.9% vs 10.3% (p=.03)",
 "n": null,
 "in_meta": false,
-"swim": "mixed",
-"swim_basis": "No difference in interpretation time; more actionable nodules detected"
+"swim": "none",
+"swim_basis": "Primary outcome interpretation time 187 vs 172 s (p = .23); secondary: more Lung-RADS-positive nodules (16.9% vs 10.3%)",
+"swim_coder1": "mixed",
+"swim_coder2": "none",
+"swim_adjudication": "primary outcome null; secondary positive",
+"swim_double": true
 },
 {
 "pmid": "41922731",
@@ -240,8 +263,12 @@
 "main_result": "APC 0.74 vs 0.60 (P=.0002); PPA difference -0.06 (95% CI -0.15 to 0.03); ADR 42.9% vs 38.9%",
 "n": null,
 "in_meta": false,
-"swim": "ai",
-"swim_basis": "CADe improved detection over standard of care"
+"swim": "mixed",
+"swim_basis": "Co-primary outcomes split: adenomas per colonoscopy 0.74 vs 0.60 (P = .0002) but non-inferiority on positive predictive value not shown",
+"swim_coder1": "ai",
+"swim_coder2": "mixed",
+"swim_adjudication": "co-primary outcomes in opposite directions",
+"swim_double": true
 },
 {
 "pmid": "41935575",
@@ -257,7 +284,10 @@
 "n": 696,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "ADR not significantly increased (OR 1.15, 0.85-1.55)"
+"swim_basis": "ADR not significantly increased (OR 1.15, 0.85-1.55)",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "42331035",
@@ -301,7 +331,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No significant improvement in lesion detection"
+"swim_basis": "No significant improvement in lesion detection",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "40789324",
@@ -317,7 +350,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "CADe increased adenomas per colonoscopy"
+"swim_basis": "CADe increased adenomas per colonoscopy",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "42838765",
@@ -361,7 +397,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Significant increase in adenoma detection (facility-level, before/after design)"
+"swim_basis": "Significant increase in adenoma detection (facility-level, before/after design)",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41866135",
@@ -377,7 +416,10 @@
 "n": 59,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No overall change in gaze-shift distance"
+"swim_basis": "No overall change in gaze-shift distance",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "41022225",
@@ -392,8 +434,12 @@
 "main_result": "ADR 40.5% vs 35.0% (mean difference 5.5%, 95% CI -4.3 to 15.3); right-sided ADR 24.1% vs 16.5%",
 "n": null,
 "in_meta": false,
-"swim": "mixed",
-"swim_basis": "Overall ADR similar; right-sided ADR higher with AI"
+"swim": "none",
+"swim_basis": "Primary ADR 40.5% vs 35.0% (95% CI of difference -4.3% to 15.3%); secondary right-sided ADR higher with AI",
+"swim_coder1": "mixed",
+"swim_coder2": "none",
+"swim_adjudication": "primary outcome null; secondary positive",
+"swim_double": true
 },
 {
 "pmid": "41620232",
@@ -409,7 +455,10 @@
 "n": 105934,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Non-inferior interval cancer rate, higher sensitivity, same specificity, lower workload"
+"swim_basis": "Non-inferior interval cancer rate, higher sensitivity, same specificity, lower workload",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41943654",
@@ -439,7 +488,10 @@
 "n": 872,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Pre-specified ileostomy-reduction endpoint met"
+"swim_basis": "Pre-specified ileostomy-reduction endpoint met",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41287376",
@@ -469,7 +521,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "CADe did not increase ADR"
+"swim_basis": "CADe did not increase ADR",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "40812472",
@@ -485,7 +540,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "CADx did not improve optical diagnosis"
+"swim_basis": "CADx did not improve optical diagnosis",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "42744673",
@@ -501,7 +559,10 @@
 "n": 100,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No significant difference in adenoma detection"
+"swim_basis": "No significant difference in adenoma detection",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "41973864",
@@ -517,7 +578,10 @@
 "n": 367,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Reduced decisional distress, increased confidence"
+"swim_basis": "Reduced decisional distress, increased confidence",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "39814659",
@@ -561,7 +625,10 @@
 "n": 841,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher adenomas per colonoscopy (ratio 1.33)"
+"swim_basis": "Higher adenomas per colonoscopy (ratio 1.33)",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "39860586",
@@ -591,7 +658,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "More documented serious-illness conversations"
+"swim_basis": "More documented serious-illness conversations",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41226043",
@@ -607,7 +677,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No significant difference in miss rates (AMR 21.3% vs 18.1%)"
+"swim_basis": "No significant difference in miss rates (AMR 21.3% vs 18.1%)",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "40257799",
@@ -623,7 +696,10 @@
 "n": 20707,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "Trial enrolment not increased"
+"swim_basis": "Trial enrolment not increased",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "40611562",
@@ -653,7 +729,10 @@
 "n": 160,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Reduced anxiety and depression"
+"swim_basis": "Reduced anxiety and depression",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "40897874",
@@ -669,7 +748,10 @@
 "n": 390,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher adenoma and polyp detection rates"
+"swim_basis": "Higher adenoma and polyp detection rates",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41345775",
@@ -685,7 +767,10 @@
 "n": 120,
 "in_meta": false,
 "swim": "unclear",
-"swim_basis": "Phase 2 feasibility: accuracy reported, no between-arm effect in the abstract"
+"swim_basis": "Phase 2 feasibility: accuracy reported, no between-arm effect in the abstract",
+"swim_coder1": "unclear",
+"swim_coder2": "unclear",
+"swim_double": true
 },
 {
 "pmid": "39317205",
@@ -701,7 +786,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No improvement in oesophageal cancer detection rate"
+"swim_basis": "No improvement in oesophageal cancer detection rate",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "40090348",
@@ -717,7 +805,10 @@
 "n": 50,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Larger minimal ablative margin with software-based assessment"
+"swim_basis": "Larger minimal ablative margin with software-based assessment",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "39881074",
@@ -733,7 +824,10 @@
 "n": 1000,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Faster care for patients needing work-up"
+"swim_basis": "Faster care for patients needing work-up",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "41530068",
@@ -749,7 +843,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No significant overall difference in ADR"
+"swim_basis": "No significant overall difference in ADR",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "38749482",
@@ -779,7 +876,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher adenoma detection, lower miss rate"
+"swim_basis": "Higher adenoma detection, lower miss rate",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "39455850",
@@ -795,7 +895,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher polyp/adenoma detection (OR 1.50)"
+"swim_basis": "Higher polyp/adenoma detection (OR 1.50)",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "39033774",
@@ -811,7 +914,10 @@
 "n": 430,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "CADe did not improve adenoma detection in Lynch syndrome"
+"swim_basis": "CADe did not improve adenoma detection in Lynch syndrome",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "39533250",
@@ -869,7 +975,10 @@
 "n": 11846,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "Miss-rate effect inconclusive (benefit to small harm compatible)"
+"swim_basis": "Miss-rate effect inconclusive (benefit to small harm compatible)",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "37536635",
@@ -885,7 +994,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Lower adenoma miss rate for novices"
+"swim_basis": "Lower adenoma miss rate for novices",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "39329071",
@@ -901,7 +1013,10 @@
 "n": 112,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Fewer information needs, better understanding"
+"swim_basis": "Fewer information needs, better understanding",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "39281103",
@@ -931,7 +1046,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "AI alone vs standard HD colonoscopy: higher ADR (53.8% vs 46.3%, P < 0.01); the primary comparison (Endocuff+AI vs AI) does not test AI"
+"swim_basis": "AI alone vs standard HD colonoscopy: higher ADR (53.8% vs 46.3%, P < 0.01); the primary comparison (Endocuff+AI vs AI) does not test AI",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "38290758",
@@ -947,7 +1065,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "ADR not improved"
+"swim_basis": "ADR not improved",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "37079002",
@@ -962,8 +1083,12 @@
 "main_result": "ADR not significantly different; AMR 25.6% vs 38.6% (P=0.033)",
 "n": null,
 "in_meta": false,
-"swim": "mixed",
-"swim_basis": "ADR not different; lower adenoma miss rate"
+"swim": "none",
+"swim_basis": "Primary ADR not significantly different; secondary adenoma miss rate 25.6% vs 38.6% (P = 0.033)",
+"swim_coder1": "mixed",
+"swim_coder2": "none",
+"swim_adjudication": "primary outcome null; secondary positive",
+"swim_double": true
 },
 {
 "pmid": "37963587",
@@ -979,7 +1104,10 @@
 "n": 1200,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher ADR and APC"
+"swim_basis": "Higher ADR and APC",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "38191000",
@@ -1009,7 +1137,11 @@
 "n": null,
 "in_meta": false,
 "swim": "unclear",
-"swim_basis": "Results not reported in the abstract"
+"swim_basis": "No primary outcome named and no between-arm numbers in the abstract",
+"swim_coder1": "unclear",
+"swim_coder2": "ai",
+"swim_adjudication": "insufficient reporting",
+"swim_double": true
 },
 {
 "pmid": "39153491",
@@ -1039,7 +1171,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Modestly higher ADR and APC"
+"swim_basis": "Modestly higher ADR and APC",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "38235741",
@@ -1069,7 +1204,10 @@
 "n": 37,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "Satisfaction and comprehension comparable to in-person counselling"
+"swim_basis": "Satisfaction and comprehension comparable to in-person counselling",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "38327275",
@@ -1085,7 +1223,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher endoscopist sensitivity (84.97% vs 72.07%)"
+"swim_basis": "Higher endoscopist sensitivity (84.97% vs 72.07%)",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "35852595",
@@ -1115,7 +1256,10 @@
 "n": 10476,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "More actionable nodules detected (0.59% vs 0.25%)"
+"swim_basis": "More actionable nodules detected (0.59% vs 0.25%)",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "35863686",
@@ -1173,7 +1317,10 @@
 "n": 1245,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher ADR with CADe"
+"swim_basis": "Higher ADR with CADe",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "36208795",
@@ -1188,8 +1335,12 @@
 "main_result": "Proximal adenoma miss rate 20.0% vs 14.0% (P=.07); polyp miss rate 26.7% vs 19.6% (P=.06)",
 "n": 223,
 "in_meta": false,
-"swim": "mixed",
-"swim_basis": "More proximal detection, miss rate not reduced"
+"swim": "none",
+"swim_basis": "Tandem trial: adenoma miss rate 20.0% vs 14.0% (P = .07), polyp miss rate 26.7% vs 19.6% (P = .06); more proximal detection",
+"swim_coder1": "mixed",
+"swim_coder2": "none",
+"swim_adjudication": "primary outcome (miss rate) null",
+"swim_double": true
 },
 {
 "pmid": "36606571",
@@ -1204,8 +1355,12 @@
 "main_result": "CH-EUS MASTER-guided EUS-FNA: accuracy 93.8%, sensitivity 90.9%, specificity 100%, not significantly different from control; first-pass diagnostic yield significantly improved (no numbers given)",
 "n": null,
 "in_meta": false,
-"swim": "none",
-"swim_basis": "EUS-FNA diagnostic performance not different from control"
+"swim": "mixed",
+"swim_basis": "No primary outcome named: AI-guided EUS-FNA accuracy not different from control, first-pass diagnostic yield significantly higher",
+"swim_coder1": "none",
+"swim_coder2": "mixed",
+"swim_adjudication": "no named primary; outcomes split",
+"swim_double": true
 },
 {
 "pmid": "36754065",
@@ -1221,7 +1376,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "Detection 2.0% vs 1.3% (P=0.21)"
+"swim_basis": "Detection 2.0% vs 1.3% (P=0.21)",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "37269872",
@@ -1251,7 +1409,10 @@
 "n": null,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No significant difference in adenomas detected"
+"swim_basis": "No significant difference in adenomas detected",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "36509103",
@@ -1281,7 +1442,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher ADR (27-37% vs 10%)"
+"swim_basis": "Higher ADR (27-37% vs 10%)",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "37191195",
@@ -1339,7 +1503,10 @@
 "n": 400,
 "in_meta": false,
 "swim": "none",
-"swim_basis": "No difference in PDR or ADR"
+"swim_basis": "No difference in PDR or ADR",
+"swim_coder1": "none",
+"swim_coder2": "none",
+"swim_double": true
 },
 {
 "pmid": "36228695",
@@ -1369,7 +1536,10 @@
 "n": 290,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Fewer missed stations and structures"
+"swim_basis": "Fewer missed stations and structures",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "34187845",
@@ -1398,8 +1568,12 @@
 "main_result": "Total interpretation time 7.8 vs 7 min (P=0.1); dysplastic areas identified 100% vs 76.9% (P=0.06)",
 "n": 133,
 "in_meta": false,
-"swim": "mixed",
-"swim_basis": "Dysplasia identification 100% vs 76.9% (P=0.06); faster interpretation"
+"swim": "none",
+"swim_basis": "Crossover: dysplasia identification 100% vs 76.9% (P = 0.06); interpretation time not different (P = 0.1)",
+"swim_coder1": "mixed",
+"swim_coder2": "none",
+"swim_adjudication": "no significant outcome",
+"swim_double": true
 },
 {
 "pmid": "35643173",
@@ -1429,7 +1603,10 @@
 "n": 232,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Lower adenoma miss rate"
+"swim_basis": "Lower adenoma miss rate",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "34823258",
@@ -1473,7 +1650,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher diagnostic accuracy of non-experts"
+"swim_basis": "Higher diagnostic accuracy of non-experts",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "35304117",
@@ -1489,7 +1669,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "About 2-fold lower neoplasia miss rate"
+"swim_basis": "About 2-fold lower neoplasia miss rate",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "32968933",
@@ -1505,7 +1688,10 @@
 "n": 150,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher polyp detection rate"
+"swim_basis": "Higher polyp detection rate",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "34477306",
@@ -1520,8 +1706,12 @@
 "main_result": "PDR 38.8% vs 36.2% (p=0.183); PPC-Plus 0.5 vs 0.4 (p<0.05)",
 "n": null,
 "in_meta": false,
-"swim": "mixed",
-"swim_basis": "No overall polyp detection gain; more easily missed polyps"
+"swim": "none",
+"swim_basis": "Polyp detection rate 38.8% vs 36.2% (p = 0.183); more easily missed polyps detected",
+"swim_coder1": "mixed",
+"swim_coder2": "none",
+"swim_adjudication": "primary outcome null",
+"swim_double": true
 },
 {
 "pmid": "34297944",
@@ -1537,7 +1727,10 @@
 "n": 1812,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Lower gastric neoplasm miss rate"
+"swim_basis": "Lower gastric neoplasm miss rate",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "33429441",
@@ -1553,7 +1746,10 @@
 "n": 1050,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Better EGD quality"
+"swim_basis": "Better EGD quality",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "34887491",
@@ -1568,8 +1764,12 @@
 "main_result": "MyCoach vs control net difference = 3568.9 steps/day (95% CI: 1483-5655), P <0.001",
 "n": 42,
 "in_meta": false,
-"swim": "unclear",
-"swim_basis": "Results not reported in the abstract"
+"swim": "ai",
+"swim_basis": "3-arm: voice AI coaching vs control +3,569 steps/day (P < 0.001); text-message AI arm vs control not reported",
+"swim_coder1": "unclear",
+"swim_coder2": "ai",
+"swim_adjudication": "between-arm result present in abstract",
+"swim_double": true
 },
 {
 "pmid": "34218329",
@@ -1585,7 +1785,10 @@
 "n": 358,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Lower adenoma miss rate"
+"swim_basis": "Lower adenoma miss rate",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "32317241",
@@ -1600,8 +1803,12 @@
 "main_result": "No significant differences in preimplant or Day 30 D90, V100, rectum V100 or D1cc; planning time 2.38±0.96 vs 43.13±58.70 min",
 "n": 41,
 "in_meta": false,
-"swim": "ai",
-"swim_basis": "Non-inferior dosimetry with time savings"
+"swim": "none",
+"swim_basis": "No significant differences in preimplant or day-30 dosimetry (D90, V100, rectal dose); planning time 2.4 vs 43.1 min; no formal non-inferiority test",
+"swim_coder1": "ai",
+"swim_coder2": "none",
+"swim_adjudication": "comparable dosimetry = no significant difference",
+"swim_double": true
 },
 {
 "pmid": "31981518",
@@ -1631,7 +1838,10 @@
 "n": null,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "More serious-illness conversations"
+"swim_basis": "More serious-illness conversations",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "31981517",
@@ -1675,7 +1885,10 @@
 "n": 369,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Lower adenoma miss rate"
+"swim_basis": "Lower adenoma miss rate",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "31898644",
@@ -1691,7 +1904,10 @@
 "n": 1026,
 "in_meta": false,
 "swim": "ai",
-"swim_basis": "Higher polyp and adenoma detection"
+"swim_basis": "Higher polyp and adenoma detection",
+"swim_coder1": "ai",
+"swim_coder2": "ai",
+"swim_double": true
 },
 {
 "pmid": "33403003",
@@ -1777,5 +1993,12 @@
 }
 ]
 }
+},
+"swim_reliability": {
+"n": 68,
+"agreement": 0.824,
+"kappa": 0.691,
+"disagreements": 12,
+"rule": "Direction of the primary outcome (AI vs no-AI arm); secondary outcomes do not change the code; co-primary outcomes in opposite directions = mixed."
 }
 }

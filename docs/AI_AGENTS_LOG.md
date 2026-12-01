@@ -13,7 +13,8 @@ The only automated actor that lives in the repository is **living-search-bot**: 
 | Pasteur (screener G) | Complementary search for records described as randomized but not yet tagged as RCT in PubMed | 472 records screened, 16 additional inclusions | One inclusion moved to "uncertain" by the coordinator |
 | Röntgen (extractor) | Detection-rate data extraction from the 110 abstracts | 46 trials with usable data | All quotes and numbers re-checked word for word against abstracts re-downloaded from PubMed; arm orientation re-read for every trial; 4 trials excluded and 3 adjusted by the coordinator (see `docs/MAPPING_PRISMA_2026-12-01.md`) |
 | Curie (extractor) | Independent second extraction | Stopped by a usage limit before finishing | Replaced by the coordinator's verification above — **no independent double extraction was completed** |
-| Coordinator | SWiM direction-of-effect coding of the 68 trials not pooled; extended ambient-AI / AI-scribe search | `results/evidence_map.json` | Single coder; each direction checked against the abstract |
+| Coordinator + Fleming | SWiM direction-of-effect coding of the 68 trials not pooled, done twice independently (Fleming blinded to the first coding) | `results/evidence_map.json` (`swim_coder1`, `swim_coder2`, `swim`) | Agreement 56/68 (82%), Cohen κ = 0.69; 12 disagreements adjudicated by the coordinator on the primary outcome |
+| Coordinator | Extended ambient-AI / AI-scribe search | `results/evidence_map.json` (`context`) | No oncology RCT found |
 
 ## Website work
 
