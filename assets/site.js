@@ -1,6 +1,6 @@
 /* OncoAI Live — shared code for every page */
 window.OA = (() => {
-const CONFIG = { authors: '', contact: '' };
+const CONFIG = { authors: 'Dr Sasha Benichou (HEGP, AP-HP) · Pr Jean-Emmanuel Bibault (HEGP, AP-HP)', contact: '' };
 const DOMAINS = [
   ['precancerous colorectal lesions (colonoscopy)', 'Precancer: colonoscopy', '--d0', 'colonoscopy'],
   ['screening and early detection', 'Cancer screening', '--d1', 'screening'],
@@ -45,7 +45,7 @@ function chrome(current) {
   t.innerHTML = Object.keys(short).map(u => `<a href="${u}" aria-label="${short[u]}"${u === current ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[u]}</svg><span class="fl">${short[u]}</span><span class="ab" aria-hidden="true">${abbr[u] || short[u]}</span></a>`).join('');
   document.body.append(t);
   const f = document.createElement('footer'); f.className = 'site wrap';
-  f.innerHTML = `<div class="glass"><span>OncoAI Live · living systematic review of randomized trials of AI in oncology</span><span><a href="living-search/oncoai_times.html">The OncoAI Times</a> · <a href="about.html">About</a></span></div>`;
+  f.innerHTML = `<div class="glass"><span>OncoAI Live · living systematic review of randomized trials of AI in oncology${CONFIG.authors ? '<br>' + esc(CONFIG.authors) : ''}</span><span><a href="living-search/oncoai_times.html">The OncoAI Times</a> · <a href="about.html">About</a></span></div>`;
   document.body.append(f);
 }
 async function load(paths) {
