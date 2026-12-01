@@ -34,4 +34,4 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add living-search/data/
           git diff --cached --quiet || git commit -m "Weekly PubMed update: $(date -u +%Y-%m-%d)"
-          git push
+          git pull --rebase origin main && git push
