@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Categories · OncoAI Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<main class="wrap">
+<section class="pagehead">
+  <div class="chips" id="pick" style="margin-bottom:18px"></div>
+  <h1 id="title">Category</h1>
+  <p class="lede" id="lede"></p>
+  <div class="figs" id="figs"></div>
+</section>
+<section style="padding-top:0">
+  <div class="glass panel">
+    <div class="sec-head" style="margin-bottom:10px"><div><h3>Meta-analysis in this category</h3><p class="note" id="maNote"></p></div>
+      <div class="seg" id="cmp"><button data-c="assist" aria-pressed="true">AI-assisted</button><button data-c="replace" aria-pressed="false">AI replacing a human step</button></div></div>
+    <div class="est" id="est"></div>
+    <div class="fwrap" id="fp"></div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="sec-head"><div><h2>Trials in this category</h2><p class="note">Main result summarised from each abstract (not yet verified). Meta-analysis numbers were checked word for word.</p></div><a id="allLink" href="trials.html">Open with filters →</a></div>
+  <div class="list glass" id="list"></div>
+</section>
+</main>
+<script>
+{
+const { DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
+chrome('category.html');
+const LEDE = {
+  colonoscopy: 'AI during colonoscopy to detect or characterise adenomas and polyps: precancerous colorectal lesions, kept apart from cancer screening.',
+  screening: 'AI for screening and early detection of cancer itself: upper gastrointestinal endoscopy, mammography, chest imaging.',
+  diagnosis: 'AI that guides diagnosis and staging, such as targeted prostate biopsy or skin-lesion classification.',
+  radiotherapy: 'AI in radiotherapy: auto-contouring, treatment planning and adaptive workflows.',
+  systemic: 'AI-driven decisions around systemic treatment, surgery and procedures: risk prediction, decision support, guidance.',
+  supportive: 'AI tools for patients and care teams during and after treatment: chatbots, language models, apps, symptom management.'
+};
+let D = {}, cmp = 'assist';
+function render() {
+  const key = (location.hash.slice(1) || 'colonoscopy'), dm = BYSLUG[key] || DOMAINS[0], col = DCOL[dm[0]];
+  $('pick').innerHTML = DOMAINS.map(d => `<a class="chip" href="#${d[3]}" aria-pressed="${d === dm}" style="text-decoration:none">${esc(d[1])}</a>`).join('');
+  document.title = `${dm[1]} · OncoAI Live`;
+  $('title').textContent = dm[1]; $('lede').textContent = LEDE[dm[3]];
+  $('allLink').href = `trials.html#category=${dm[3]}`;
+  const trials = D.map ? D.map.trials.filter(t => t.domain === dm[0]) : [];
+  const F = D.forest && D.forest[cmp] && D.forest[cmp].DET, b = F && F.by_domain && F.by_domain[dm[0]];
+  const inMeta = trials.filter(t => t.in_meta).length;
+  $('figs').innerHTML = [[fmt(trials.length), 'trials included'], [fmt(inMeta), 'in the meta-analysis'],
+    [b && b.est ? f2(b.est) : '—', 'pooled RR, detection rate'], [b && b.est ? Math.round(b.i2) + '%' : '—', 'heterogeneity (I²)']]
+    .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  $('maNote').textContent = prelimNote(D);
+  const st = F ? F.studies.filter(t => t.domain === dm[0]).sort((a, c) => a.est - c.est) : [];
+  if (!st.length) {
+    $('est').innerHTML = '';
+    $('fp').innerHTML = `<div class="empty">No pooled analysis for this category yet: ${trials.length ? 'the included trials do not share a common endpoint with extracted effect sizes (detection rate).' : 'no trial included.'} Their individual results are listed below.</div>`;
+  } else {
+    const rows = st.map(t => ({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col }));
+    rows.push(poolRow(st.length > 1 ? 'Pooled (random effects)' : 'Single trial, not pooled', st.length > 1 ? b : null, col));
+    forestSVG($('fp'), rows, F.measure, F.favours_low);
+    $('est').innerHTML = estBoxes(b, F.measure);
+  }
+  $('list').innerHTML = trials.map(trialRow).join('') || '<div class="row"><span></span><span>No trial in this category yet.</span></div>';
+}
+$('cmp').querySelectorAll('button').forEach(x => x.onclick = () => { cmp = x.dataset.c; $('cmp').querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); render(); });
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+(async () => { D = await load(['map', 'forest']); render(); })();
+}
+</script>
+</body>
+</html>

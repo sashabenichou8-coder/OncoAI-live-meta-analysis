@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Methods · OncoAI Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<main class="wrap">
+<section class="pagehead">
+  <h1>Methods</h1>
+  <p class="lede">Predefined eligibility criteria, a sensitive PubMed strategy run weekly, title/abstract then full-text selection, and random-effects meta-analysis of ratio measures.</p>
+</section>
+<section style="padding-top:0">
+  <h2>PRISMA 2020 flow diagram</h2>
+  <p class="note" id="prismaNote" style="margin-bottom:12px"></p>
+  <div class="prisma glass" id="prismaDia" role="img" aria-label="PRISMA flow diagram"></div>
+</section>
+<section>
+  <h2 style="margin-bottom:12px">Eligibility (PICOS)</h2>
+  <div class="pico">
+    <div class="glass"><b>Population</b><p>People screened for, diagnosed with or treated for any cancer, including haematological malignancies and precancerous lesions.</p></div>
+    <div class="glass"><b>Intervention</b><p>An AI tool (machine learning, deep learning, CADe/CADx, NLP, large language models) used prospectively in care and randomized.</p></div>
+    <div class="glass"><b>Comparator</b><p>The same care without the tool: AI-assisted vs standard care, or AI replacing a human step vs the usual workflow.</p></div>
+    <div class="glass"><b>Outcomes</b><p>Detection rate (RR), recall or false-positive rate (RR), overall survival (HR), acute care use (RR).</p></div>
+    <div class="glass"><b>Design</b><p>Randomized trials, individual or cluster, main report, in English, published from 1 January 2010.</p></div>
+  </div>
+</section>
+<section>
+  <h2 style="margin-bottom:12px">Search, synthesis and updates</h2>
+  <div class="glass panel prose">
+    <p><b>Search.</b> PubMed with MeSH and free-text terms for cancer, artificial intelligence and randomized design; bare “AI” is not searched because it also means aromatase inhibitor. Records not yet indexed as randomized trials are captured through title/abstract terms. EMBASE is searched manually at each six-monthly update. Full strategy: <a href="docs/SEARCH_STRATEGY.md">docs/SEARCH_STRATEGY.md</a>.</p>
+    <p><b>Synthesis.</b> Random-effects meta-analysis (REML, metafor) of risk ratios, overall and by category, with 95% prediction intervals and meta-regression for subgroup differences. Cluster-randomized trials contribute their cluster-adjusted ratio. Tandem (back-to-back) designs are not pooled with parallel trials.</p>
+  </div>
+  <div class="steps">
+    <div class="glass now"><b>Weekly</b><span>Automated PubMed search every Monday; new records screened in The OncoAI Times.</span></div>
+    <div class="glass"><b>Every six months</b><span>Full update with EMBASE, full-text review, risk of bias (RoB 2) and re-estimation.</span></div>
+    <div class="glass"><b>Protocol</b><span>PROSPERO registration pending.</span></div>
+  </div>
+</section>
+</main>
+<script>
+{
+const { $, esc, fmt, fmtDate, chrome, load } = OA;
+chrome('methods.html');
+(async () => {
+  const D = await load(['map', 'state', 'archive', 'decisions', 'manual']);
+  const st = D.state || {}, m = D.manual || {};
+  const live = typeof st.total_records_identified === 'number' && st.total_records_identified > 0 && Array.isArray(D.archive);
+  let p, note;
+  if (live) {
+    const dec = Object.values(D.decisions || {});
+    p = { identified: st.total_records_identified, sources: [{ label: 'PubMed + EMBASE (cumulative)', n: st.total_records_identified }],
+      duplicates_removed: Math.max(0, st.total_records_identified - D.archive.length), screened: D.archive.length,
+      excluded: dec.filter(d => d.decision === 'excluded').length, excluded_reasons: [], fulltext: dec.filter(d => d.decision === 'included').length,
+      ft_excluded: m.full_text_excluded_total, ft_reasons: m.full_text_exclusion_reasons || [], included: m.included_trials, meta: null };
+    note = 'Living search, cumulative from 1 January 2010' + (st.last_run ? ' to ' + fmtDate(st.last_run) : '') + '.';
+  } else if (D.map) {
+    const q = D.map.prisma;
+    p = { identified: q.identified, sources: q.sources || [], duplicates_removed: q.duplicates_removed, screened: q.screened, excluded: q.excluded,
+      excluded_reasons: q.excluded_reasons, fulltext: q.included + q.uncertain, provisional: q.included, uncertain: q.uncertain,
+      ft_excluded: null, ft_reasons: [], included: q.included, prelim: true, meta: q.meta_included, meta_note: q.meta_note };
+    note = `Preliminary mapping, PubMed, searched ${fmtDate(D.map.snapshot_date)}. Title/abstract screening done; full-text stage not started, so the included total is provisional.`;
+  } else { $('prismaDia').textContent = 'Not available yet.'; return; }
+  $('prismaNote').textContent = note;
+  const box = (cls, head, n, extra) => `<div class="pb ${cls}"><div class="h">${esc(head)}</div>${n === undefined ? '' : `<b>${n === null ? '—' : fmt(n)}</b>`}${extra || ''}</div>`;
+  const ul = items => items && items.length ? `<ul>${items.map(i => `<li>${esc(i.label)}: ${fmt(i.n)}</li>`).join('')}</ul>` : '';
+  const down = '<div class="gap"></div><div class="pdown"></div><div class="gap"></div>';
+  const ftPending = p.ft_excluded === null || p.ft_excluded === undefined;
+  let h = `<div class="st">Identification</div>` + box('', 'Records identified', p.identified, ul(p.sources)) + box('side', 'Removed before screening', undefined, `<ul><li>Duplicate records: ${fmt(p.duplicates_removed)}</li></ul>`);
+  h += down + `<div class="st">Screening</div>` + box('', 'Records screened (title/abstract)', p.screened) + box('side', 'Records excluded', p.excluded, ul(p.excluded_reasons));
+  h += down + `<div class="st">Eligibility</div>` + box(ftPending ? 'todo' : '', 'Reports to assess on full text', p.fulltext, p.provisional !== undefined ? `<div class="s">${fmt(p.provisional)} included at title/abstract + ${fmt(p.uncertain)} uncertain</div>` : '')
+     + box(ftPending ? 'side todo' : 'side', 'Reports excluded at full text', ftPending ? undefined : p.ft_excluded, ftPending ? '<div class="s">Pending full-text review</div>' : ul(p.ft_reasons));
+  h += down + `<div class="st">Included</div>` + box('fin', 'Total trials included in the review', typeof p.included === 'number' ? p.included : null, p.prelim ? '<div class="s">Provisional: title/abstract stage</div>' : '') + '<div class="gap"></div>';
+  if (typeof p.meta === 'number') h += down + `<div class="st">Synthesis</div>` + box('meta', 'Included in the meta-analysis', p.meta, `<div class="s">${esc(p.meta_note || '')}</div>`) + '<div class="gap"></div>';
+  $('prismaDia').innerHTML = h;
+})();
+}
+</script>
+</body>
+</html>

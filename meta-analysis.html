@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Meta-analysis · OncoAI Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<main class="wrap">
+<section class="pagehead">
+  <div class="sec-head" style="margin:0"><div><h1>Meta-analysis</h1><p class="lede">All categories pooled, then each category separately.</p></div>
+    <div class="seg" id="cmp"><button data-c="assist" aria-pressed="true">AI-assisted vs standard care</button><button data-c="replace" aria-pressed="false">AI replacing a human step</button></div></div>
+  <p class="note" id="maNote"></p>
+</section>
+<section style="padding-top:0">
+  <div class="glass panel">
+    <div class="ctl"><label>Endpoint<select id="ep"></select></label></div>
+    <h3 style="margin-bottom:10px">By category</h3>
+    <div class="tablewrap"><table class="res" id="tbl"></table></div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="glass panel">
+    <div class="sec-head" style="margin-bottom:10px"><h3>Forest plot, all categories</h3><span class="note" id="fpLinks"></span></div>
+    <div class="est" id="est"></div>
+    <div class="fwrap" id="fp"></div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="glass panel">
+    <h3 style="margin-bottom:10px">Subgroups</h3>
+    <div class="ctl"><label>Factor<select id="fac"></select></label></div>
+    <div class="fwrap" id="sg"></div>
+  </div>
+</section>
+</main>
+<script>
+{
+const { DOMAINS, DCOL, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote } = OA;
+chrome('meta-analysis.html');
+let cmp = 'assist', D = {};
+function render() {
+  const F = D.forest && D.forest[cmp], eps = F ? Object.keys(F) : [];
+  fill($('ep'), eps.length ? eps.map(k => [k, ENDPOINTS[k] || k]) : Object.entries(ENDPOINTS));
+  const ep = $('ep').value, d = F && F[ep];
+  if (!d) {
+    ['tbl', 'est'].forEach(id => $(id).innerHTML = '');
+    $('fp').innerHTML = '<div class="empty">No extracted effect sizes for this comparison yet.</div>';
+    $('sg').innerHTML = '<div class="empty">Subgroup estimates appear with the first analysis.</div>'; $('fpLinks').textContent = ''; return;
+  }
+  const line = (label, col, b, link) => `<tr${col ? '' : ' class="all"'}><td>${col ? `<span class="dot" style="background:${col}"></span>` : ''}${link ? `<a href="${link}">${esc(label)}</a>` : esc(label)}</td><td>${fmt(b ? b.k : 0)}</td><td>${b && b.est ? `${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]` : (b && b.k === 1 ? 'single trial' : '—')}</td><td>${b && b.est ? pfmt(b.p) : '—'}</td><td>${b && b.est ? Math.round(b.i2) + '%' : '—'}</td></tr>`;
+  $('tbl').innerHTML = `<thead><tr><th>Category</th><th>Trials</th><th>${esc(d.measure)} [95% CI]</th><th>p</th><th>I²</th></tr></thead><tbody>`
+    + line('All categories', null, d.pooled)
+    + DOMAINS.map(x => line(x[1], DCOL[x[0]], d.by_domain && d.by_domain[x[0]], `category.html#${x[3]}`)).join('') + '</tbody>';
+  const rows = [];
+  DOMAINS.forEach(x => {
+    const st = d.studies.filter(t => t.domain === x[0]).sort((a, b) => a.est - b.est); if (!st.length) return;
+    rows.push({ type: 'head', label: `${x[1]} (k = ${st.length})` });
+    st.forEach(t => rows.push({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col: DCOL[x[0]] }));
+    if (st.length > 1) rows.push(poolRow('Subtotal', d.by_domain[x[0]], DCOL[x[0]]));
+  });
+  rows.push(poolRow('Overall (random effects)', d.pooled, 'var(--lead)'));
+  forestSVG($('fp'), rows, d.measure, d.favours_low);
+  $('est').innerHTML = estBoxes(d.pooled, d.measure);
+  const base = `figures/Forest_${ep}_by_domain${cmp === 'replace' ? '_replace' : ''}`;
+  $('fpLinks').innerHTML = `R figure: <a href="${base}.pdf">PDF</a> · <a href="${base}.png">PNG</a>`;
+  const facs = Object.keys(d.subgroups || {});
+  fill($('fac'), facs.length ? facs.map(k => [k, FACTORS[k] || k]) : [['', 'No subgroup with ≥ 2 categories yet']]);
+  const sg = d.subgroups && d.subgroups[$('fac').value];
+  if (!sg) { $('sg').innerHTML = '<div class="empty">Not enough trials per subgroup yet.</div>'; return; }
+  const sr = sg.levels.map(l => poolRow(`${l.level} (k = ${l.k})`, l.est ? l : null, 'var(--lav)'));
+  sr.push({ type: 'head', label: `Test for subgroup differences: p ${pfmt(sg.p_interaction)}` });
+  forestSVG($('sg'), sr, d.measure, d.favours_low);
+}
+$('cmp').querySelectorAll('button').forEach(b => b.onclick = () => { cmp = b.dataset.c; $('cmp').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+['ep', 'fac'].forEach(id => $(id).addEventListener('change', render));
+(async () => { D = await load(['map', 'forest']); $('maNote').textContent = prelimNote(D); render(); })();
+}
+</script>
+</body>
+</html>

@@ -40,7 +40,9 @@
 "n": 472
 }
 ],
-"fulltext_assessed": null
+"fulltext_assessed": null,
+"meta_included": 42,
+"meta_note": "Detection-rate meta-analysis (abstract data): 41 AI-assisted + 1 AI replacing a human step"
 },
 "trials": [
 {
@@ -51,7 +53,11 @@
 "journal": "JMIR Mhealth Uhealth",
 "theme": "Patient-facing tools (LLM, chatbots, apps)",
 "domain": "supportive care and follow-up",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": "Maximum mouth opening, symmetry, exercise frequency, health beliefs",
+"main_result": "Maximum mouth opening improved vs control (P=.04); exercise frequency P=.001 (no effect sizes in abstract)",
+"n": 109,
+"in_meta": false
 },
 {
 "pmid": "41689094",
@@ -61,7 +67,11 @@
 "journal": "J Transl Med",
 "theme": "Patient-facing tools (LLM, chatbots, apps)",
 "domain": "supportive care and follow-up",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Dialogue quality (empathy, frustration, emotional regulation, factuality, integrity, satisfaction)",
+"main_result": "AT factuality 4.12 ± 0.86 vs 3.39 ± 1.21 (P<0.001); PP satisfaction 3.73 ± 0.11 vs 3.19 ± 0.18 (P<0.001); RCS empathy 3.88 ± 0.67 vs 4.42 ± 0.53 (P=0.002, favouring control)",
+"n": 2062,
+"in_meta": false
 },
 {
 "pmid": "41539978",
@@ -71,7 +81,11 @@
 "journal": "Psychooncology",
 "theme": "Patient-facing tools (LLM, chatbots, apps)",
 "domain": "supportive care and follow-up",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": null,
+"main_result": "Depression reduction vs usual care d=0.92 (AI) and 0.98 (clinician); anxiety d=0.59 vs 0.66",
+"n": 120,
+"in_meta": false
 },
 {
 "pmid": "42172520",
@@ -81,7 +95,11 @@
 "journal": "Agri",
 "theme": "Procedural guidance (surgery, anaesthesia)",
 "domain": "supportive care and follow-up",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "VAS pain at 12 h",
+"main_result": "VAS at 12 h and 24 h significantly lower with AI-USG (p=0.005, p<0.001); no numeric means in abstract",
+"n": 70,
+"in_meta": false
 },
 {
 "pmid": "41876649",
@@ -91,7 +109,11 @@
 "journal": "Nat Med",
 "theme": "Imaging (breast, lung)",
 "domain": "diagnosis and staging",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Time to CT and time to lung cancer diagnosis",
+"main_result": "Median time to CT 53 vs 53 days; ratio of geometric means 0.97 (95% CI 0.93-1.02; P=0.31); time to diagnosis 44 vs 46 days (ratio 0.98; P=0.84)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "41087293",
@@ -101,7 +123,11 @@
 "journal": "Eur Urol",
 "theme": "Procedural guidance (surgery, anaesthesia)",
 "domain": "systemic therapy and decision support",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Positive surgical margins (PSM)",
+"main_result": "Overall PSM 22% vs 39% (p=0.047); 3D-guided excisional biopsy positivity 52% vs 13% (p=0.001)",
+"n": 133,
+"in_meta": false
 },
 {
 "pmid": "41848489",
@@ -111,7 +137,11 @@
 "journal": "AJR Am J Roentgenol",
 "theme": "Imaging (breast, lung)",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Interpretation time and nodule detection rates",
+"main_result": "Interpretation time 187 vs 172 s (p=.23); Lung-RADS-positive nodule detection 16.9% vs 10.3% (p=.03)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "41922731",
@@ -121,7 +151,11 @@
 "journal": "NPJ digital medicine",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "adenoma detection rate (ADR)",
+"main_result": "ADR 34.5% vs 32.9%; p = 0.656",
+"n": 933,
+"in_meta": true
 },
 {
 "pmid": "42462747",
@@ -131,7 +165,11 @@
 "journal": "Lancet Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma detection (proportion of patients with adenoma)",
+"main_result": "ADR 33.8% (123/364) CADe vs 30.9% (114/369) HD-WL; OR 1.14 (95% CI 0.83-1.57); p=0.41",
+"n": 757,
+"in_meta": true
 },
 {
 "pmid": "41306099",
@@ -141,7 +179,11 @@
 "journal": "Gut Liver",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 52.3% vs 36.1% (p<0.001); PDR 72.2% vs 54.5%",
+"n": 998,
+"in_meta": true
 },
 {
 "pmid": "41984482",
@@ -151,7 +193,11 @@
 "journal": "JAMA Netw Open",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR (noninferiority/superiority)",
+"main_result": "ADR 58.5% (395/675) vs 53.3% (363/681); difference 5.2 pp (95% CI -0.1 to 10.5); noninferior, superiority not significant",
+"n": 1356,
+"in_meta": true
 },
 {
 "pmid": "42365851",
@@ -161,7 +207,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 57.4% vs 58.8%; aRR 1.02 (95% CI 0.95-1.10)",
+"n": 5309,
+"in_meta": true
 },
 {
 "pmid": "41548723",
@@ -171,7 +221,11 @@
 "journal": "Gastrointest Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenomas per colonoscopy (APC) and percent positive agreement (PPA)",
+"main_result": "APC 0.74 vs 0.60 (P=.0002); PPA difference -0.06 (95% CI -0.15 to 0.03); ADR 42.9% vs 38.9%",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "41935575",
@@ -181,7 +235,11 @@
 "journal": "Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ITT ADR 54.6% vs 51.1%; OR 1.15 (95% CI 0.85-1.55)",
+"n": 696,
+"in_meta": false
 },
 {
 "pmid": "42331035",
@@ -191,7 +249,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 60.8% vs 57.7%; aRR 1.05 (95% CI 0.94-1.17)",
+"n": 857,
+"in_meta": true
 },
 {
 "pmid": "41801173",
@@ -201,7 +263,11 @@
 "journal": "Gastroenterology",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Detection rate of gastric neoplasms after pathologic review",
+"main_result": "1.42% vs 1.25%; RR 1.13 (0.92-1.38); P=.25",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "41854124",
@@ -211,7 +277,11 @@
 "journal": "Colorectal Dis",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR and advanced colorectal neoplasia detection rate",
+"main_result": "ADR 61.5% AI vs 69.8% no AI (p=0.097); advanced neoplasia 37.9% vs 36.3% (p=0.753)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "40789324",
@@ -221,7 +291,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenomas per colonoscopy (APC)",
+"main_result": "APC 1.39 vs 1.05; IRR 1.32 (95% CI 1.14-1.54); trial terminated early at interim",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "42838765",
@@ -231,7 +305,11 @@
 "journal": "Dig Liver Dis",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 66.6% vs 61.0% (p=0.160); APC 1.80 vs 1.32 (p<0.001)",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "41563802",
@@ -241,7 +319,11 @@
 "journal": "United European Gastroenterol J",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Advanced adenoma detection rate (AADR)",
+"main_result": "AADR 21.3% vs 20.5% (p=0.794); ADR 67.6% vs 59.8% (p=0.012)",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "42250891",
@@ -251,7 +333,11 @@
 "journal": "Gastroenterology",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR +4.2 pp (50.7% to 54.9%) at CADe sites vs -0.7 pp (51.8% to 51.1%) at control sites",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "41866135",
@@ -261,7 +347,11 @@
 "journal": "J Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Endoscopist gaze-shift distance",
+"main_result": "30.7±10.7 vs 32.7±8.7 pixels/30 ms (p=0.450)",
+"n": 59,
+"in_meta": false
 },
 {
 "pmid": "41022225",
@@ -271,7 +361,11 @@
 "journal": "Gastrointest Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 40.5% vs 35.0% (mean difference 5.5%, 95% CI -4.3 to 15.3); right-sided ADR 24.1% vs 16.5%",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "41620232",
@@ -281,7 +375,11 @@
 "journal": "Lancet",
 "theme": "Imaging (breast, lung)",
 "domain": "screening and early detection",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": "Interval cancer rate",
+"main_result": "1.55 vs 1.76 per 1000; proportion ratio 0.88 (95% CI 0.65-1.18), non-inferior; sensitivity 80.5% vs 73.8% (p=0.031); specificity 98.5% both",
+"n": 105934,
+"in_meta": false
 },
 {
 "pmid": "41943654",
@@ -291,7 +389,11 @@
 "journal": "Clinical endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR, SDR and NDR",
+"main_result": "ADR 46.7% vs 53.1% (p=0.13); SDR 8.2% vs 8.5% (p=0.90); NDR 52.3% vs 56.6% (p=0.30) (LCI vs LCI+AI)",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "42185305",
@@ -301,7 +403,11 @@
 "journal": "Nat Commun",
 "theme": "Risk prediction / clinical decision support",
 "domain": "systemic therapy and decision support",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "TDI rate / suitability; co-primary safety: anastomotic leakage",
+"main_result": "TDI rate 18.6% vs 40.5% (P<0.001); AL 2.4% vs 2.7% (P=0.753)",
+"n": 872,
+"in_meta": false
 },
 {
 "pmid": "41287376",
@@ -311,7 +417,11 @@
 "journal": "J Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 63.4% vs 57.3% (p=0.08); multivariable OR 1.38 (95% CI 1.01-1.89)",
+"n": 776,
+"in_meta": true
 },
 {
 "pmid": "40293139",
@@ -321,7 +431,11 @@
 "journal": "Am J Gastroenterol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "Adjusted ADR 40.6% vs 38.3%; observed median examiner ADR 40.0% vs 37.5%",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "40812472",
@@ -331,7 +445,11 @@
 "journal": "Clin Gastroenterol Hepatol",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "diagnosis and staging",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Accuracy/sensitivity/specificity of nonexpert optical diagnosis",
+"main_result": "Accuracy 65.3% vs 59.9% (P=.24); sensitivity 68.6% vs 63.9%; specificity 60.8% vs 53.3%",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "42744673",
@@ -341,7 +459,11 @@
 "journal": "Dig Liver Dis",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Incremental adenoma detection rate",
+"main_result": "Per-polyp IDR 33.3% vs 11.1%; OR 4.0 (95% CI 0.68-23.40); p=0.124",
+"n": 100,
+"in_meta": false
 },
 {
 "pmid": "41973864",
@@ -351,7 +473,11 @@
 "journal": "JMIR Aging",
 "theme": "Risk prediction / clinical decision support",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Decisional conflict",
+"main_result": "DCS total mean difference -3.77 (95% CI -5.55 to -1.99); P<.001",
+"n": 367,
+"in_meta": false
 },
 {
 "pmid": "39814659",
@@ -361,7 +487,11 @@
 "journal": "Dig Liver Dis",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 50.2% vs 40.5% (p=0.001); APC 1.16 vs 0.80 (p<0.001)",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "40592476",
@@ -371,7 +501,11 @@
 "journal": "Endoscopy",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Detection rate of UGI cancer-related lesions and cancer",
+"main_result": "Cancer-related lesions 8.00% vs 5.55%; cancer 1.93% vs 1.21% (both P<0.001)",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "41449203",
@@ -381,7 +515,11 @@
 "journal": "NPJ digital medicine",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "co-primary: APC (superiority) and positive percent agreement (non-inferiority)",
+"main_result": "APC 0.82 vs 0.62, Ratio 1.33 [95% CI 1.06-1.67]; PPA non-inferior",
+"n": 841,
+"in_meta": false
 },
 {
 "pmid": "39860586",
@@ -391,7 +529,11 @@
 "journal": "Journal of clinical medicine",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "adenoma detection rate (ADR)",
+"main_result": "ADR 47.1% vs 37.3%, p = 0.3",
+"n": 102,
+"in_meta": true
 },
 {
 "pmid": "39348179",
@@ -401,7 +543,11 @@
 "journal": "J Natl Cancer Inst",
 "theme": "Risk prediction / clinical decision support",
 "domain": "supportive care and follow-up",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Proportion of visits with prognosis documentation within 14 days",
+"main_result": "2.9% vs 1.1% (adjusted OR 4.3, P<.001); ACP documentation 7.7% vs 1.8% (aOR 14.2)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "41226043",
@@ -411,7 +557,11 @@
 "journal": "Diagnostics (Basel, Switzerland)",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "adenoma miss rate (AMR), tandem design",
+"main_result": "AMR 21.3% vs 18.1%, p = 0.5",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "40257799",
@@ -421,7 +571,11 @@
 "journal": "JAMA Netw Open",
 "theme": "Risk prediction / clinical decision support",
 "domain": "systemic therapy and decision support",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Clinical trial enrollment rate",
+"main_result": "2.20% vs 2.03%; difference 0.18 pp (95% CI -0.25 to 0.58); P=.41",
+"n": 20707,
+"in_meta": false
 },
 {
 "pmid": "40611562",
@@ -431,7 +585,11 @@
 "journal": "Dig Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 50.7% vs 54.5%; adjusted RR 0.93 (95% CI 0.83-1.05)",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "40215593",
@@ -441,7 +599,11 @@
 "journal": "Eur J Cancer",
 "theme": "Patient-facing tools (LLM, chatbots, apps)",
 "domain": "supportive care and follow-up",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": "Change in HADS scores before second chemotherapy cycle",
+"main_result": "HADS-Anxiety median 6 vs 8 (P=0.002); HADS-Depression 6 vs 9 (P<0.001)",
+"n": 160,
+"in_meta": false
 },
 {
 "pmid": "40897874",
@@ -451,7 +613,11 @@
 "journal": "Surg Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Polyp detection rate",
+"main_result": "PDR 67.18% vs 56.92%",
+"n": 390,
+"in_meta": false
 },
 {
 "pmid": "41345775",
@@ -461,7 +627,11 @@
 "journal": "NPJ precision oncology",
 "theme": "Risk prediction / clinical decision support",
 "domain": "systemic therapy and decision support",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": null,
+"main_result": "Response rates 93.0% (standard) and 96.8% (experimental); model 92% accuracy",
+"n": 120,
+"in_meta": false
 },
 {
 "pmid": "39317205",
@@ -471,7 +641,11 @@
 "journal": "Endoscopy",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Detection rate of ESCC by nonexperts",
+"main_result": "Nonexperts 47% vs 45% (P=0.93); all endoscopists 57% vs 50% (P=0.70)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "40090348",
@@ -481,7 +655,11 @@
 "journal": "Lancet Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": "Minimal ablative margin on post-ablation intraprocedural CT",
+"main_result": "Mean minimal ablative margin 5.9 mm vs 2.2 mm (p<0.0001); control enrolment halted at interim",
+"n": 50,
+"in_meta": false
 },
 {
 "pmid": "39881074",
@@ -491,7 +669,11 @@
 "journal": "Breast Cancer Res Treat",
 "theme": "Imaging (breast, lung)",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Time to additional imaging (T_A) and time to biopsy diagnosis (T_B)",
+"main_result": "T_A reduced 25% (6.4 fewer days; p<0.001); T_B reduced 30% (16.8 fewer days; p=0.003); control T_A 25.6 d, T_B 55.9 d",
+"n": 1000,
+"in_meta": false
 },
 {
 "pmid": "41530068",
@@ -501,7 +683,11 @@
 "journal": "Rev Gastroenterol Peru",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 50.8% vs 45.9% (p=0.20)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "38749482",
@@ -511,7 +697,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 38.4% vs 37.7% (P=0.43); APC 0.66 vs 0.66",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "38395537",
@@ -521,7 +711,11 @@
 "journal": "Lancet Digit Health",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenomas per colonoscopy and adenomas per extraction",
+"main_result": "APC 0.70 vs 0.51, p=0.015 (effect ratio 1.372, 95% CI 1.068-1.769); APE 0.59 vs 0.66, p<0.001 non-inferiority",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "39455850",
@@ -531,7 +725,11 @@
 "journal": "Sci Rep",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Polyp detection rate (PDR)",
+"main_result": "AI group significantly higher PDR and ADR (no numeric rates in abstract); multivariate OR 1.50 (context truncated)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "39033774",
@@ -541,7 +739,11 @@
 "journal": "Lancet Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Mean adenomas per colonoscopy",
+"main_result": "0.64 vs 0.64; adjusted rate ratio 1.03 (95% CI 0.72-1.47); p=0.87",
+"n": 430,
+"in_meta": false
 },
 {
 "pmid": "39533250",
@@ -551,7 +753,11 @@
 "journal": "BMC Med",
 "theme": "AI-guided diagnosis / biopsy (prostate, skin)",
 "domain": "diagnosis and staging",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Detection rate of clinically significant PCa (csPCa)",
+"main_result": "csPCa (TB+SB) 58.64% vs 46.56% (p=0.018) patient level",
+"n": 380,
+"in_meta": true
 },
 {
 "pmid": "38630847",
@@ -561,7 +767,11 @@
 "journal": "Sci Transl Med",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "High-risk oesophageal lesion (HrEL) detection rate",
+"main_result": "ITT 1.8% (28/1556) vs 0.9% (14/1561); P=0.029",
+"n": 3117,
+"in_meta": true
 },
 {
 "pmid": "37918685",
@@ -571,7 +781,11 @@
 "journal": "Clin Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma detection rate",
+"main_result": "57.5% vs 44.5%; adjusted RR 1.41 (95% CI 1.17-1.72); P<.001",
+"n": 766,
+"in_meta": true
 },
 {
 "pmid": "37952555",
@@ -581,7 +795,11 @@
 "journal": "Lancet Gastroenterol Hepatol",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Miss rate of superficial ESCC and precancerous lesions (per lesion/per patient)",
+"main_result": "Per-lesion miss rate 1.7% (2/118) vs 6.7% (6/90); RR 0.25 (95% CI 0.06-1.08); p=0.079",
+"n": 11846,
+"in_meta": false
 },
 {
 "pmid": "37536635",
@@ -591,7 +809,11 @@
 "journal": "Gastrointest Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma miss rate",
+"main_result": "AMR 18.82% AI-assisted novices vs 43.69% novices (P<.001); vs experts 26.97% (noninferiority met)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "39329071",
@@ -601,7 +823,11 @@
 "journal": "European urology open science",
 "theme": "Patient-facing tools (LLM, chatbots, apps)",
 "domain": "supportive care and follow-up",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": null,
+"main_result": "information needs decreased significantly more in the chatbot group (p = 0.035)",
+"n": 112,
+"in_meta": false
 },
 {
 "pmid": "39281103",
@@ -611,7 +837,11 @@
 "journal": "EClinicalMedicine",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "detection of early UGI neoplasms",
+"main_result": "6.1% (56/914) vs 2.3% (21/915); P = 0.0001",
+"n": 1840,
+"in_meta": true
 },
 {
 "pmid": "38305278",
@@ -621,7 +851,11 @@
 "journal": "Am J Gastroenterol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR (Endocuff-AI vs AI)",
+"main_result": "ADR Endocuff-AI 58.7%, AI 53.8%, HD 46.3%; both AI arms > HD (all P<0.01)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "38290758",
@@ -631,7 +865,11 @@
 "journal": "BMJ Open Gastroenterol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 41% vs 43% (no significant difference); SSL detection 22% vs 11% (p=0.004)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "37079002",
@@ -641,7 +879,11 @@
 "journal": "Dig Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Trainees' ADR",
+"main_result": "ADR not significantly different; AMR 25.6% vs 38.6% (P=0.033)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "37963587",
@@ -651,7 +893,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma detection rate",
+"main_result": "ADR control 38.3%, CM-CADe 50.0%, SD-CADe 54.8%; both P<0.05 vs control after adjustment",
+"n": 1200,
+"in_meta": false
 },
 {
 "pmid": "38191000",
@@ -661,7 +907,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 58.8% vs 43.5% (P<0.001); APC 1.31 vs 0.94 (P<0.001)",
+"n": 800,
+"in_meta": true
 },
 {
 "pmid": "39325575",
@@ -671,7 +921,11 @@
 "journal": "Comput Inform Nurs",
 "theme": "Risk prediction / clinical decision support",
 "domain": "supportive care and follow-up",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": null,
+"main_result": "Significant improvements in nurses' patient-centred caring attitude, pain-management barrier identification and comfort care competence; patients' symptom interference decreased (no numbers in abstract)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "39153491",
@@ -681,7 +935,11 @@
 "journal": "The lancet. Gastroenterology & hepatology",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "mean adenomas per procedure",
+"main_result": "1.56 vs 1.21; adjusted mean difference 0.36 (95% CI 0.14-0.57); IRR 1.30 (1.15-1.47), p<0.0001",
+"n": 2032,
+"in_meta": true
 },
 {
 "pmid": "38437999",
@@ -691,7 +949,11 @@
 "journal": "Clin Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 42.5% vs 34.4% (P=.005); APC 0.89 vs 0.60 (P<.001)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "38235741",
@@ -701,7 +963,11 @@
 "journal": "Am J Gastroenterol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenomas per colonoscopy (APC)",
+"main_result": "APC 0.99 vs 0.85; IRR 1.17 (1.03-1.33); P=0.02; ADR 46.9% vs 42.8%",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "37567976",
@@ -711,7 +977,11 @@
 "journal": "Ann Surg Oncol",
 "theme": "Patient-facing tools (LLM, chatbots, apps)",
 "domain": "systemic therapy and decision support",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": null,
+"main_result": "Median knowledge score 11 vs 12 (p=0.09); median satisfaction 30 vs 30 (p=0.19)",
+"n": 37,
+"in_meta": false
 },
 {
 "pmid": "38327275",
@@ -721,7 +991,11 @@
 "journal": "Frontiers in medicine",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "endoscopist sensitivity and specificity",
+"main_result": "sensitivity 84.97 vs 72.07%, p < 0.001; specificity 100.00 vs 100.00%",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "35852595",
@@ -731,7 +1005,11 @@
 "journal": "World J Urol",
 "theme": "AI-guided diagnosis / biopsy (prostate, skin)",
 "domain": "diagnosis and staging",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "PCa detection rate",
+"main_result": "PCa 49.6% (66/133) AIUSP vs 34.6% TRUS-SB (p=0.036) vs 35.8% mpMRI (p=0.052); csPCa 32.3% vs 26.3% vs 23.1%",
+"n": 400,
+"in_meta": true
 },
 {
 "pmid": "36749213",
@@ -741,7 +1019,11 @@
 "journal": "Radiology",
 "theme": "Imaging (breast, lung)",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Detection rate of actionable lung nodules",
+"main_result": "0.59% (31/5238) vs 0.25% (13/5238); OR 2.4 (95% CI 1.3-4.7); P=.008",
+"n": 10476,
+"in_meta": false
 },
 {
 "pmid": "35863686",
@@ -751,7 +1033,11 @@
 "journal": "Clinical gastroenterology and hepatology : the official clinical practice journal of the American Gastroenterological Association",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "adenoma detection rate (ADR)",
+"main_result": "ADR 39.9% vs 32.4%; P < .001",
+"n": 3059,
+"in_meta": true
 },
 {
 "pmid": "36686571",
@@ -761,7 +1047,11 @@
 "journal": "Gastroenterology report",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": "adenomas per colonoscopy (APC)",
+"main_result": "APC 0.42 vs 0.35, P = 0.034",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "36599306",
@@ -771,7 +1061,11 @@
 "journal": "Digestion",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 59.4% vs 47.6% (p=0.018); rectosigmoid AMR 11.9% vs 26.0% (p=0.037)",
+"n": 415,
+"in_meta": true
 },
 {
 "pmid": "36220382",
@@ -781,7 +1075,11 @@
 "journal": "Gastrointest Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma detection rate",
+"main_result": "ADR control 41.9%, CADe 52.2%, EAC 54.0%, CADe+EAC 58.8%; all interventions P<.05 vs control",
+"n": 1245,
+"in_meta": false
 },
 {
 "pmid": "36208795",
@@ -791,7 +1089,11 @@
 "journal": "Gastrointest Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Proximal adenoma/polyp miss rate",
+"main_result": "Proximal adenoma miss rate 20.0% vs 14.0% (P=.07); polyp miss rate 26.7% vs 19.6% (P=.06)",
+"n": 223,
+"in_meta": false
 },
 {
 "pmid": "36606571",
@@ -801,7 +1103,11 @@
 "journal": "Cancer Med",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "diagnosis and staging",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": null,
+"main_result": "CH-EUS MASTER-guided EUS-FNA: accuracy 93.8%, sensitivity 90.9%, specificity 100%, not significantly different from control; first-pass diagnostic yield significantly improved (no numbers given)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "36754065",
@@ -811,7 +1117,11 @@
 "journal": "Endoscopy",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Lesion detection rate (detection model) and classification accuracy",
+"main_result": "Randomized pilot: lesion detection rate 2.0% vs 1.3% (P=0.21)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "37269872",
@@ -821,7 +1131,11 @@
 "journal": "Lancet Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 37.5% (376/1003) vs 33.7% (341/1012); mean absolute difference 4.1 pp (95% CI 0.0-8.1); p=0.051",
+"n": 2039,
+"in_meta": true
 },
 {
 "pmid": "36892545",
@@ -831,7 +1145,11 @@
 "journal": "Am J Gastroenterol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenomas per colonoscopy and adenomas per extraction",
+"main_result": "APC 0.73 vs 0.67 (P=0.496); ADR 35.9% vs 37.2% (P=0.774)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "36509103",
@@ -841,7 +1159,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Polyp detection rate (PDR)",
+"main_result": "ITT PDR 85.7% vs 79.7% (P=0.05); ADR 71.4% vs 65.0% (P=0.09)",
+"n": 614,
+"in_meta": true
 },
 {
 "pmid": "41647953",
@@ -851,7 +1173,11 @@
 "journal": "iGIE : innovation, investigation and insights",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": null,
+"main_result": "ADR 10% vs 27%-37%; P = .0057",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "37191195",
@@ -861,7 +1187,11 @@
 "journal": "Scand J Gastroenterol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma detection rate",
+"main_result": "33.6% vs 18.1%; p=0.008",
+"n": 232,
+"in_meta": true
 },
 {
 "pmid": "36571259",
@@ -871,7 +1201,11 @@
 "journal": "United European Gastroenterol J",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": null,
+"main_result": "Adenomas detected in 18/50 (36.0%) AI vs 12/46 (26.1%) HD-WLE; p=0.379",
+"n": 101,
+"in_meta": true
 },
 {
 "pmid": "37639723",
@@ -881,7 +1215,11 @@
 "journal": "Ann Intern Med",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Advanced colorectal neoplasia detection rate",
+"main_result": "34.8% vs 34.6%; aRR 1.01 (95% CI 0.92-1.10); ADR 64.2% vs 62.0%",
+"n": 3213,
+"in_meta": true
 },
 {
 "pmid": "36832189",
@@ -891,7 +1229,11 @@
 "journal": "Diagnostics (Basel, Switzerland)",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "PDR and ADR (morning vs afternoon)",
+"main_result": null,
+"n": 400,
+"in_meta": false
 },
 {
 "pmid": "36228695",
@@ -901,7 +1243,11 @@
 "journal": "Gastrointest Endosc",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ITT ADR 55.1% (102/185) vs 43.8% (81/185); P=.029",
+"n": 370,
+"in_meta": true
 },
 {
 "pmid": "37775472",
@@ -911,7 +1257,11 @@
 "journal": "Lancet Digit Health",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "diagnosis and staging",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Missed scanning rate of EUS stations",
+"main_result": "4.5% vs 14.3%; difference -9.8% (95% CI -12.2 to -7.5); OR 3.6; p<0.0001",
+"n": 290,
+"in_meta": false
 },
 {
 "pmid": "34187845",
@@ -921,7 +1271,11 @@
 "journal": "Gut",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 53.3% vs 44.5%; RR 1.22 (95% CI 1.04-1.40); p=0.02 superiority",
+"n": 660,
+"in_meta": true
 },
 {
 "pmid": "36175457",
@@ -931,7 +1285,11 @@
 "journal": "Sci Rep",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Image interpretation time",
+"main_result": "Total interpretation time 7.8 vs 7 min (P=0.1); dysplastic areas identified 100% vs 76.9% (P=0.06)",
+"n": 133,
+"in_meta": false
 },
 {
 "pmid": "35643173",
@@ -941,7 +1299,11 @@
 "journal": "Gastroenterology",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenomas per colonoscopy (APC) and true histology rate (THR)",
+"main_result": "APC 1.05 vs 0.83 (P=.002); THR 67.4% vs 71.7% (noninferiority P<.001); ADR 47.8% vs 43.9% (P=.065)",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "34530161",
@@ -951,7 +1313,11 @@
 "journal": "Clin Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma miss rate",
+"main_result": "AMR 20.12% (34/169) vs 31.25% (45/144); OR 1.8048 (95% CI 1.0780-3.0217); P=.0247",
+"n": 232,
+"in_meta": false
 },
 {
 "pmid": "34823258",
@@ -961,7 +1327,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR control 14.76%, CADe 21.27%, CAQ 24.54%, COMBO 30.60%; COMBO vs CADe P=0.024",
+"n": 1076,
+"in_meta": true
 },
 {
 "pmid": "35545122",
@@ -971,7 +1341,11 @@
 "journal": "Endoscopy",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 53.6% vs 45.3%; RR 1.18 (95% CI 1.03-1.36); APC 1.13 vs 0.90 (P=0.03)",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "35183551",
@@ -981,7 +1355,11 @@
 "journal": "J Invest Dermatol",
 "theme": "AI-guided diagnosis / biopsy (prostate, skin)",
 "domain": "diagnosis and staging",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Diagnostic accuracy (Top-1)",
+"main_result": "Accuracy 53.9% (n=295) vs 43.8% (n=281); P=0.019",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "35304117",
@@ -991,7 +1369,11 @@
 "journal": "Gastroenterology",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma miss rate",
+"main_result": "AMR 15.5% (38/246) vs 32.4% (80/247); adjusted OR 0.38 (95% CI 0.23-0.62)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "32968933",
@@ -1001,7 +1383,11 @@
 "journal": "J Gastrointest Surg",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Polyp detection rate (PDR)",
+"main_result": "PDR reported as 34.0% vs 38.7%, p<0.001 (abstract wording); polyps <6 mm 69 vs 91",
+"n": 150,
+"in_meta": false
 },
 {
 "pmid": "34477306",
@@ -1011,7 +1397,11 @@
 "journal": "Cancer Med",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Polyp detection rate (PDR)",
+"main_result": "PDR 38.8% vs 36.2% (p=0.183); PPC-Plus 0.5 vs 0.4 (p<0.05)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "34297944",
@@ -1021,7 +1411,11 @@
 "journal": "Lancet Gastroenterol Hepatol",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Gastric neoplasm miss rate",
+"main_result": "Miss rate 6.1% (3/49) vs 27.3% (12/44); RR 0.224 (95% CI 0.068-0.744); p=0.015",
+"n": 1812,
+"in_meta": false
 },
 {
 "pmid": "33429441",
@@ -1031,7 +1425,11 @@
 "journal": "Endoscopy",
 "theme": "Upper GI endoscopy / EUS",
 "domain": "screening and early detection",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Number of blind spots",
+"main_result": "Blind spots 5.38 vs 9.82 (P<0.001); per-lesion GC detection accuracy 84.7%, sensitivity 100%",
+"n": 1050,
+"in_meta": false
 },
 {
 "pmid": "34887491",
@@ -1041,7 +1439,11 @@
 "journal": "NPJ digital medicine",
 "theme": "Patient-facing tools (LLM, chatbots, apps)",
 "domain": "supportive care and follow-up",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": "change in mean steps per day at 4 weeks",
+"main_result": "MyCoach vs control net difference = 3568.9 steps/day (95% CI: 1483-5655), P <0.001",
+"n": 42,
+"in_meta": false
 },
 {
 "pmid": "34218329",
@@ -1051,7 +1453,11 @@
 "journal": "J Gastroenterol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma miss rate",
+"main_result": "AMR 13.8% vs 36.7% (P<0.0001); ADR 64.5% vs 53.6% (P=0.036)",
+"n": 358,
+"in_meta": false
 },
 {
 "pmid": "32317241",
@@ -1061,7 +1467,11 @@
 "journal": "Brachytherapy",
 "theme": "Radiotherapy",
 "domain": "radiotherapy",
-"comparison": "replace"
+"comparison": "replace",
+"primary_endpoint": "Non-inferiority of Day 30 dosimetry",
+"main_result": "No significant differences in preimplant or Day 30 D90, V100, rectum V100 or D1cc; planning time 2.38±0.96 vs 43.13±58.70 min",
+"n": 41,
+"in_meta": false
 },
 {
 "pmid": "31981518",
@@ -1071,7 +1481,11 @@
 "journal": "Lancet Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ITT ADR 16% (58/355) vs 8% (27/349); OR 2.30 (95% CI 1.40-3.77); p=0.0010",
+"n": 704,
+"in_meta": true
 },
 {
 "pmid": "33057696",
@@ -1081,7 +1495,11 @@
 "journal": "JAMA Oncol",
 "theme": "Risk prediction / clinical decision support",
 "domain": "supportive care and follow-up",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Rate of serious illness conversations (SIC)",
+"main_result": "SIC 4.6% vs 1.3% all encounters (adj diff 3.3 pp, 95% CI 2.3-4.5); high-risk 15.2% vs 3.6% (adj diff 11.6 pp)",
+"n": null,
+"in_meta": false
 },
 {
 "pmid": "31981517",
@@ -1091,7 +1509,11 @@
 "journal": "Lancet Gastroenterol Hepatol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 34% (165/484) vs 28% (132/478) sham; OR 1.36 (95% CI 1.03-1.79); p=0.030",
+"n": null,
+"in_meta": true
 },
 {
 "pmid": "32371116",
@@ -1101,7 +1523,11 @@
 "journal": "Gastroenterology",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "ADR",
+"main_result": "ADR 54.8% vs 40.4%; RR 1.30 (95% CI 1.14-1.45); APC 1.07 vs 0.71 (IRR 1.46)",
+"n": 685,
+"in_meta": true
 },
 {
 "pmid": "32562721",
@@ -1111,7 +1537,11 @@
 "journal": "Gastroenterology",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma miss rate (AMR)",
+"main_result": "AMR 13.89% vs 40.00% (P<.0001); polyp miss rate 12.98% vs 45.90%",
+"n": 369,
+"in_meta": false
 },
 {
 "pmid": "31898644",
@@ -1121,7 +1551,11 @@
 "journal": "Saudi J Gastroenterol",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Polyp/adenoma detection rate",
+"main_result": "Adenoma detection rate increased in CADe group (P<0.001); no numeric rates reported in abstract",
+"n": 1026,
+"in_meta": false
 },
 {
 "pmid": "33403003",
@@ -1131,7 +1565,11 @@
 "journal": "Therapeutic advances in gastroenterology",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "adenoma detection rate (ADR)",
+"main_result": "ADR 29.01% vs 20.91% (OR = 1.546, 95% CI 1.116-2.141, p = 0.009)",
+"n": 790,
+"in_meta": true
 },
 {
 "pmid": "30814121",
@@ -1141,7 +1579,11 @@
 "journal": "Gut",
 "theme": "Colonoscopy — precancerous colorectal lesions",
 "domain": "precancerous colorectal lesions (colonoscopy)",
-"comparison": "assist"
+"comparison": "assist",
+"primary_endpoint": "Adenoma detection rate (ADR)",
+"main_result": "ADR 29.1% vs 20.3% (p<0.001); adenomas per patient 0.53 vs 0.31 (p<0.001)",
+"n": 1058,
+"in_meta": true
 }
 ]
 }

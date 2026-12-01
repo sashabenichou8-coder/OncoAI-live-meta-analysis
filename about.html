@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>About · OncoAI Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<main class="wrap">
+<section class="pagehead">
+  <h1>About</h1>
+  <p class="lede">The clinical impact of artificial intelligence in oncology: a systematic review and living meta-analysis of randomized controlled trials.</p>
+</section>
+<section style="padding-top:0">
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(16em,1fr))">
+    <div class="glass panel"><h3>Team</h3><p id="authors" style="margin:8px 0 0;color:var(--mute)">Authors and contact to be added.</p></div>
+    <div class="glass panel"><h3>Registration</h3><p style="margin:8px 0 0;color:var(--mute)">PROSPERO registration pending. Journal: not yet submitted.</p></div>
+    <div class="glass panel"><h3>Screening workspace</h3><p style="margin:8px 0 0;color:var(--mute)">New PubMed records are screened weekly by the team in <a href="living-search/oncoai_times.html">The OncoAI Times</a>.</p></div>
+  </div>
+  <div class="glass panel prose" style="margin-top:16px">
+    <p><b>Status of the data.</b> The current evidence map and meta-analysis are preliminary: records were screened on title and abstract, effect sizes were taken from PubMed abstracts and checked word for word against them, but full-text review, double human extraction, risk-of-bias assessment and the EMBASE search are still to be done.</p>
+    <p><b>Disclaimer.</b> For scientific communication only; not medical advice. Results between publications are preliminary and not peer reviewed. No rights can be derived from the data shown here.</p>
+  </div>
+</section>
+</main>
+<script>
+{
+const { CONFIG, $, chrome } = OA;
+chrome('about.html');
+if (CONFIG.authors || CONFIG.contact) $('authors').textContent = [CONFIG.authors, CONFIG.contact].filter(Boolean).join(' · ');
+}
+</script>
+</body>
+</html>

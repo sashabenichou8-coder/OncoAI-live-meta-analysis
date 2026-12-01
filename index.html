@@ -5,461 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>OncoAI Live</title>
-<meta name="description" content="Living systematic review and meta-analysis of randomized controlled trials of artificial intelligence in oncology.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE work: a living evidence resource for oncologists
-   IDEA the cancer care pathway as a route; each stop sized by how many randomized AI trials test it
-   PICTURE the pathway map, stations scaled by trial count, the empty stops visible
-   COLOUR pale frosted ground, slate ink, lavender lead, mint support, coral marks the gaps
-   TYPE Plus Jakarta Sans 700/800 display + 400/500 text
-   LAYOUT laptop: title + figures left, growth chart right, map full width below; phone: stacked, map vertical */
-:root{color-scheme:light dark;
---bg:light-dark(#f4f5f9,#11121a);--ink:light-dark(#23253f,#e9eaf4);--mute:light-dark(#5d6080,#a7aac6);--faint:light-dark(#8a8daa,#7c7f9c);
---glass:light-dark(rgba(255,255,255,.66),rgba(30,32,48,.62));--glass2:light-dark(rgba(255,255,255,.88),rgba(40,42,62,.85));
---edge:light-dark(rgba(35,37,63,.09),rgba(255,255,255,.09));--lead:#6f6bb8;--lav:#8c86d6;--mint:#6fbf9f;--coral:#e0806f;
---d0:#8c86d6;--d1:#6fb3d6;--d2:#6fbf9f;--d3:#e0806f;--d4:#d9a95a;--d5:#cf86ad}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
-body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(800px 520px at 6% -4%,color-mix(in srgb,var(--lav) 22%,transparent),transparent 65%),radial-gradient(760px 560px at 98% 30%,color-mix(in srgb,var(--mint) 18%,transparent),transparent 65%)}
-a{color:var(--lead)}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-top:12px}
-.bar{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
-.pulse{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 25%,transparent)}
-.bar nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
-.bar nav a{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:12px}
-.bar nav a:hover{background:var(--glass2);color:var(--ink)}
-section{padding-block:clamp(28px,4vw,56px)}
-h1{font-size:clamp(32px,4.4vw,50px);line-height:1.06;letter-spacing:-.025em;margin:0 0 14px;font-weight:800;max-width:15em}
-h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
-.lede{font-size:17px;color:var(--mute);max-width:38em;margin:0}
-.note{font-size:13px;color:var(--faint);margin:6px 0 0}
-.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch;padding-top:28px}
-.stage{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#8a5a2c;background:color-mix(in srgb,var(--d4) 18%,transparent);padding:6px 12px;border-radius:999px;margin-bottom:16px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:22px}
-.fig1{padding:14px 16px}.fig1 b{display:block;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}.fig1 span{font-size:13px;color:var(--mute)}
-.growth{padding:18px 18px 14px;display:flex;flex-direction:column}
-.growth h3,.panel h3{margin:0;font-size:15px;font-weight:700}
-.cols{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:180px;margin-top:14px}
-.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-.col i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--lav) 55%,transparent)}
-.col.last i{background:var(--lead)}
-.col em{font-style:normal;font-size:13px;font-weight:700}.col small{font-size:13px;color:var(--faint)}
-.map{margin-top:20px;padding:18px}
-.mapfig{position:relative;height:310px}.mapfig svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font-family:'Plus Jakarta Sans',sans-serif;fill:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--edge);background:var(--glass);color:var(--mute);font:500 13px 'Plus Jakarta Sans',sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip b{font-weight:700;margin-left:4px}
-input[type=search],select{font:16px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:12px;padding:9px 12px}
-input[type=search]{width:min(100%,320px)}
-.list{margin-top:14px;padding:6px 0}
-.row{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:14px;padding:12px 18px;border-top:1px solid var(--edge);align-items:baseline}
-.row:first-child{border-top:0}
-.row .y{font-weight:700;font-variant-numeric:tabular-nums}
-.row .t{font-weight:500}.row .m{font-size:13px;color:var(--faint);margin-top:2px}
-.row .tag{font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px;color:var(--mute)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none}
-.more{display:block;margin:10px auto 0;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font:600 14px 'Plus Jakarta Sans',sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.panel{padding:18px}
-.seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--glass2);border:1px solid var(--edge);flex-wrap:wrap}
-.seg button{border:0;background:none;font:600 14px 'Plus Jakarta Sans',sans-serif;color:var(--mute);padding:8px 14px;border-radius:10px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.ctl label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
-.plot{border-radius:16px;border:1px dashed var(--edge);min-height:220px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:14px}
-.plot img{width:100%;border-radius:12px;background:#fff}
-.plot code{font-size:13px;overflow-wrap:anywhere}
-.est{display:grid;gap:8px;margin-top:12px}
-.est div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--glass2)}
-.funnel{display:grid;gap:10px;margin-top:6px}
-.fl{display:grid;grid-template-columns:minmax(9em,14em) minmax(0,1fr);gap:14px;align-items:center}
-.fl .lbl{font-size:14px;color:var(--mute)}.fl .lbl b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
-.track{height:34px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);overflow:hidden;display:flex}
-.track i{display:block;height:100%}
-.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-top:14px;font-size:14px}
-.reasons div{display:flex;gap:8px;align-items:center;color:var(--mute)}.reasons b{color:var(--ink);font-variant-numeric:tabular-nums}
-.pico{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.pico div{padding:16px}.pico b{display:block;font-size:13px;color:var(--lead);margin-bottom:4px}.pico p{margin:0;font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:12px}
-.steps div{padding:16px;border-left:3px solid var(--lav)}.steps div.now{border-left-color:var(--mint)}
-.steps b{display:block}.steps span{font-size:14px;color:var(--mute)}
-footer{padding-block:32px 48px;font-size:14px;color:var(--mute)}
-footer .glass{padding:20px}
-.prisma{padding:22px;display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);column-gap:32px;margin-bottom:16px}
-.prisma .st{align-self:start;margin-top:14px;font-size:13px;font-weight:700;color:var(--lead);padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--lav) 14%,transparent);text-align:center}
-.pb{align-self:start;border-radius:16px;padding:14px 16px;border:1px solid var(--edge);background:var(--glass2);font-size:14px;position:relative}
-.pb b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.pb .h{font-weight:600}.pb ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}.pb li{margin:2px 0}.pb .s{color:var(--mute);font-size:13px;margin-top:4px}
-.pb.side{background:color-mix(in srgb,var(--coral) 9%,var(--glass2))}
-.pb.side::before{content:'';position:absolute;left:-32px;top:26px;width:26px;border-top:2px solid var(--faint)}
-.pb.side::after{content:'';position:absolute;left:-8px;top:21px;border:5px solid transparent;border-left:6px solid var(--faint)}
-.pb.todo{border-style:dashed;background:transparent}
-.pb.fin{background:var(--ink);color:var(--bg)}.pb.fin .s{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.pdown{grid-column:2;height:30px;position:relative}.pdown::before{content:'';position:absolute;left:50%;top:4px;bottom:8px;border-left:2px solid var(--faint)}
-.pdown::after{content:'';position:absolute;left:calc(50% - 5px);bottom:2px;border:5px solid transparent;border-top:6px solid var(--faint)}
-@media(max-width:700px){.prisma{grid-template-columns:minmax(0,1fr);row-gap:8px}.prisma .st{justify-self:start;margin-top:8px}.pb.side{margin-left:18px}.pb.side::before,.pb.side::after{display:none}.pdown{grid-column:1;height:18px}.prisma .gap{display:none}}
-.fwrap{position:relative;overflow-x:auto}.fwrap svg{display:block;min-width:560px}
-.fwrap .empty{border:1px dashed var(--edge);border-radius:16px;padding:28px;text-align:center;color:var(--mute);font-size:14px}
-.est div{flex-direction:column;gap:2px}.est span{font-size:13px;color:var(--mute)}.est b{font-size:18px;font-variant-numeric:tabular-nums}
-@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}.mapfig{height:430px}.pico{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.pico{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}.row{grid-template-columns:3.2em minmax(0,1fr)}.row .tag{grid-column:2}.fl{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-transparency:reduce){.glass{background:var(--glass2);backdrop-filter:none}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
 </head>
 <body>
-<header><div class="wrap"><div class="bar glass">
-  <a class="brand" href="#map"><span class="pulse"></span>OncoAI Live</a>
-  <nav><a href="#map">Evidence map</a><a href="#trials">Trials</a><a href="#analysis">Meta-analysis</a><a href="#selection">Selection</a><a href="#methods">Methods</a><a href="#about">About</a></nav>
-</div></div></header>
-
 <main>
-<section id="map" class="wrap" style="padding-top:0">
+<section class="wrap" style="padding-top:0">
   <div class="top">
     <div>
-      <div class="stage" id="stage">Preliminary map</div>
+      <div class="pill" id="stage">Preliminary map</div>
       <h1 id="headline">Randomized trials of AI in cancer care</h1>
-      <p class="lede">A living systematic review and meta-analysis of randomized controlled trials that test an artificial-intelligence tool in clinical cancer care against care without it. Updated as new trials appear.</p>
+      <p class="lede">A living systematic review and meta-analysis of randomized controlled trials that test an artificial-intelligence tool in clinical cancer care against care without it.</p>
       <div class="figs" id="figs"></div>
       <p class="note" id="stageNote"></p>
     </div>
-    <div class="growth glass">
+    <div class="glass panel" style="display:flex;flex-direction:column">
       <h3>Included trials by publication year</h3>
       <div class="cols" id="cols"></div>
     </div>
   </div>
-  <div class="map glass">
-    <h3 style="margin:0;font-size:15px;font-weight:700">Where the evidence sits along the care pathway</h3>
+  <div class="glass panel" style="margin-top:20px">
+    <h3>Where the evidence sits along the care pathway</h3>
     <div class="mapfig" id="mapfig" role="img" aria-label="Number of included trials at each step of the cancer care pathway"></div>
   </div>
 </section>
-
-<section id="trials" class="wrap">
-  <div class="sec-head">
-    <div><h2>Trials</h2><p class="note" id="trialNote"></p></div>
-    <input type="search" id="q" placeholder="Search title, author, journal" aria-label="Search trials">
-  </div>
-  <div class="chips" id="themeChips"></div>
-  <div class="list glass" id="list"></div>
-  <button class="more" id="more" hidden>Show all</button>
-</section>
-
-<section id="analysis" class="wrap">
-  <div class="sec-head"><div><h2>Meta-analysis</h2><p class="note" id="maNote">Random-effects model (REML, metafor), ratio measures on the log scale.</p></div>
-    <div class="seg" id="cmp"><button data-c="assist" aria-pressed="true">AI-assisted vs standard care</button><button data-c="replace" aria-pressed="false">AI replacing a human step</button></div>
-  </div>
-  <div class="panel glass">
-    <div class="ctl"><label>Endpoint<select id="ep"></select></label><label>Domain<select id="dom"></select></label><span class="note" id="fpLinks" style="margin:18px 0 0 auto"></span></div>
-    <div class="est" id="est" style="grid-template-columns:repeat(auto-fit,minmax(11em,1fr));margin:0 0 12px"></div>
-    <div class="fwrap" id="fp"></div>
-  </div>
-  <div class="panel glass" style="margin-top:16px">
-    <h3>Subgroups</h3>
-    <div class="ctl"><label>Factor<select id="fac"></select></label></div>
-    <div class="fwrap" id="sg"></div>
-  </div>
-</section>
-
-<section id="selection" class="wrap">
-  <div class="sec-head"><div><h2>Study selection</h2><p class="note" id="selNote"></p></div></div>
-  <div class="panel glass">
-    <div class="funnel" id="funnel"></div>
-    <div class="reasons" id="reasons"></div>
-  </div>
-</section>
-
-<section id="methods" class="wrap">
-  <div class="sec-head"><div><h2>Methods</h2><p class="note">PICOS fixed in the protocol; search strategy in <a href="docs/SEARCH_STRATEGY.md">docs/SEARCH_STRATEGY.md</a>.</p></div></div>
-  <h3 style="margin:0 0 4px;font-size:15px;font-weight:700">PRISMA 2020 flow diagram</h3>
-  <p class="note" id="prismaNote" style="margin:0 0 12px"></p>
-  <div class="prisma glass" id="prismaDia" role="img" aria-label="PRISMA flow diagram"></div>
-  <div class="pico">
-    <div class="glass"><b>Population</b><p>People screened for, diagnosed with or treated for any cancer, including haematological malignancies and precancerous lesions.</p></div>
-    <div class="glass"><b>Intervention</b><p>An AI tool (machine learning, deep learning, CADe/CADx, NLP, large language models) used prospectively in care and randomized.</p></div>
-    <div class="glass"><b>Comparator</b><p>The same care without the tool: AI-assisted vs standard care, or AI replacing a human step vs the usual workflow.</p></div>
-    <div class="glass"><b>Outcomes</b><p>Detection rate (RR), recall or false-positive rate (RR), overall survival (HR), acute care use (RR).</p></div>
-    <div class="glass"><b>Design</b><p>Randomized trials, individual or cluster, main report, in English, published from 1 January 2010.</p></div>
-  </div>
-  <div class="steps">
-    <div class="glass now"><b>Weekly</b><span>Automated PubMed search every Monday; new records screened in The OncoAI Times.</span></div>
-    <div class="glass"><b>Every six months</b><span>Full update with EMBASE, full-text review and re-estimation.</span></div>
-    <div class="glass"><b>Protocol</b><span>PROSPERO registration pending.</span></div>
-  </div>
+<section class="wrap">
+  <div class="sec-head"><div><h2>Categories</h2><p class="note">Each category has its own page with its trials and meta-analysis.</p></div><a href="meta-analysis.html">All categories pooled →</a></div>
+  <div class="cards" id="cards"></div>
 </section>
 </main>
-
-<footer id="about" class="wrap"><div class="glass">
-  <p style="margin:0 0 8px;color:var(--ink);font-weight:600">The clinical impact of artificial intelligence in oncology: a systematic review and living meta-analysis of randomized controlled trials.</p>
-  <p style="margin:0 0 8px" id="authors">Authors and contact to be added.</p>
-  <p style="margin:0 0 8px">Screening workspace: <a href="living-search/oncoai_times.html">The OncoAI Times</a>.</p>
-  <p style="margin:0">Scientific communication only, not medical advice. Results between publications are preliminary and not peer reviewed.</p>
-</div></footer>
-
 <script>
 {
-const CONFIG = { authors: '', contact: '' };
-const DOMAINS = [
-  ['precancerous colorectal lesions (colonoscopy)', 'Precancer: colonoscopy', '--d0'],
-  ['screening and early detection', 'Cancer screening', '--d1'],
-  ['diagnosis and staging', 'Diagnosis & staging', '--d2'],
-  ['radiotherapy', 'Radiotherapy', '--d3'],
-  ['systemic therapy and decision support', 'Systemic therapy & decisions', '--d4'],
-  ['supportive care and follow-up', 'Supportive care & follow-up', '--d5'],
-];
-const DLABEL = Object.fromEntries(DOMAINS.map(d => [d[0], d[1]]));
-const DCOL = Object.fromEntries(DOMAINS.map(d => [d[0], `var(${d[2]})`]));
-const ENDPOINTS = { DET:'Detection rate (RR)', RECALL:'Recall / false positives (RR)', OS:'Overall survival (HR)', ACU:'Acute care use (RR)' };
-const FACTORS = { AI_type:'AI type', AI_role:'Role of AI', Regulatory_cleared:'Regulatory clearance', Tumortype:'Tumour type', Publication_period:'Publication period', Randomization_unit:'Randomization unit', Blinding:'Blinding', RoB2_overall:'Risk of bias (RoB 2)', Centers:'Centres', Region:'Region', Sample_over_1000:'Sample size > 1000', Publication_type:'Publication type', Industry_funded:'Industry funding', CONSORT_AI:'CONSORT-AI reporting' };
-const $ = id => document.getElementById(id);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => typeof n === 'number' ? n.toLocaleString('en-US') : '—';
-const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-const get = async p => { try { const r = await fetch(p, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-const fmtDate = iso => { const d = new Date(iso + 'T00:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }); };
-const D = {};
-
-function renderTop() {
-  const em = D.map, final = Array.isArray(D.trials) && D.trials.length && typeof (D.manual || {}).included_trials === 'number';
-  const trials = em ? em.trials : [];
+const { DOMAINS, DCOL, $, esc, fmt, f2, fmtDate, chrome, load } = OA;
+chrome('index.html');
+(async () => {
+  const D = await load(['map', 'forest']);
+  const em = D.map; if (!em) return;
+  const trials = em.trials, n = trials.length;
   const byDom = Object.fromEntries(DOMAINS.map(d => [d[0], trials.filter(t => t.domain === d[0]).length]));
-  const n = trials.length;
-  if (final) { $('stage').textContent = 'Living review'; }
-  else if (em) {
-    $('stage').textContent = 'Preliminary map · ' + fmtDate(em.snapshot_date);
-    $('stageNote').textContent = em.stage;
-    const top = DOMAINS.reduce((a, d) => byDom[d[0]] > byDom[a[0]] ? d : a);
-    const share = Math.round(100 * byDom[top[0]] / n);
-    $('headline').textContent = `${n} randomized trials of AI in cancer care, ${share}% of them in colonoscopy`;
-  }
-  const lastYear = trials.reduce((m, t) => Math.max(m, t.year || 0), 0);
-  const thisYear = trials.filter(t => t.year === lastYear).length;
-  $('figs').innerHTML = [
-    [fmt(n), 'trials included'],
-    [fmt(em && em.prisma.screened), 'records screened'],
-    [fmt(thisYear), `published in ${lastYear || '—'}`],
-    [fmt(byDom['radiotherapy']), 'in radiotherapy'],
-  ].map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-  // growth by year
-  const years = []; for (let y = 2019; y <= Math.max(lastYear, 2019); y++) years.push(y);
+  $('stage').textContent = 'Preliminary map · ' + fmtDate(em.snapshot_date);
+  $('stageNote').textContent = em.stage;
+  const share = Math.round(100 * byDom[DOMAINS[0][0]] / n);
+  $('headline').textContent = `${n} randomized trials of AI in cancer care, ${share}% of them in colonoscopy`;
+  const det = D.forest && D.forest.assist && D.forest.assist.DET;
+  const lastYear = Math.max(...trials.map(t => t.year || 0));
+  $('figs').innerHTML = [[fmt(n), 'trials included'], [fmt(em.prisma.meta_included), 'in the meta-analysis'],
+    [det && det.pooled ? f2(det.pooled.est) : '—', 'pooled RR, detection rate'], [fmt(byDom['radiotherapy']), 'in radiotherapy']]
+    .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  const years = []; for (let y = 2019; y <= lastYear; y++) years.push(y);
   const cnt = years.map(y => trials.filter(t => t.year === y).length), max = Math.max(1, ...cnt);
-  $('cols').innerHTML = years.map((y, i) => `<div class="col${i === years.length - 1 ? ' last' : ''}"><em>${cnt[i]}</em><i style="height:${Math.max(2, 100 * cnt[i] / max) * 0.8}%"></i><small>${window.innerWidth < 600 ? "'" + String(y).slice(2) : y}</small></div>`).join('');
-  drawMap(byDom);
-}
-
-function drawMap(byDom) {
+  $('cols').innerHTML = years.map((y, i) => `<div class="col${i === years.length - 1 ? ' last' : ''}"><em>${cnt[i]}</em><i style="height:${Math.max(2, 80 * cnt[i] / max)}%"></i><small>${innerWidth < 600 ? "'" + String(y).slice(2) : y}</small></div>`).join('');
   const box = $('mapfig');
   const draw = () => {
-    const W = box.clientWidth, H = box.clientHeight, max = Math.max(1, ...Object.values(byDom));
-    const vertical = W < 640, k = DOMAINS.length;
-    const rMax = vertical ? Math.min(46, H / k / 2 - 4) : Math.min(78, W / k / 2 - 10), rMin = 7;
-    const r = v => v ? rMin + (rMax - rMin) * Math.sqrt(v / max) : 5;
+    const W = box.clientWidth, H = box.clientHeight, mx = Math.max(1, ...Object.values(byDom)), vertical = W < 640, k = DOMAINS.length;
+    const rMax = vertical ? Math.min(46, H / k / 2 - 4) : Math.min(78, W / k / 2 - 10), r = v => v ? 7 + (rMax - 7) * Math.sqrt(v / mx) : 5;
     let s = '';
     DOMAINS.forEach((d, i) => {
-      const v = byDom[d[0]] || 0, col = `var(${d[2]})`;
-      const x = vertical ? 60 : (W / k) * (i + .5), y = vertical ? (H / k) * (i + .5) : H * .44;
-      if (i < k - 1) {
-        const x2 = vertical ? 60 : (W / k) * (i + 1.5), y2 = vertical ? (H / k) * (i + 1.5) : y;
-        s += `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="var(--faint)" stroke-width="2" stroke-dasharray="3 6"/>`;
-      }
-      s += `<circle cx="${x}" cy="${y}" r="${r(v) + 8}" fill="${col}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r(v)}" fill="${col}" opacity="${v ? .9 : .35}"/>`;
-      if (vertical) {
-        s += `<text x="${60 + rMax + 22}" y="${y - 2}" font-size="22" font-weight="800">${v}</text><text x="${60 + rMax + 22}" y="${y + 18}" font-size="14" fill="var(--mute)" style="fill:var(--mute)">${esc(d[1])}</text>`;
-      } else {
+      const v = byDom[d[0]] || 0, col = `var(${d[2]})`, x = vertical ? 60 : (W / k) * (i + .5), y = vertical ? (H / k) * (i + .5) : H * .44;
+      if (i < k - 1) s += `<line x1="${x}" y1="${y}" x2="${vertical ? 60 : (W / k) * (i + 1.5)}" y2="${vertical ? (H / k) * (i + 1.5) : y}" stroke="var(--faint)" stroke-width="2" stroke-dasharray="3 6"/>`;
+      s += `<a href="category.html#${d[3]}"><circle cx="${x}" cy="${y}" r="${r(v) + 8}" fill="${col}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r(v)}" fill="${col}" opacity="${v ? .9 : .35}"/>`;
+      if (vertical) s += `<text x="${60 + rMax + 22}" y="${y - 2}" font-size="22" font-weight="800">${v}</text><text x="${60 + rMax + 22}" y="${y + 18}" font-size="14" style="fill:var(--mute)">${esc(d[1])}</text>`;
+      else {
         const parts = d[1].split(/ & |: /), ly = H * .44 + rMax + 30;
         s += `<text x="${x}" y="${y - r(v) - 14}" text-anchor="middle" font-size="24" font-weight="800">${v}</text><text x="${x}" y="${ly}" text-anchor="middle" font-size="14" style="fill:var(--mute)">${parts.map((t, j) => `<tspan x="${x}" dy="${j ? 18 : 0}">${esc(t)}${j < parts.length - 1 ? (d[1].includes(':') ? ':' : ' &amp;') : ''}</tspan>`).join('')}</text>`;
       }
-      if (v <= 1) {
-        const tx = vertical ? 60 + rMax + 22 : x, ty = vertical ? y + 38 : H * .44 + rMax + 70;
-        s += `<text x="${tx}" y="${ty}" ${vertical ? '' : 'text-anchor="middle"'} font-size="13" font-weight="700" style="fill:var(--coral)">evidence gap</text>`;
-      }
+      s += '</a>';
+      if (v <= 1) s += `<text x="${vertical ? 60 + rMax + 22 : x}" y="${vertical ? y + 38 : H * .44 + rMax + 70}" ${vertical ? '' : 'text-anchor="middle"'} font-size="13" font-weight="700" style="fill:var(--coral)">evidence gap</text>`;
     });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
   };
-  if (D.ro) D.ro.disconnect();
-  D.ro = new ResizeObserver(draw); D.ro.observe(box);
-}
-
-let theme = 'All', shown = 12;
-function renderTrials() {
-  const final = Array.isArray(D.trials) && D.trials.length && typeof (D.manual || {}).included_trials === 'number';
-  let rows;
-  if (final) {
-    rows = D.trials.map(t => ({ year: '', title: t.citation || t.label, meta: '', domain: t.domain, theme: DLABEL[t.domain] || 'Other', url: '' }));
-    $('trialNote').textContent = 'Included trials of the current version.';
-  } else if (D.map) {
-    rows = D.map.trials.map(t => ({ year: t.year, title: t.title, meta: `${t.author}${t.author ? ', ' : ''}${t.journal} · PMID ${t.pmid}`, domain: t.domain, theme: t.theme, url: `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/` }));
-    $('trialNote').textContent = 'Preliminary: included at title/abstract stage, pending full-text and human verification.';
-  } else { $('list').innerHTML = '<div class="row"><span></span><span>No trials yet.</span></div>'; return; }
-  const themes = {}; rows.forEach(r => themes[r.theme] = (themes[r.theme] || 0) + 1);
-  $('themeChips').innerHTML = [['All', rows.length], ...Object.entries(themes).sort((a, b) => b[1] - a[1])]
-    .map(([t, n]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === theme}">${esc(t)}<b>${n}</b></button>`).join('');
-  $('themeChips').querySelectorAll('.chip').forEach(b => b.onclick = () => { theme = b.dataset.t; shown = 12; renderTrials(); });
-  const q = $('q').value.trim().toLowerCase();
-  const list = rows.filter(r => (theme === 'All' || r.theme === theme) && (!q || (r.title + ' ' + r.meta).toLowerCase().includes(q)));
-  $('list').innerHTML = list.slice(0, shown).map(r => `<div class="row"><span class="y">${esc(r.year)}</span><div><div class="t">${r.url ? `<a href="${esc(r.url)}" style="color:inherit;text-decoration:none">${esc(r.title)}</a>` : esc(r.title)}</div><div class="m">${esc(r.meta)}</div></div><span class="tag"><span class="dot" style="background:${DCOL[r.domain] || 'var(--faint)'}"></span>${esc(DLABEL[r.domain] || r.domain || '')}</span></div>`).join('') || '<div class="row"><span></span><span>No match.</span></div>';
-  $('more').hidden = list.length <= shown;
-  $('more').textContent = `Show all ${list.length}`;
-}
-$('q').addEventListener('input', () => { shown = 12; renderTrials(); });
-$('more').onclick = () => { shown = 1e9; renderTrials(); };
-
-let cmp = 'assist';
-const fill = (sel, pairs) => { const v = sel.value; sel.innerHTML = pairs.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join(''); if (pairs.some(p => p[0] === v)) sel.value = v; };
-const f2 = x => x.toFixed(2);
-const pfmt = p => p == null ? '—' : p < 0.001 ? '< 0.001' : '= ' + p.toFixed(3);
-function forestSVG(box, rows, measure, favoursLow) {
-  const draw = () => {
-    const W = Math.max(560, box.clientWidth), rowH = 26, top = 30, H = top + rows.length * rowH + 58;
-    const labW = Math.min(300, W * .36), valW = 150, x0 = labW + 16, x1 = W - valW - 10;
-    const vals = rows.filter(r => r.est).flatMap(r => [r.lo, r.hi]);
-    let lo = Math.max(0.1, Math.min(...vals, 0.8)), hi = Math.min(10, Math.max(...vals, 1.25));
-    const L = Math.log, X = v => x0 + (L(Math.min(hi, Math.max(lo, v))) - L(lo)) / (L(hi) - L(lo)) * (x1 - x0);
-    const ticks = [0.1, 0.25, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 3, 5, 10].filter(t => t >= lo && t <= hi);
-    const wmax = Math.max(1, ...rows.filter(r => r.w).map(r => r.w));
-    let s = `<line x1="${X(1)}" y1="${top - 8}" x2="${X(1)}" y2="${H - 44}" stroke="var(--faint)" stroke-width="1.5"/>`;
-    s += `<text x="12" y="16" font-size="13" font-weight="700" style="fill:var(--mute)">Study</text><text x="${W - 12}" y="16" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--mute)">${measure} [95% CI]</text>`;
-    rows.forEach((r, i) => {
-      const y = top + i * rowH + rowH / 2;
-      const lab = r.label.length > 44 ? r.label.slice(0, 42) + '…' : r.label;
-      if (r.type === 'head') { s += `<text x="12" y="${y + 5}" font-size="14" font-weight="700">${esc(lab)}</text>`; return; }
-      s += `<text x="${r.type === 'pool' ? 12 : 22}" y="${y + 5}" font-size="13" ${r.type === 'pool' ? 'font-weight="700"' : ''}>${esc(lab)}</text>`;
-      if (r.est) {
-        s += `<text x="${W - 12}" y="${y + 5}" text-anchor="end" font-size="13" ${r.type === 'pool' ? 'font-weight="700"' : ''} style="font-variant-numeric:tabular-nums">${f2(r.est)} [${f2(r.lo)}, ${f2(r.hi)}]</text>`;
-        if (r.type === 'pool') {
-          if (r.pi_lo && r.pi_hi && (r.pi_lo < r.lo - 1e-6 || r.pi_hi > r.hi + 1e-6)) s += `<line x1="${X(r.pi_lo)}" y1="${y}" x2="${X(r.pi_hi)}" y2="${y}" stroke="${r.col}" stroke-width="2" opacity=".45"/>`;
-          s += `<polygon points="${X(r.lo)},${y} ${X(r.est)},${y - 8} ${X(r.hi)},${y} ${X(r.est)},${y + 8}" fill="${r.col}"/>`;
-        } else {
-          const sz = 5 + 9 * Math.sqrt((r.w || 1) / wmax);
-          s += `<line x1="${X(r.lo)}" y1="${y}" x2="${X(r.hi)}" y2="${y}" stroke="var(--ink)" stroke-width="1.4" opacity=".7"/>`;
-          if (r.lo < lo) s += `<text x="${x0 - 2}" y="${y + 4}" font-size="12" text-anchor="end">‹</text>`;
-          if (r.hi > hi) s += `<text x="${x1 + 2}" y="${y + 4}" font-size="12">›</text>`;
-          s += `<rect x="${X(r.est) - sz / 2}" y="${y - sz / 2}" width="${sz}" height="${sz}" rx="2" fill="${r.col}"/>`;
-        }
-      } else s += `<text x="${W - 12}" y="${y + 5}" text-anchor="end" font-size="13" style="fill:var(--faint)">not pooled</text>`;
-    });
-    const ya = H - 44;
-    s += `<line x1="${x0}" y1="${ya}" x2="${x1}" y2="${ya}" stroke="var(--faint)"/>` + ticks.map(t => `<line x1="${X(t)}" y1="${ya}" x2="${X(t)}" y2="${ya + 5}" stroke="var(--faint)"/><text x="${X(t)}" y="${ya + 19}" text-anchor="middle" font-size="12" style="fill:var(--mute)">${t}</text>`).join('');
-    s += `<text x="${X(1) - 8}" y="${ya + 38}" text-anchor="end" font-size="12" style="fill:var(--mute)">${favoursLow ? '← Favours AI' : '← Favours control'}</text><text x="${X(1) + 8}" y="${ya + 38}" font-size="12" style="fill:var(--mute)">${favoursLow ? 'Favours control →' : 'Favours AI →'}</text>`;
-    box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  };
-  if (box._ro) box._ro.disconnect();
-  box._ro = new ResizeObserver(draw); box._ro.observe(box.parentElement); draw();
-}
-function poolRow(label, p, col) { return p && p.est ? { type: 'pool', label, est: p.est, lo: p.lo, hi: p.hi, pi_lo: p.pi_lo, pi_hi: p.pi_hi, col } : { type: 'pool', label }; }
-function renderAnalysis() {
-  const F = D.forest && D.forest[cmp];
-  const eps = F ? Object.keys(F) : [];
-  fill($('ep'), eps.length ? eps.map(k => [k, ENDPOINTS[k] || k]) : Object.entries(ENDPOINTS));
-  const ep = $('ep').value, d = F && F[ep];
-  if (D.forest && D.map && !(Array.isArray(D.trials) && D.trials.length && D.summary && false)) $('maNote').textContent = `Preliminary analysis (${fmtDate(D.map.snapshot_date)}): random-effects REML, risk ratios. Effect sizes taken from PubMed abstracts only (counts, or reported ratios with 95% CI), checked word for word against the abstract; no full text and no risk-of-bias assessment yet.`;
-  const doms = d ? DOMAINS.filter(x => d.by_domain && d.by_domain[x[0]]) : DOMAINS;
-  fill($('dom'), [['all', 'All domains'], ...doms.map(x => [x[0], x[1]])]);
-  if (!d) {
-    $('fp').innerHTML = `<div class="empty">No extracted effect sizes for this comparison yet. The forest plot is drawn here as soon as <code>scripts/run_oncoai.R</code> has written <code>results/forest_data.json</code>.</div>`;
-    $('sg').innerHTML = `<div class="empty">Subgroup estimates appear with the first analysis.</div>`;
-    $('est').innerHTML = ''; $('fpLinks').textContent = ''; fill($('fac'), Object.entries(FACTORS)); return;
-  }
-  const dom = $('dom').value, rows = [];
-  const sel = (dom === 'all' ? doms : doms.filter(x => x[0] === dom));
-  sel.forEach(x => {
-    const st = d.studies.filter(t => t.domain === x[0]).sort((a, b) => a.est - b.est);
-    if (dom === 'all') rows.push({ type: 'head', label: `${x[1]} (k = ${st.length})` });
-    st.forEach(t => rows.push({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col: DCOL[x[0]] }));
-    if (dom === 'all' && st.length > 1) rows.push(poolRow('Subtotal', d.by_domain[x[0]], DCOL[x[0]]));
-  });
-  const pooled = dom === 'all' ? d.pooled : d.by_domain[dom];
-  rows.push(poolRow(dom === 'all' ? 'Overall (random effects)' : 'Pooled (random effects)', pooled, 'var(--lead)'));
-  forestSVG($('fp'), rows, d.measure, d.favours_low);
-  $('est').innerHTML = pooled && pooled.est ? [
-    [`Pooled ${d.measure}`, `${f2(pooled.est)} [${f2(pooled.lo)}, ${f2(pooled.hi)}]`], ['Trials', fmt(pooled.k)], ['p', pfmt(pooled.p)], ['I²', `${Math.round(pooled.i2)}%`],
-    ...(pooled.pi_lo ? [['95% prediction interval', `${f2(pooled.pi_lo)} to ${f2(pooled.pi_hi)}`]] : [])
-  ].map(e => `<div><span>${esc(e[0])}</span><b>${esc(e[1])}</b></div>`).join('') : '';
-  const sfx = cmp === 'replace' ? '_replace' : '', base = dom === 'all' ? `figures/Forest_${ep}_by_domain${sfx}` : `figures/${ep}_${slug(dom)}${sfx}`;
-  $('fpLinks').innerHTML = `R figure: <a href="${esc(base)}.pdf">PDF</a> · <a href="${esc(base)}.png">PNG</a>`;
-  const facs = Object.keys(d.subgroups || {});
-  fill($('fac'), facs.length ? facs.map(k => [k, FACTORS[k] || k]) : [['', 'No subgroup with ≥ 2 categories yet']]);
-  const sg = d.subgroups && d.subgroups[$('fac').value];
-  if (!sg) { $('sg').innerHTML = `<div class="empty">Not enough trials per category yet.</div>`; return; }
-  const srows = sg.levels.map(l => poolRow(`${l.level} (k = ${l.k})`, l.est ? l : null, 'var(--lav)'));
-  srows.push({ type: 'head', label: `Test for subgroup differences: p ${pfmt(sg.p_interaction)}` });
-  forestSVG($('sg'), srows, d.measure, d.favours_low);
-}
-$('cmp').querySelectorAll('button').forEach(b => b.onclick = () => { cmp = b.dataset.c; $('cmp').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderAnalysis(); });
-['dom', 'ep', 'fac'].forEach(id => $(id).addEventListener('change', renderAnalysis));
-
-function renderSelection() {
-  const st = D.state || {}, live = typeof st.total_records_identified === 'number' && st.total_records_identified > 0 && Array.isArray(D.archive);
-  let p;
-  if (live) {
-    const dec = Object.values(D.decisions || {}), m = D.manual || {};
-    p = { identified: st.total_records_identified, duplicates_removed: Math.max(0, st.total_records_identified - D.archive.length), screened: D.archive.length,
-      excluded: dec.filter(d => d.decision === 'excluded').length, uncertain: null, included: typeof m.included_trials === 'number' ? m.included_trials : dec.filter(d => d.decision === 'included').length,
-      excluded_reasons: m.full_text_exclusion_reasons || [] };
-    $('selNote').textContent = 'Living search, cumulative from January 2010' + (st.last_run ? ' to ' + fmtDate(st.last_run) : '') + '.';
-  } else if (D.map) {
-    p = D.map.prisma;
-    $('selNote').textContent = `Preliminary mapping, PubMed, ${fmtDate(D.map.snapshot_date)}. Title/abstract stage.`;
-  } else { $('funnel').textContent = 'Not available yet.'; return; }
-  const max = p.identified || 1;
-  const rows = [['Records identified', p.identified, 'var(--lav)'], ['Unique records screened', p.screened, 'var(--d1)'], ['Excluded on title/abstract', p.excluded, 'var(--faint)'], ['To check on full text', p.uncertain, 'var(--d4)'], ['Included', p.included, 'var(--mint)']];
-  $('funnel').innerHTML = rows.filter(r => r[1] !== null && r[1] !== undefined).map(r => `<div class="fl"><div class="lbl"><b>${fmt(r[1])}</b>${esc(r[0])}</div><div class="track"><i style="width:${Math.max(.6, 100 * r[1] / max)}%;background:${r[2]}"></i></div></div>`).join('');
-  $('reasons').innerHTML = (p.excluded_reasons || []).map(r => `<div><b>${fmt(r.n)}</b>${esc(r.label)}</div>`).join('');
-}
-
-
-function renderPrismaDiagram() {
-  const st = D.state || {}, m = D.manual || {};
-  const live = typeof st.total_records_identified === 'number' && st.total_records_identified > 0 && Array.isArray(D.archive);
-  let p, note;
-  if (live) {
-    const dec = Object.values(D.decisions || {});
-    p = { identified: st.total_records_identified, sources: [{ label: 'PubMed + EMBASE (cumulative)', n: st.total_records_identified }],
-      duplicates_removed: Math.max(0, st.total_records_identified - D.archive.length), screened: D.archive.length,
-      excluded: dec.filter(d => d.decision === 'excluded').length, excluded_reasons: [], fulltext: dec.filter(d => d.decision === 'included').length,
-      ft_excluded: m.full_text_excluded_total, ft_reasons: m.full_text_exclusion_reasons || [], included: m.included_trials, patients: m.included_patients };
-    note = 'Living search, cumulative from 1 January 2010' + (st.last_run ? ' to ' + fmtDate(st.last_run) : '') + '.';
-  } else if (D.map) {
-    const q = D.map.prisma;
-    p = { identified: q.identified, sources: q.sources || [], duplicates_removed: q.duplicates_removed, screened: q.screened, excluded: q.excluded,
-      excluded_reasons: q.excluded_reasons, fulltext: q.included + q.uncertain, provisional: q.included, uncertain: q.uncertain,
-      ft_excluded: null, ft_reasons: [], included: null, patients: null };
-    note = `Preliminary mapping, PubMed, searched ${fmtDate(D.map.snapshot_date)}. Title/abstract screening done; full-text stage not started.`;
-  } else { $('prismaDia').textContent = 'Not available yet.'; return; }
-  $('prismaNote').textContent = note;
-  const box = (cls, head, n, extra) => `<div class="pb ${cls}"><div class="h">${esc(head)}</div>${n === undefined ? '' : `<b>${n === null ? '—' : fmt(n)}</b>`}${extra || ''}</div>`;
-  const ul = items => items && items.length ? `<ul>${items.map(i => `<li>${esc(i.label)}: ${fmt(i.n)}</li>`).join('')}</ul>` : '';
-  const down = '<div class="gap"></div><div class="pdown"></div><div class="gap"></div>';
-  const ftPending = p.ft_excluded === null || p.ft_excluded === undefined;
-  let h = '';
-  h += `<div class="st">Identification</div>` + box('', 'Records identified', p.identified, ul(p.sources)) + box('side', 'Removed before screening', undefined, `<ul><li>Duplicate records: ${fmt(p.duplicates_removed)}</li></ul>`);
-  h += down;
-  h += `<div class="st">Screening</div>` + box('', 'Records screened (title/abstract)', p.screened) + box('side', 'Records excluded', p.excluded, ul(p.excluded_reasons));
-  h += down;
-  h += `<div class="st">Eligibility</div>` + box(ftPending && p.provisional !== undefined ? 'todo' : '', 'Reports assessed on full text', p.fulltext,
-        p.provisional !== undefined ? `<div class="s">${fmt(p.provisional)} provisionally included + ${fmt(p.uncertain)} uncertain</div>` : '')
-     + box(ftPending ? 'side todo' : 'side', 'Reports excluded at full text', ftPending ? undefined : p.ft_excluded, ftPending ? '<div class="s">Pending full-text review</div>' : ul(p.ft_reasons));
-  h += down;
-  h += `<div class="st">Included</div>` + box(typeof p.included === 'number' ? 'fin' : 'fin todo', 'Studies included in the review', typeof p.included === 'number' ? p.included : undefined,
-        typeof p.included === 'number' ? (typeof p.patients === 'number' ? `<div class="s">${fmt(p.patients)} patients</div>` : '') : '<div class="s">Pending full-text review</div>') + '<div class="gap"></div>';
-  $('prismaDia').innerHTML = h;
-}
-if (CONFIG.authors || CONFIG.contact) $('authors').textContent = [CONFIG.authors, CONFIG.contact].filter(Boolean).join(' · ');
-
-(async () => {
-  const r = await Promise.all(['results/evidence_map.json', 'results/summary.json', 'results/forest_data.json', 'results/included_trials.json',
-    'living-search/data/state.json', 'living-search/data/archive.json', 'living-search/data/decisions.json', 'living-search/data/manual_prisma_stats.json'].map(get));
-  [D.map, D.summary, D.forest, D.trials, D.state, D.archive, D.decisions, D.manual] = r;
-  renderTop(); renderTrials(); renderAnalysis(); renderSelection(); renderPrismaDiagram();
+  new ResizeObserver(draw).observe(box);
+  $('cards').innerHTML = DOMAINS.map(d => {
+    const b = det && det.by_domain && det.by_domain[d[0]], inMeta = trials.filter(t => t.domain === d[0] && t.in_meta).length;
+    const r = b && b.est ? `Detection rate: <b>RR ${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]</b>, ${b.k} trials` : inMeta ? `${inMeta} trial in the meta-analysis; not enough to pool` : 'No common endpoint to pool yet';
+    return `<a class="cat glass" href="category.html#${d[3]}" style="--c:${DCOL[d[0]]}"><h3>${esc(d[1])}</h3><div class="k">${byDom[d[0]]}<small>trials</small></div><div class="r">${r}</div></a>`;
+  }).join('');
 })();
 }
 </script>

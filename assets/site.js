@@ -1,0 +1,92 @@
+/* OncoAI Live — shared code for every page */
+window.OA = (() => {
+const CONFIG = { authors: '', contact: '' };
+const DOMAINS = [
+  ['precancerous colorectal lesions (colonoscopy)', 'Precancer: colonoscopy', '--d0', 'colonoscopy'],
+  ['screening and early detection', 'Cancer screening', '--d1', 'screening'],
+  ['diagnosis and staging', 'Diagnosis & staging', '--d2', 'diagnosis'],
+  ['radiotherapy', 'Radiotherapy', '--d3', 'radiotherapy'],
+  ['systemic therapy and decision support', 'Systemic therapy & decisions', '--d4', 'systemic'],
+  ['supportive care and follow-up', 'Supportive care & follow-up', '--d5', 'supportive'],
+];
+const DLABEL = Object.fromEntries(DOMAINS.map(d => [d[0], d[1]]));
+const DCOL = Object.fromEntries(DOMAINS.map(d => [d[0], `var(${d[2]})`]));
+const BYSLUG = Object.fromEntries(DOMAINS.map(d => [d[3], d]));
+const ENDPOINTS = { DET: 'Detection rate (RR)', RECALL: 'Recall / false positives (RR)', OS: 'Overall survival (HR)', ACU: 'Acute care use (RR)' };
+const FACTORS = { AI_type: 'AI type', AI_role: 'Role of AI', Regulatory_cleared: 'Regulatory clearance', Tumortype: 'Tumour type', Publication_period: 'Publication period', Randomization_unit: 'Randomization unit', Blinding: 'Blinding', RoB2_overall: 'Risk of bias (RoB 2)', Centers: 'Centres', Region: 'Region', Sample_over_1000: 'Sample size > 1000', Publication_type: 'Publication type', Industry_funded: 'Industry funding', CONSORT_AI: 'CONSORT-AI reporting' };
+const PAGES = [['index.html', 'Overview'], ['trials.html', 'Trials'], ['meta-analysis.html', 'Meta-analysis'], ['category.html', 'Categories'], ['methods.html', 'Methods'], ['about.html', 'About']];
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => typeof n === 'number' ? n.toLocaleString('en-US') : '—';
+const f2 = x => x.toFixed(2);
+const pfmt = p => p == null ? '—' : p < 0.001 ? '< 0.001' : '= ' + p.toFixed(3);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+const fmtDate = iso => { const d = new Date(iso + 'T00:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+const get = async p => { try { const r = await fetch(p, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+const fill = (sel, pairs) => { const v = sel.value; sel.innerHTML = pairs.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join(''); if (pairs.some(p => p[0] === v)) sel.value = v; };
+
+function chrome(current) {
+  const h = document.createElement('header'); h.className = 'site';
+  h.innerHTML = `<div class="wrap"><div class="bar glass"><a class="brand" href="index.html"><span class="pulse"></span>OncoAI Live</a><nav>${PAGES.map(([u, l]) => `<a href="${u}"${u === current ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></div>`;
+  document.body.prepend(h);
+  const f = document.createElement('footer'); f.className = 'site wrap';
+  f.innerHTML = `<div class="glass"><span>OncoAI Live · living systematic review of randomized trials of AI in oncology</span><span><a href="living-search/oncoai_times.html">The OncoAI Times</a> · <a href="about.html">About</a></span></div>`;
+  document.body.append(f);
+}
+async function load(paths) {
+  const all = { map: 'results/evidence_map.json', summary: 'results/summary.json', forest: 'results/forest_data.json', trials: 'results/included_trials.json', state: 'living-search/data/state.json', archive: 'living-search/data/archive.json', decisions: 'living-search/data/decisions.json', manual: 'living-search/data/manual_prisma_stats.json' };
+  const keys = paths || Object.keys(all), D = {};
+  const r = await Promise.all(keys.map(k => get(all[k])));
+  keys.forEach((k, i) => D[k] = r[i]);
+  return D;
+}
+
+/* Forest plot drawn in SVG at real pixel size. rows: {type:'head'|'study'|'pool', label, est, lo, hi, w, col, pi_lo, pi_hi} */
+function forestSVG(box, rows, measure, favoursLow) {
+  const draw = () => {
+    const W = Math.max(560, box.clientWidth), rowH = 26, top = 30, H = top + rows.length * rowH + 58;
+    const labW = Math.min(300, W * .36), valW = 150, x0 = labW + 16, x1 = W - valW - 10;
+    const vals = rows.filter(r => r.est).flatMap(r => [r.lo, r.hi]);
+    const lo = Math.max(0.1, Math.min(...vals, 0.8)), hi = Math.min(10, Math.max(...vals, 1.25));
+    const L = Math.log, X = v => x0 + (L(Math.min(hi, Math.max(lo, v))) - L(lo)) / (L(hi) - L(lo)) * (x1 - x0);
+    const ticks = [0.1, 0.25, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 3, 5, 10].filter(t => t >= lo && t <= hi);
+    const wmax = Math.max(1, ...rows.filter(r => r.w).map(r => r.w));
+    let s = `<line x1="${X(1)}" y1="${top - 8}" x2="${X(1)}" y2="${H - 44}" stroke="var(--faint)" stroke-width="1.5"/>`;
+    s += `<text x="12" y="16" font-size="13" font-weight="700" style="fill:var(--mute)">Study</text><text x="${W - 12}" y="16" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--mute)">${esc(measure)} [95% CI]</text>`;
+    rows.forEach((r, i) => {
+      const y = top + i * rowH + rowH / 2, lab = r.label.length > 44 ? r.label.slice(0, 42) + '…' : r.label;
+      if (r.type === 'head') { s += `<text x="12" y="${y + 5}" font-size="14" font-weight="700">${esc(lab)}</text>`; return; }
+      s += `<text x="${r.type === 'pool' ? 12 : 22}" y="${y + 5}" font-size="13"${r.type === 'pool' ? ' font-weight="700"' : ''}>${esc(lab)}</text>`;
+      if (!r.est) { s += `<text x="${W - 12}" y="${y + 5}" text-anchor="end" font-size="13" style="fill:var(--faint)">not pooled</text>`; return; }
+      s += `<text x="${W - 12}" y="${y + 5}" text-anchor="end" font-size="13"${r.type === 'pool' ? ' font-weight="700"' : ''}>${f2(r.est)} [${f2(r.lo)}, ${f2(r.hi)}]</text>`;
+      if (r.type === 'pool') {
+        if (r.pi_lo && r.pi_hi && (r.pi_lo < r.lo - 1e-6 || r.pi_hi > r.hi + 1e-6)) s += `<line x1="${X(r.pi_lo)}" y1="${y}" x2="${X(r.pi_hi)}" y2="${y}" stroke="${r.col}" stroke-width="2" opacity=".45"/>`;
+        s += `<polygon points="${X(r.lo)},${y} ${X(r.est)},${y - 8} ${X(r.hi)},${y} ${X(r.est)},${y + 8}" fill="${r.col}"/>`;
+      } else {
+        const sz = 5 + 9 * Math.sqrt((r.w || 1) / wmax);
+        s += `<line x1="${X(r.lo)}" y1="${y}" x2="${X(r.hi)}" y2="${y}" stroke="var(--ink)" stroke-width="1.4" opacity=".7"/>`;
+        if (r.lo < lo) s += `<text x="${x0 - 2}" y="${y + 4}" font-size="12" text-anchor="end">‹</text>`;
+        if (r.hi > hi) s += `<text x="${x1 + 2}" y="${y + 4}" font-size="12">›</text>`;
+        s += `<rect x="${X(r.est) - sz / 2}" y="${y - sz / 2}" width="${sz}" height="${sz}" rx="2" fill="${r.col}"/>`;
+      }
+    });
+    const ya = H - 44;
+    s += `<line x1="${x0}" y1="${ya}" x2="${x1}" y2="${ya}" stroke="var(--faint)"/>` + ticks.map(t => `<line x1="${X(t)}" y1="${ya}" x2="${X(t)}" y2="${ya + 5}" stroke="var(--faint)"/><text x="${X(t)}" y="${ya + 19}" text-anchor="middle" font-size="12" style="fill:var(--mute)">${t}</text>`).join('');
+    s += `<text x="${X(1) - 8}" y="${ya + 38}" text-anchor="end" font-size="12" style="fill:var(--mute)">${favoursLow ? '← Favours AI' : '← Favours control'}</text><text x="${X(1) + 8}" y="${ya + 38}" font-size="12" style="fill:var(--mute)">${favoursLow ? 'Favours control →' : 'Favours AI →'}</text>`;
+    box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  };
+  if (box._ro) box._ro.disconnect();
+  box._ro = new ResizeObserver(draw); box._ro.observe(box.parentElement); draw();
+}
+const poolRow = (label, p, col) => p && p.est ? { type: 'pool', label, est: p.est, lo: p.lo, hi: p.hi, pi_lo: p.pi_lo, pi_hi: p.pi_hi, col } : { type: 'pool', label };
+const estBoxes = (p, measure) => p && p.est ? [
+  [`Pooled ${measure}`, `${f2(p.est)} [${f2(p.lo)}, ${f2(p.hi)}]`], ['Trials', fmt(p.k)], ['p', pfmt(p.p)], ['I²', `${Math.round(p.i2)}%`],
+  ...(p.pi_lo ? [['95% prediction interval', `${f2(p.pi_lo)} to ${f2(p.pi_hi)}`]] : [])
+].map(e => `<div><span>${esc(e[0])}</span><b>${esc(e[1])}</b></div>`).join('') : '';
+const prelimNote = D => D.map ? `Preliminary analysis (${fmtDate(D.map.snapshot_date)}): random-effects REML, risk ratios. Effect sizes from PubMed abstracts only (counts, or reported ratios with 95% CI), checked word for word against the abstract; no full text and no risk-of-bias assessment yet.` : 'Random-effects model (REML, metafor), ratio measures on the log scale.';
+function trialRow(t) {
+  const meta = `${t.author}${t.author ? ', ' : ''}${t.journal} · PMID ${t.pmid}${t.n ? ' · n = ' + fmt(t.n) : ''}`;
+  return `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a>${t.in_meta ? '<span class="badge">in meta-analysis</span>' : ''}</div><div class="m">${esc(meta)}</div>${t.main_result ? `<div class="res">${t.primary_endpoint ? '<b>' + esc(t.primary_endpoint) + ':</b> ' : ''}${esc(t.main_result)}</div>` : ''}</div><span class="tag"><span class="dot" style="background:${DCOL[t.domain] || 'var(--faint)'}"></span>${esc(DLABEL[t.domain] || t.domain || '')}</span></div>`;
+}
+return { CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
+})();

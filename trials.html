@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Trials · OncoAI Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<main class="wrap">
+<section class="pagehead">
+  <h1>Trials</h1>
+  <p class="lede" id="lede">Every randomized trial included in the review, with its main result as summarised from the abstract.</p>
+  <p class="note" id="stageNote"></p>
+</section>
+<section style="padding-top:0">
+  <div class="filters">
+    <label>Search<input type="search" id="q" placeholder="Title, author, journal, PMID"></label>
+    <label>Category<select id="fDom"></select></label>
+    <label>Comparison<select id="fCmp"><option value="">All</option><option value="assist">AI-assisted vs standard care</option><option value="replace">AI replacing a human step</option></select></label>
+    <label>Year<select id="fYear"></select></label>
+  </div>
+  <div class="ctl" style="justify-content:space-between">
+    <div class="chips" id="themeChips"></div>
+    <label class="check"><input type="checkbox" id="fMeta">In the meta-analysis only</label>
+  </div>
+  <p class="note" id="count"></p>
+  <div class="list glass" id="list"></div>
+  <button class="more" id="more" hidden>Show all</button>
+</section>
+</main>
+<script>
+{
+const { DOMAINS, $, esc, fmt, fill, chrome, load, trialRow, fmtDate } = OA;
+chrome('trials.html');
+let theme = 'All', shown = 25, rows = [];
+const params = new URLSearchParams(location.hash.slice(1));
+function render() {
+  const q = $('q').value.trim().toLowerCase(), dom = $('fDom').value, cmp = $('fCmp').value, yr = $('fYear').value, meta = $('fMeta').checked;
+  const base = rows.filter(t => (!dom || t.domain === dom) && (!cmp || t.comparison === cmp) && (!yr || String(t.year) === yr) && (!meta || t.in_meta)
+    && (!q || `${t.title} ${t.author} ${t.journal} ${t.pmid}`.toLowerCase().includes(q)));
+  const themes = {}; base.forEach(t => themes[t.theme] = (themes[t.theme] || 0) + 1);
+  if (theme !== 'All' && !themes[theme]) theme = 'All';
+  $('themeChips').innerHTML = [['All', base.length], ...Object.entries(themes).sort((a, b) => b[1] - a[1])]
+    .map(([t, n]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === theme}">${esc(t)}<b>${n}</b></button>`).join('');
+  $('themeChips').querySelectorAll('.chip').forEach(b => b.onclick = () => { theme = b.dataset.t; shown = 25; render(); });
+  const list = base.filter(t => theme === 'All' || t.theme === theme);
+  $('count').textContent = `${list.length} of ${rows.length} trials`;
+  $('list').innerHTML = list.slice(0, shown).map(trialRow).join('') || '<div class="row"><span></span><span>No trial matches these filters.</span></div>';
+  $('more').hidden = list.length <= shown; $('more').textContent = `Show all ${list.length}`;
+}
+(async () => {
+  const D = await load(['map']);
+  if (!D.map) { $('list').innerHTML = '<div class="row"><span></span><span>No trials yet.</span></div>'; return; }
+  rows = D.map.trials;
+  $('stageNote').textContent = `Preliminary: ${rows.length} trials included at title/abstract stage (PubMed, ${fmtDate(D.map.snapshot_date)}), pending full-text and human verification. Results are summarised from the abstracts (not yet verified); only the meta-analysis numbers were checked word for word.`;
+  fill($('fDom'), [['', 'All categories'], ...DOMAINS.map(d => [d[0], `${d[1]} (${rows.filter(t => t.domain === d[0]).length})`])]);
+  const years = [...new Set(rows.map(t => t.year))].sort((a, b) => b - a);
+  fill($('fYear'), [['', 'All years'], ...years.map(y => [String(y), `${y} (${rows.filter(t => t.year === y).length})`])]);
+  const d = params.get('category'); if (d) { const m = DOMAINS.find(x => x[3] === d); if (m) $('fDom').value = m[0]; }
+  ['q', 'fDom', 'fCmp', 'fYear', 'fMeta'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', () => { shown = 25; render(); }));
+  $('more').onclick = () => { shown = 1e9; render(); };
+  render();
+})();
+}
+</script>
+</body>
+</html>
