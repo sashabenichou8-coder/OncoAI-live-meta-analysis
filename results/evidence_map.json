@@ -57,7 +57,9 @@
 "primary_endpoint": "Maximum mouth opening, symmetry, exercise frequency, health beliefs",
 "main_result": "Maximum mouth opening improved vs control (P=.04); exercise frequency P=.001 (no effect sizes in abstract)",
 "n": 109,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Mouth opening improved vs control (P=.04)"
 },
 {
 "pmid": "41689094",
@@ -71,7 +73,9 @@
 "primary_endpoint": "Dialogue quality (empathy, frustration, emotional regulation, factuality, integrity, satisfaction)",
 "main_result": "AT factuality 4.12 ± 0.86 vs 3.39 ± 1.21 (P<0.001); PP satisfaction 3.73 ± 0.11 vs 3.19 ± 0.18 (P<0.001); RCS empathy 3.88 ± 0.67 vs 4.42 ± 0.53 (P=0.002, favouring control)",
 "n": 2062,
-"in_meta": false
+"in_meta": false,
+"swim": "mixed",
+"swim_basis": "Better dialogue quality and less burnout, but worse empathy in emotionally complex scenarios"
 },
 {
 "pmid": "41539978",
@@ -85,7 +89,9 @@
 "primary_endpoint": null,
 "main_result": "Depression reduction vs usual care d=0.92 (AI) and 0.98 (clinician); anxiety d=0.59 vs 0.66",
 "n": 120,
-"in_meta": false
+"in_meta": false,
+"swim": "mixed",
+"swim_basis": "Comparator clinician-guided writing: AI reduced depression/anxiety, clinician-guided better for fear of progression"
 },
 {
 "pmid": "42172520",
@@ -99,7 +105,9 @@
 "primary_endpoint": "VAS pain at 12 h",
 "main_result": "VAS at 12 h and 24 h significantly lower with AI-USG (p=0.005, p<0.001); no numeric means in abstract",
 "n": 70,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Improved analgesic outcomes"
 },
 {
 "pmid": "41876649",
@@ -113,7 +121,9 @@
 "primary_endpoint": "Time to CT and time to lung cancer diagnosis",
 "main_result": "Median time to CT 53 vs 53 days; ratio of geometric means 0.97 (95% CI 0.93-1.02; P=0.31); time to diagnosis 44 vs 46 days (ratio 0.98; P=0.84)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No significant impact on the lung cancer pathway"
 },
 {
 "pmid": "41087293",
@@ -127,7 +137,9 @@
 "primary_endpoint": "Positive surgical margins (PSM)",
 "main_result": "Overall PSM 22% vs 39% (p=0.047); 3D-guided excisional biopsy positivity 52% vs 13% (p=0.001)",
 "n": 133,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Improved surgical margin control"
 },
 {
 "pmid": "41848489",
@@ -141,7 +153,9 @@
 "primary_endpoint": "Interpretation time and nodule detection rates",
 "main_result": "Interpretation time 187 vs 172 s (p=.23); Lung-RADS-positive nodule detection 16.9% vs 10.3% (p=.03)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "mixed",
+"swim_basis": "No difference in interpretation time; more actionable nodules detected"
 },
 {
 "pmid": "41922731",
@@ -225,7 +239,9 @@
 "primary_endpoint": "Adenomas per colonoscopy (APC) and percent positive agreement (PPA)",
 "main_result": "APC 0.74 vs 0.60 (P=.0002); PPA difference -0.06 (95% CI -0.15 to 0.03); ADR 42.9% vs 38.9%",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "CADe improved detection over standard of care"
 },
 {
 "pmid": "41935575",
@@ -239,7 +255,9 @@
 "primary_endpoint": "ADR",
 "main_result": "ITT ADR 54.6% vs 51.1%; OR 1.15 (95% CI 0.85-1.55)",
 "n": 696,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "ADR not significantly increased (OR 1.15, 0.85-1.55)"
 },
 {
 "pmid": "42331035",
@@ -281,7 +299,9 @@
 "primary_endpoint": "ADR and advanced colorectal neoplasia detection rate",
 "main_result": "ADR 61.5% AI vs 69.8% no AI (p=0.097); advanced neoplasia 37.9% vs 36.3% (p=0.753)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No significant improvement in lesion detection"
 },
 {
 "pmid": "40789324",
@@ -295,7 +315,9 @@
 "primary_endpoint": "Adenomas per colonoscopy (APC)",
 "main_result": "APC 1.39 vs 1.05; IRR 1.32 (95% CI 1.14-1.54); trial terminated early at interim",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "CADe increased adenomas per colonoscopy"
 },
 {
 "pmid": "42838765",
@@ -337,7 +359,9 @@
 "primary_endpoint": "ADR",
 "main_result": "ADR +4.2 pp (50.7% to 54.9%) at CADe sites vs -0.7 pp (51.8% to 51.1%) at control sites",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Significant increase in adenoma detection (facility-level, before/after design)"
 },
 {
 "pmid": "41866135",
@@ -351,7 +375,9 @@
 "primary_endpoint": "Endoscopist gaze-shift distance",
 "main_result": "30.7±10.7 vs 32.7±8.7 pixels/30 ms (p=0.450)",
 "n": 59,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No overall change in gaze-shift distance"
 },
 {
 "pmid": "41022225",
@@ -365,7 +391,9 @@
 "primary_endpoint": "ADR",
 "main_result": "ADR 40.5% vs 35.0% (mean difference 5.5%, 95% CI -4.3 to 15.3); right-sided ADR 24.1% vs 16.5%",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "mixed",
+"swim_basis": "Overall ADR similar; right-sided ADR higher with AI"
 },
 {
 "pmid": "41620232",
@@ -379,7 +407,9 @@
 "primary_endpoint": "Interval cancer rate",
 "main_result": "1.55 vs 1.76 per 1000; proportion ratio 0.88 (95% CI 0.65-1.18), non-inferior; sensitivity 80.5% vs 73.8% (p=0.031); specificity 98.5% both",
 "n": 105934,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Non-inferior interval cancer rate, higher sensitivity, same specificity, lower workload"
 },
 {
 "pmid": "41943654",
@@ -407,7 +437,9 @@
 "primary_endpoint": "TDI rate / suitability; co-primary safety: anastomotic leakage",
 "main_result": "TDI rate 18.6% vs 40.5% (P<0.001); AL 2.4% vs 2.7% (P=0.753)",
 "n": 872,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Pre-specified ileostomy-reduction endpoint met"
 },
 {
 "pmid": "41287376",
@@ -435,7 +467,9 @@
 "primary_endpoint": "ADR",
 "main_result": "Adjusted ADR 40.6% vs 38.3%; observed median examiner ADR 40.0% vs 37.5%",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "CADe did not increase ADR"
 },
 {
 "pmid": "40812472",
@@ -449,7 +483,9 @@
 "primary_endpoint": "Accuracy/sensitivity/specificity of nonexpert optical diagnosis",
 "main_result": "Accuracy 65.3% vs 59.9% (P=.24); sensitivity 68.6% vs 63.9%; specificity 60.8% vs 53.3%",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "CADx did not improve optical diagnosis"
 },
 {
 "pmid": "42744673",
@@ -463,7 +499,9 @@
 "primary_endpoint": "Incremental adenoma detection rate",
 "main_result": "Per-polyp IDR 33.3% vs 11.1%; OR 4.0 (95% CI 0.68-23.40); p=0.124",
 "n": 100,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No significant difference in adenoma detection"
 },
 {
 "pmid": "41973864",
@@ -477,7 +515,9 @@
 "primary_endpoint": "Decisional conflict",
 "main_result": "DCS total mean difference -3.77 (95% CI -5.55 to -1.99); P<.001",
 "n": 367,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Reduced decisional distress, increased confidence"
 },
 {
 "pmid": "39814659",
@@ -519,7 +559,9 @@
 "primary_endpoint": "co-primary: APC (superiority) and positive percent agreement (non-inferiority)",
 "main_result": "APC 0.82 vs 0.62, Ratio 1.33 [95% CI 1.06-1.67]; PPA non-inferior",
 "n": 841,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher adenomas per colonoscopy (ratio 1.33)"
 },
 {
 "pmid": "39860586",
@@ -547,7 +589,9 @@
 "primary_endpoint": "Proportion of visits with prognosis documentation within 14 days",
 "main_result": "2.9% vs 1.1% (adjusted OR 4.3, P<.001); ACP documentation 7.7% vs 1.8% (aOR 14.2)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "More documented serious-illness conversations"
 },
 {
 "pmid": "41226043",
@@ -561,7 +605,9 @@
 "primary_endpoint": "adenoma miss rate (AMR), tandem design",
 "main_result": "AMR 21.3% vs 18.1%, p = 0.5",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No significant difference in miss rates (AMR 21.3% vs 18.1%)"
 },
 {
 "pmid": "40257799",
@@ -575,7 +621,9 @@
 "primary_endpoint": "Clinical trial enrollment rate",
 "main_result": "2.20% vs 2.03%; difference 0.18 pp (95% CI -0.25 to 0.58); P=.41",
 "n": 20707,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "Trial enrolment not increased"
 },
 {
 "pmid": "40611562",
@@ -603,7 +651,9 @@
 "primary_endpoint": "Change in HADS scores before second chemotherapy cycle",
 "main_result": "HADS-Anxiety median 6 vs 8 (P=0.002); HADS-Depression 6 vs 9 (P<0.001)",
 "n": 160,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Reduced anxiety and depression"
 },
 {
 "pmid": "40897874",
@@ -617,7 +667,9 @@
 "primary_endpoint": "Polyp detection rate",
 "main_result": "PDR 67.18% vs 56.92%",
 "n": 390,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher adenoma and polyp detection rates"
 },
 {
 "pmid": "41345775",
@@ -631,7 +683,9 @@
 "primary_endpoint": null,
 "main_result": "Response rates 93.0% (standard) and 96.8% (experimental); model 92% accuracy",
 "n": 120,
-"in_meta": false
+"in_meta": false,
+"swim": "unclear",
+"swim_basis": "Phase 2 feasibility: accuracy reported, no between-arm effect in the abstract"
 },
 {
 "pmid": "39317205",
@@ -645,7 +699,9 @@
 "primary_endpoint": "Detection rate of ESCC by nonexperts",
 "main_result": "Nonexperts 47% vs 45% (P=0.93); all endoscopists 57% vs 50% (P=0.70)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No improvement in oesophageal cancer detection rate"
 },
 {
 "pmid": "40090348",
@@ -653,13 +709,15 @@
 "title": "Software-based versus visual assessment of the minimal ablative margin in patients with liver tumours undergoing percutaneous thermal ablation (COVER-ALL): a randomised phase 2 trial.",
 "author": "Odisio",
 "journal": "Lancet Gastroenterol Hepatol",
-"theme": "Colonoscopy — precancerous colorectal lesions",
-"domain": "precancerous colorectal lesions (colonoscopy)",
+"theme": "Procedural guidance (surgery, anaesthesia)",
+"domain": "systemic therapy and decision support",
 "comparison": "replace",
 "primary_endpoint": "Minimal ablative margin on post-ablation intraprocedural CT",
 "main_result": "Mean minimal ablative margin 5.9 mm vs 2.2 mm (p<0.0001); control enrolment halted at interim",
 "n": 50,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Larger minimal ablative margin with software-based assessment"
 },
 {
 "pmid": "39881074",
@@ -673,7 +731,9 @@
 "primary_endpoint": "Time to additional imaging (T_A) and time to biopsy diagnosis (T_B)",
 "main_result": "T_A reduced 25% (6.4 fewer days; p<0.001); T_B reduced 30% (16.8 fewer days; p=0.003); control T_A 25.6 d, T_B 55.9 d",
 "n": 1000,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Faster care for patients needing work-up"
 },
 {
 "pmid": "41530068",
@@ -687,7 +747,9 @@
 "primary_endpoint": "ADR",
 "main_result": "ADR 50.8% vs 45.9% (p=0.20)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No significant overall difference in ADR"
 },
 {
 "pmid": "38749482",
@@ -715,7 +777,9 @@
 "primary_endpoint": "Adenomas per colonoscopy and adenomas per extraction",
 "main_result": "APC 0.70 vs 0.51, p=0.015 (effect ratio 1.372, 95% CI 1.068-1.769); APE 0.59 vs 0.66, p<0.001 non-inferiority",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher adenoma detection, lower miss rate"
 },
 {
 "pmid": "39455850",
@@ -729,7 +793,9 @@
 "primary_endpoint": "Polyp detection rate (PDR)",
 "main_result": "AI group significantly higher PDR and ADR (no numeric rates in abstract); multivariate OR 1.50 (context truncated)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher polyp/adenoma detection (OR 1.50)"
 },
 {
 "pmid": "39033774",
@@ -743,7 +809,9 @@
 "primary_endpoint": "Mean adenomas per colonoscopy",
 "main_result": "0.64 vs 0.64; adjusted rate ratio 1.03 (95% CI 0.72-1.47); p=0.87",
 "n": 430,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "CADe did not improve adenoma detection in Lynch syndrome"
 },
 {
 "pmid": "39533250",
@@ -799,7 +867,9 @@
 "primary_endpoint": "Miss rate of superficial ESCC and precancerous lesions (per lesion/per patient)",
 "main_result": "Per-lesion miss rate 1.7% (2/118) vs 6.7% (6/90); RR 0.25 (95% CI 0.06-1.08); p=0.079",
 "n": 11846,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "Miss-rate effect inconclusive (benefit to small harm compatible)"
 },
 {
 "pmid": "37536635",
@@ -813,7 +883,9 @@
 "primary_endpoint": "Adenoma miss rate",
 "main_result": "AMR 18.82% AI-assisted novices vs 43.69% novices (P<.001); vs experts 26.97% (noninferiority met)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Lower adenoma miss rate for novices"
 },
 {
 "pmid": "39329071",
@@ -827,7 +899,9 @@
 "primary_endpoint": null,
 "main_result": "information needs decreased significantly more in the chatbot group (p = 0.035)",
 "n": 112,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Fewer information needs, better understanding"
 },
 {
 "pmid": "39281103",
@@ -855,7 +929,9 @@
 "primary_endpoint": "ADR (Endocuff-AI vs AI)",
 "main_result": "ADR Endocuff-AI 58.7%, AI 53.8%, HD 46.3%; both AI arms > HD (all P<0.01)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "flag",
+"swim_basis": "AI in both arms (Endocuff+AI vs AI): not eligible, to exclude at full text"
 },
 {
 "pmid": "38290758",
@@ -869,7 +945,9 @@
 "primary_endpoint": "ADR",
 "main_result": "ADR 41% vs 43% (no significant difference); SSL detection 22% vs 11% (p=0.004)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "ADR not improved"
 },
 {
 "pmid": "37079002",
@@ -883,7 +961,9 @@
 "primary_endpoint": "Trainees' ADR",
 "main_result": "ADR not significantly different; AMR 25.6% vs 38.6% (P=0.033)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "mixed",
+"swim_basis": "ADR not different; lower adenoma miss rate"
 },
 {
 "pmid": "37963587",
@@ -897,7 +977,9 @@
 "primary_endpoint": "Adenoma detection rate",
 "main_result": "ADR control 38.3%, CM-CADe 50.0%, SD-CADe 54.8%; both P<0.05 vs control after adjustment",
 "n": 1200,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher ADR and APC"
 },
 {
 "pmid": "38191000",
@@ -925,7 +1007,9 @@
 "primary_endpoint": null,
 "main_result": "Significant improvements in nurses' patient-centred caring attitude, pain-management barrier identification and comfort care competence; patients' symptom interference decreased (no numbers in abstract)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "unclear",
+"swim_basis": "Results not reported in the abstract"
 },
 {
 "pmid": "39153491",
@@ -953,7 +1037,9 @@
 "primary_endpoint": "ADR",
 "main_result": "ADR 42.5% vs 34.4% (P=.005); APC 0.89 vs 0.60 (P<.001)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Modestly higher ADR and APC"
 },
 {
 "pmid": "38235741",
@@ -981,7 +1067,9 @@
 "primary_endpoint": null,
 "main_result": "Median knowledge score 11 vs 12 (p=0.09); median satisfaction 30 vs 30 (p=0.19)",
 "n": 37,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "Satisfaction and comprehension comparable to in-person counselling"
 },
 {
 "pmid": "38327275",
@@ -995,7 +1083,9 @@
 "primary_endpoint": "endoscopist sensitivity and specificity",
 "main_result": "sensitivity 84.97 vs 72.07%, p < 0.001; specificity 100.00 vs 100.00%",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher endoscopist sensitivity (84.97% vs 72.07%)"
 },
 {
 "pmid": "35852595",
@@ -1023,7 +1113,9 @@
 "primary_endpoint": "Detection rate of actionable lung nodules",
 "main_result": "0.59% (31/5238) vs 0.25% (13/5238); OR 2.4 (95% CI 1.3-4.7); P=.008",
 "n": 10476,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "More actionable nodules detected (0.59% vs 0.25%)"
 },
 {
 "pmid": "35863686",
@@ -1079,7 +1171,9 @@
 "primary_endpoint": "Adenoma detection rate",
 "main_result": "ADR control 41.9%, CADe 52.2%, EAC 54.0%, CADe+EAC 58.8%; all interventions P<.05 vs control",
 "n": 1245,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher ADR with CADe"
 },
 {
 "pmid": "36208795",
@@ -1093,7 +1187,9 @@
 "primary_endpoint": "Proximal adenoma/polyp miss rate",
 "main_result": "Proximal adenoma miss rate 20.0% vs 14.0% (P=.07); polyp miss rate 26.7% vs 19.6% (P=.06)",
 "n": 223,
-"in_meta": false
+"in_meta": false,
+"swim": "mixed",
+"swim_basis": "More proximal detection, miss rate not reduced"
 },
 {
 "pmid": "36606571",
@@ -1107,7 +1203,9 @@
 "primary_endpoint": null,
 "main_result": "CH-EUS MASTER-guided EUS-FNA: accuracy 93.8%, sensitivity 90.9%, specificity 100%, not significantly different from control; first-pass diagnostic yield significantly improved (no numbers given)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "EUS-FNA diagnostic performance not different from control"
 },
 {
 "pmid": "36754065",
@@ -1121,7 +1219,9 @@
 "primary_endpoint": "Lesion detection rate (detection model) and classification accuracy",
 "main_result": "Randomized pilot: lesion detection rate 2.0% vs 1.3% (P=0.21)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "Detection 2.0% vs 1.3% (P=0.21)"
 },
 {
 "pmid": "37269872",
@@ -1149,7 +1249,9 @@
 "primary_endpoint": "Adenomas per colonoscopy and adenomas per extraction",
 "main_result": "APC 0.73 vs 0.67 (P=0.496); ADR 35.9% vs 37.2% (P=0.774)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No significant difference in adenomas detected"
 },
 {
 "pmid": "36509103",
@@ -1177,7 +1279,9 @@
 "primary_endpoint": null,
 "main_result": "ADR 10% vs 27%-37%; P = .0057",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher ADR (27-37% vs 10%)"
 },
 {
 "pmid": "37191195",
@@ -1233,7 +1337,9 @@
 "primary_endpoint": "PDR and ADR (morning vs afternoon)",
 "main_result": null,
 "n": 400,
-"in_meta": false
+"in_meta": false,
+"swim": "none",
+"swim_basis": "No difference in PDR or ADR"
 },
 {
 "pmid": "36228695",
@@ -1261,7 +1367,9 @@
 "primary_endpoint": "Missed scanning rate of EUS stations",
 "main_result": "4.5% vs 14.3%; difference -9.8% (95% CI -12.2 to -7.5); OR 3.6; p<0.0001",
 "n": 290,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Fewer missed stations and structures"
 },
 {
 "pmid": "34187845",
@@ -1289,7 +1397,9 @@
 "primary_endpoint": "Image interpretation time",
 "main_result": "Total interpretation time 7.8 vs 7 min (P=0.1); dysplastic areas identified 100% vs 76.9% (P=0.06)",
 "n": 133,
-"in_meta": false
+"in_meta": false,
+"swim": "mixed",
+"swim_basis": "Dysplasia identification 100% vs 76.9% (P=0.06); faster interpretation"
 },
 {
 "pmid": "35643173",
@@ -1317,7 +1427,9 @@
 "primary_endpoint": "Adenoma miss rate",
 "main_result": "AMR 20.12% (34/169) vs 31.25% (45/144); OR 1.8048 (95% CI 1.0780-3.0217); P=.0247",
 "n": 232,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Lower adenoma miss rate"
 },
 {
 "pmid": "34823258",
@@ -1359,7 +1471,9 @@
 "primary_endpoint": "Diagnostic accuracy (Top-1)",
 "main_result": "Accuracy 53.9% (n=295) vs 43.8% (n=281); P=0.019",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher diagnostic accuracy of non-experts"
 },
 {
 "pmid": "35304117",
@@ -1373,7 +1487,9 @@
 "primary_endpoint": "Adenoma miss rate",
 "main_result": "AMR 15.5% (38/246) vs 32.4% (80/247); adjusted OR 0.38 (95% CI 0.23-0.62)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "About 2-fold lower neoplasia miss rate"
 },
 {
 "pmid": "32968933",
@@ -1387,7 +1503,9 @@
 "primary_endpoint": "Polyp detection rate (PDR)",
 "main_result": "PDR reported as 34.0% vs 38.7%, p<0.001 (abstract wording); polyps <6 mm 69 vs 91",
 "n": 150,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher polyp detection rate"
 },
 {
 "pmid": "34477306",
@@ -1401,7 +1519,9 @@
 "primary_endpoint": "Polyp detection rate (PDR)",
 "main_result": "PDR 38.8% vs 36.2% (p=0.183); PPC-Plus 0.5 vs 0.4 (p<0.05)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "mixed",
+"swim_basis": "No overall polyp detection gain; more easily missed polyps"
 },
 {
 "pmid": "34297944",
@@ -1415,7 +1535,9 @@
 "primary_endpoint": "Gastric neoplasm miss rate",
 "main_result": "Miss rate 6.1% (3/49) vs 27.3% (12/44); RR 0.224 (95% CI 0.068-0.744); p=0.015",
 "n": 1812,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Lower gastric neoplasm miss rate"
 },
 {
 "pmid": "33429441",
@@ -1429,7 +1551,9 @@
 "primary_endpoint": "Number of blind spots",
 "main_result": "Blind spots 5.38 vs 9.82 (P<0.001); per-lesion GC detection accuracy 84.7%, sensitivity 100%",
 "n": 1050,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Better EGD quality"
 },
 {
 "pmid": "34887491",
@@ -1443,7 +1567,9 @@
 "primary_endpoint": "change in mean steps per day at 4 weeks",
 "main_result": "MyCoach vs control net difference = 3568.9 steps/day (95% CI: 1483-5655), P <0.001",
 "n": 42,
-"in_meta": false
+"in_meta": false,
+"swim": "unclear",
+"swim_basis": "Results not reported in the abstract"
 },
 {
 "pmid": "34218329",
@@ -1457,7 +1583,9 @@
 "primary_endpoint": "Adenoma miss rate",
 "main_result": "AMR 13.8% vs 36.7% (P<0.0001); ADR 64.5% vs 53.6% (P=0.036)",
 "n": 358,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Lower adenoma miss rate"
 },
 {
 "pmid": "32317241",
@@ -1471,7 +1599,9 @@
 "primary_endpoint": "Non-inferiority of Day 30 dosimetry",
 "main_result": "No significant differences in preimplant or Day 30 D90, V100, rectum V100 or D1cc; planning time 2.38±0.96 vs 43.13±58.70 min",
 "n": 41,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Non-inferior dosimetry with time savings"
 },
 {
 "pmid": "31981518",
@@ -1499,7 +1629,9 @@
 "primary_endpoint": "Rate of serious illness conversations (SIC)",
 "main_result": "SIC 4.6% vs 1.3% all encounters (adj diff 3.3 pp, 95% CI 2.3-4.5); high-risk 15.2% vs 3.6% (adj diff 11.6 pp)",
 "n": null,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "More serious-illness conversations"
 },
 {
 "pmid": "31981517",
@@ -1541,7 +1673,9 @@
 "primary_endpoint": "Adenoma miss rate (AMR)",
 "main_result": "AMR 13.89% vs 40.00% (P<.0001); polyp miss rate 12.98% vs 45.90%",
 "n": 369,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Lower adenoma miss rate"
 },
 {
 "pmid": "31898644",
@@ -1555,7 +1689,9 @@
 "primary_endpoint": "Polyp/adenoma detection rate",
 "main_result": "Adenoma detection rate increased in CADe group (P<0.001); no numeric rates reported in abstract",
 "n": 1026,
-"in_meta": false
+"in_meta": false,
+"swim": "ai",
+"swim_basis": "Higher polyp and adenoma detection"
 },
 {
 "pmid": "33403003",

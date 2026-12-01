@@ -27,13 +27,20 @@
   </div>
 </section>
 <section style="padding-top:0">
+  <div class="glass panel">
+    <h3>Narrative synthesis: trials not in the meta-analysis</h3>
+    <p class="note" style="margin-bottom:12px">Direction of each trial's main result (SWiM). <a href="synthesis.html">Method and all categories →</a></p>
+    <div id="swim"></div>
+  </div>
+</section>
+<section style="padding-top:0">
   <div class="sec-head"><div><h2>Trials in this category</h2><p class="note">Main result summarised from each abstract (not yet verified). Meta-analysis numbers were checked word for word.</p></div><a id="allLink" href="trials.html">Open with filters →</a></div>
   <div class="list glass" id="list"></div>
 </section>
 </main>
 <script>
 {
-const { DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
+const { swimBars, DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
 chrome('category.html');
 const LEDE = {
   colonoscopy: 'AI during colonoscopy to detect or characterise adenomas and polyps: precancerous colorectal lesions, kept apart from cancer screening.',
@@ -67,6 +74,7 @@ function render() {
     forestSVG($('fp'), rows, F.measure, F.favours_low);
     $('est').innerHTML = estBoxes(b, F.measure);
   }
+  $('swim').innerHTML = swimBars(trials.filter(t => !t.in_meta));
   $('list').innerHTML = trials.map(trialRow).join('') || '<div class="row"><span></span><span>No trial in this category yet.</span></div>';
 }
 $('cmp').querySelectorAll('button').forEach(x => x.onclick = () => { cmp = x.dataset.c; $('cmp').querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); render(); });

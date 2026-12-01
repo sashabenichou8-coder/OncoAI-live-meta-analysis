@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Narrative synthesis · OncoAI Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<main class="wrap">
+<section class="pagehead">
+  <h1>Narrative synthesis</h1>
+  <p class="lede" id="lede">Trials that could not be pooled, summarised by the direction of their main result, following the SWiM guideline (Synthesis Without Meta-analysis).</p>
+  <p class="note">Direction coded from each abstract's primary outcome: favours AI (statistically significant), no significant difference (including equivalence), mixed (outcomes point in different directions), unclear. Counting by significance is descriptive only and does not weigh trials by size; it complements, never replaces, the meta-analysis. Preliminary: abstracts only, single coder, checked against PubMed.</p>
+  <div class="figs" id="figs"></div>
+</section>
+<section style="padding-top:0">
+  <div class="glass panel">
+    <h3 style="margin-bottom:14px">Direction of effect by category</h3>
+    <div id="bycat"></div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="sec-head"><div><h2>Trials not in the meta-analysis</h2><p class="note" id="count"></p></div>
+    <label style="font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px">Category<select id="fDom"></select></label></div>
+  <div class="chips" id="dirChips" style="margin-bottom:10px"></div>
+  <div class="list glass" id="list"></div>
+</section>
+</main>
+<script>
+{
+const { SWIM, swimBars, DOMAINS, DCOL, $, esc, fmt, fill, chrome, load, trialRow } = OA;
+chrome('synthesis.html');
+let rows = [], dir = '';
+function render() {
+  const dom = $('fDom').value;
+  const base = rows.filter(t => !dom || t.domain === dom);
+  $('dirChips').innerHTML = [['', 'All', base.length], ...Object.keys(SWIM).map(k => [k, SWIM[k][0], base.filter(t => t.swim === k).length]).filter(x => x[2])]
+    .map(([k, l, n]) => `<button class="chip" data-k="${k}" aria-pressed="${k === dir}">${esc(l)}<b>${n}</b></button>`).join('');
+  $('dirChips').querySelectorAll('.chip').forEach(b => b.onclick = () => { dir = b.dataset.k; render(); });
+  const list = base.filter(t => !dir || t.swim === dir);
+  $('count').textContent = `${list.length} of ${rows.length} trials`;
+  $('list').innerHTML = list.map(trialRow).join('') || '<div class="row"><span></span><span>No trial.</span></div>';
+}
+(async () => {
+  const D = await load(['map']); if (!D.map) return;
+  rows = D.map.trials.filter(t => !t.in_meta);
+  const c = k => rows.filter(t => t.swim === k).length;
+  $('figs').innerHTML = [[fmt(rows.length), 'trials synthesised narratively'], [fmt(c('ai')), 'favour AI'], [fmt(c('none')), 'no significant difference'], [fmt(c('mixed') + c('unclear')), 'mixed or unclear']]
+    .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  $('bycat').innerHTML = DOMAINS.map(d => { const t = rows.filter(x => x.domain === d[0]); return `<div style="display:grid;grid-template-columns:minmax(10em,16em) minmax(0,1fr);gap:16px;align-items:start;padding:10px 0;border-top:1px solid var(--edge)"><a href="category.html#${d[3]}" style="display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-weight:600"><span class="dot" style="background:${DCOL[d[0]]}"></span>${esc(d[1])} <span style="color:var(--mute);font-weight:500">(${t.length})</span></a><div>${swimBars(t)}</div></div>`; }).join('');
+  fill($('fDom'), [['', 'All categories'], ...DOMAINS.map(d => [d[0], `${d[1]} (${rows.filter(t => t.domain === d[0]).length})`])]);
+  $('fDom').addEventListener('change', render);
+  render();
+})();
+}
+</script>
+</body>
+</html>

@@ -14,7 +14,8 @@ const DCOL = Object.fromEntries(DOMAINS.map(d => [d[0], `var(${d[2]})`]));
 const BYSLUG = Object.fromEntries(DOMAINS.map(d => [d[3], d]));
 const ENDPOINTS = { DET: 'Detection rate (RR)', RECALL: 'Recall / false positives (RR)', OS: 'Overall survival (HR)', ACU: 'Acute care use (RR)' };
 const FACTORS = { AI_type: 'AI type', AI_role: 'Role of AI', Regulatory_cleared: 'Regulatory clearance', Tumortype: 'Tumour type', Publication_period: 'Publication period', Randomization_unit: 'Randomization unit', Blinding: 'Blinding', RoB2_overall: 'Risk of bias (RoB 2)', Centers: 'Centres', Region: 'Region', Sample_over_1000: 'Sample size > 1000', Publication_type: 'Publication type', Industry_funded: 'Industry funding', CONSORT_AI: 'CONSORT-AI reporting' };
-const PAGES = [['index.html', 'Overview'], ['trials.html', 'Trials'], ['meta-analysis.html', 'Meta-analysis'], ['category.html', 'Categories'], ['methods.html', 'Methods'], ['about.html', 'About']];
+const SWIM = { ai: ['Favours AI', 'var(--mint)'], none: ['No significant difference', 'var(--d1)'], mixed: ['Mixed', 'var(--d4)'], unclear: ['Unclear', 'var(--faint)'], flag: ['Not eligible (to exclude)', 'var(--coral)'] };
+const PAGES = [['index.html', 'Overview'], ['trials.html', 'Trials'], ['meta-analysis.html', 'Meta-analysis'], ['synthesis.html', 'Synthesis'], ['category.html', 'Categories'], ['methods.html', 'Methods'], ['about.html', 'About']];
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => typeof n === 'number' ? n.toLocaleString('en-US') : '—';
@@ -84,9 +85,16 @@ const estBoxes = (p, measure) => p && p.est ? [
   ...(p.pi_lo ? [['95% prediction interval', `${f2(p.pi_lo)} to ${f2(p.pi_hi)}`]] : [])
 ].map(e => `<div><span>${esc(e[0])}</span><b>${esc(e[1])}</b></div>`).join('') : '';
 const prelimNote = D => D.map ? `Preliminary analysis (${fmtDate(D.map.snapshot_date)}): random-effects REML, risk ratios. Effect sizes from PubMed abstracts only (counts, or reported ratios with 95% CI), checked word for word against the abstract; no full text and no risk-of-bias assessment yet.` : 'Random-effects model (REML, metafor), ratio measures on the log scale.';
+function swimBars(trials) {
+  const keys = Object.keys(SWIM), n = trials.length;
+  if (!n) return '<div class="empty">No trial outside the meta-analysis in this category.</div>';
+  const c = Object.fromEntries(keys.map(k => [k, trials.filter(t => t.swim === k).length]));
+  return `<div class="track" style="height:30px;border-radius:10px;overflow:hidden;display:flex;background:color-mix(in srgb,var(--ink) 6%,transparent)">${keys.filter(k => c[k]).map(k => `<i title="${SWIM[k][0]}: ${c[k]}" style="display:block;height:100%;width:${100 * c[k] / n}%;background:${SWIM[k][1]}"></i>`).join('')}</div>
+  <div class="chips" style="margin-top:8px">${keys.filter(k => c[k]).map(k => `<span style="font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;margin-right:12px"><span class="dot" style="background:${SWIM[k][1]}"></span>${SWIM[k][0]} <b style="color:var(--ink)">${c[k]}</b></span>`).join('')}</div>`;
+}
 function trialRow(t) {
   const meta = `${t.author}${t.author ? ', ' : ''}${t.journal} · PMID ${t.pmid}${t.n ? ' · n = ' + fmt(t.n) : ''}`;
-  return `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a>${t.in_meta ? '<span class="badge">in meta-analysis</span>' : ''}</div><div class="m">${esc(meta)}</div>${t.main_result ? `<div class="res">${t.primary_endpoint ? '<b>' + esc(t.primary_endpoint) + ':</b> ' : ''}${esc(t.main_result)}</div>` : ''}</div><span class="tag"><span class="dot" style="background:${DCOL[t.domain] || 'var(--faint)'}"></span>${esc(DLABEL[t.domain] || t.domain || '')}</span></div>`;
+  return `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a>${t.in_meta ? '<span class="badge">in meta-analysis</span>' : ''}${t.swim ? `<span class="badge" style="background:color-mix(in srgb,${SWIM[t.swim][1]} 22%,transparent);color:var(--ink)">${SWIM[t.swim][0]}</span>` : ''}</div><div class="m">${esc(meta)}</div>${t.swim_basis ? `<div class="res"><b>Direction of effect:</b> ${esc(t.swim_basis)}</div>` : ''}${t.main_result ? `<div class="res">${t.primary_endpoint ? '<b>' + esc(t.primary_endpoint) + ':</b> ' : ''}${esc(t.main_result)}</div>` : ''}</div><span class="tag"><span class="dot" style="background:${DCOL[t.domain] || 'var(--faint)'}"></span>${esc(DLABEL[t.domain] || t.domain || '')}</span></div>`;
 }
-return { CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
+return { SWIM, swimBars, CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
 })();
