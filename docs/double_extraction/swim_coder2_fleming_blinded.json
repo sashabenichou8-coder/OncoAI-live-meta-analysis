@@ -1,0 +1,546 @@
+[
+ {
+  "pmid": "41805548",
+  "code": "ai",
+  "primary_outcome": "Maximum mouth opening, mouth-opening symmetry, exercise frequency, rehabilitation health beliefs (multiple primary)",
+  "basis": "Significant improvements vs control in max mouth opening (P=.04), exercise frequency (P=.001), health-belief domains; symmetry result not reported",
+  "quote": "Compared with the control group, the intervention group showed significant improvements in maximum mouth opening (P=.04), exercise frequency (P=.001)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41689094",
+  "code": "mixed",
+  "primary_outcome": "Dialogue quality (empathy, frustration, emotional regulation, factuality, integrity, satisfaction)",
+  "basis": "Better factuality 4.12 vs 3.39 (P<0.001) and satisfaction 3.73 vs 3.19 (AT/PP) but worse empathy 3.88 vs 4.42 (P=0.002) and emotional regulation in RCS sub-trial",
+  "quote": "However, REC underperformed in empathy and emotional regulation during emotionally complex RCS (3.88 ± 0.67 vs. 4.42 ± 0.53, P = 0.002; 3.87 ± 0.19 vs. 4.12 ± 0.27, P = 0.004).",
+  "confidence": "low"
+ },
+ {
+  "pmid": "41539978",
+  "code": "ai",
+  "primary_outcome": "Depression, anxiety, fear of progression, resilience (primary not designated); AI vs usual care",
+  "basis": "3-arm; AI vs usual care: depression d=0.92, anxiety d=0.59 significant; resilience no inter-group difference; clinician-guided better than AI for FoP",
+  "quote": "Both AI and clinician-guided interventions significantly reduced depression (AI: d = 0.92; Clinician: d = 0.98) and anxiety (AI: d = 0.59; Clinician: d = 0.66) versus usual care, with comparable efficacy.",
+  "confidence": "low"
+ },
+ {
+  "pmid": "42172520",
+  "code": "ai",
+  "primary_outcome": "Postoperative VAS pain score at 12 hours",
+  "basis": "VAS at 12 h significantly lower in AI-USG group (p = 0.005)",
+  "quote": "however, at 12 and 24 postoperative hours, VAS scores were significantly lower than those in the USG group (p = 0.005 and p < 0.001, respectively)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41876649",
+  "code": "none",
+  "primary_outcome": "Time to CT and time to lung cancer diagnosis (co-primary)",
+  "basis": "Time to CT ratio 0.97 (0.93-1.02; P=0.31); time to diagnosis ratio 0.98 (0.83-1.16; P=0.84)",
+  "quote": "AI prioritization of CXR requested by UK primary care has no significant impact on the lung cancer pathway.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41087293",
+  "code": "ai",
+  "primary_outcome": "Positive surgical margin (PSM) rate",
+  "basis": "Overall PSM 22% vs 39%; p = 0.047 favouring 3D-AI-AR",
+  "quote": "The 3D group had a lower overall PSM rate (22% vs 39%; p = 0.047)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41848489",
+  "code": "none",
+  "primary_outcome": "Interpretation time per examination",
+  "basis": "187 vs 172 seconds; p = .23 (secondary: Lung-RADS-positive detection 16.9% vs 10.3%, p=.03)",
+  "quote": "The intervention group, in comparison with the control group, showed no significant difference in interpretation time per examination (187 vs 172 seconds, respectively; p = .23)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41548723",
+  "code": "mixed",
+  "primary_outcome": "Co-primary: adenomas per colonoscopy (superiority) and percent positive agreement (non-inferiority, -10% margin)",
+  "basis": "APC 0.74 vs 0.60 (P=.0002) superior; PPA difference -0.06 (95% CI -0.15 to 0.03), lower bound beyond -10% margin (non-inferiority not shown)",
+  "quote": "Use of the DEEP^2^ system resulted in significantly higher APC (0.74 vs 0.60; difference, 0.14; P = .0002). The PPA difference was -0.06 (95% CI, -0.15 to 0.03; P = .09).",
+  "confidence": "low"
+ },
+ {
+  "pmid": "41935575",
+  "code": "none",
+  "primary_outcome": "Adenoma detection rate (CADe+Endocuff vs Endocuff)",
+  "basis": "ITT ADR 54.6% vs 51.1% (OR 1.15, 95% CI 0.85-1.55)",
+  "quote": "Compared with EV alone, colonoscopy assisted by both ENDO-AID (OIP-1) and EV does not significantly increase the ADR.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41854124",
+  "code": "none",
+  "primary_outcome": "ADR and advanced colorectal neoplasia detection rate (co-primary)",
+  "basis": "ADR 61.5% vs 69.8% (p=0.097); advanced neoplasia 37.9% vs 36.3% (p=0.753)",
+  "quote": "ADR (61.5% with AI vs. 69.8% without AI, p = 0.097) and advanced colorectal neoplasia detection rate (37.9% vs. 36.3%, p = 0.753) did not differ significantly between groups.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "40789324",
+  "code": "ai",
+  "primary_outcome": "Adenomas per colonoscopy (APC)",
+  "basis": "APC 1.39 vs 1.05; IRR 1.32 (95% CI 1.14-1.54); interim analysis led to early termination",
+  "quote": "APC was significantly higher with water exchange+CADe compared with water exchange alone (1.39 [95%CI 1.06–1.72] vs. 1.05 [95%CI 0.87–1.23]) with an incidence rate ratio of 1.32 (95%CI 1.14–1.54)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "42250891",
+  "code": "ai",
+  "primary_outcome": "Adenoma detection (ADR) - cluster randomized facility CADe availability",
+  "basis": "ADR +4.2 pp at CADe sites vs -0.7 pp at controls; OR 1.22 (95% CI 1.15-1.28)",
+  "quote": "CADe availability was associated with a significantly increased odds of adenoma detection (odds ratio, 1.22; 95% CI, 1.15 to 1.28)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41866135",
+  "code": "none",
+  "primary_outcome": "Endoscopist gaze-shift distance",
+  "basis": "30.7 vs 32.7 pixels/30 ms, p = 0.450",
+  "quote": "there was no intergroup difference in the gaze-shift distance (30.7 ± 10.7 pixels/30 ms vs. 32.7 ± 8.7 pixels/30 ms, p = 0.450)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41022225",
+  "code": "none",
+  "primary_outcome": "Adenoma detection rate (fellows)",
+  "basis": "ADR 40.5% vs 35.0%; difference 5.5% (95% CI -4.3% to 15.3%); RADR secondary significant",
+  "quote": "The overall ADR was not significantly different between groups.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41620232",
+  "code": "ai",
+  "primary_outcome": "Interval cancer rate (non-inferiority, 20% margin)",
+  "basis": "Interval cancer 1.55 vs 1.76 per 1000; non-inferior proportion ratio 0.88 (0.65-1.18; p=0.41); sensitivity 80.5% vs 73.8% (p=0.031)",
+  "quote": "Interval cancer rates were 1·55 (95% CI 1·23-1·92) and 1·76 (1·42-2·15) per 1000 participants in the intervention and control group respectively, a non-inferior proportion ratio of 0·88 (95% CI 0·65-1·18; p=0·41).",
+  "confidence": "low"
+ },
+ {
+  "pmid": "42185305",
+  "code": "ai",
+  "primary_outcome": "Co-primary: TDI rate (efficacy) and anastomotic leakage (safety)",
+  "basis": "TDI rate 18.6% vs 40.5% (P<0.001); AL 2.4% vs 2.7% (P=0.753); pre-specified TDI reduction endpoint met",
+  "quote": "The RTID group showed lower overall TDI rate (18.6% vs. 40.5%; P < 0.001)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "40293139",
+  "code": "none",
+  "primary_outcome": "Adenoma detection rate",
+  "basis": "Adjusted ADR 40.6% (35.8-45.5) vs 38.3% (33.5-43.1)",
+  "quote": "In patients older than 50 years with mixed colonoscopy indications, CADe did not increase the ADR.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "40812472",
+  "code": "none",
+  "primary_outcome": "Accuracy/sensitivity/specificity of nonexpert optical diagnosis",
+  "basis": "Accuracy 65.3% vs 59.9% (P=.24); sensitivity 68.6% vs 63.9% (P=.42); specificity 60.8% vs 53.3% (P=.34)",
+  "quote": "The present CADx assistance did not improve the nonexpert optical diagnosis of gastric neoplasia.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "42744673",
+  "code": "none",
+  "primary_outcome": "Incremental adenoma detection rate at second (tandem) colonoscopy",
+  "basis": "IDR 33.3% vs 11.1%, OR 4.0 (0.68-23.40); p=0.124",
+  "quote": "No significant difference was displayed by artificial intelligence in detecting adenomas in Lynch-syndrome patients",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41973864",
+  "code": "ai",
+  "primary_outcome": "Decisional conflict (DCS)",
+  "basis": "Total DCS mean difference -3.77 (95% CI -5.55 to -1.99); P<.001",
+  "quote": "the MLSG reported significantly lower decisional conflict than the CG (total DCS score: mean difference [MD] -3.77, 95% CI -5.55 to -1.99; Cohen d=-0.44; P<.001)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41449203",
+  "code": "ai",
+  "primary_outcome": "Co-primary: APC (superiority) and PPA (non-inferiority)",
+  "basis": "APC 0.82 vs 0.62, ratio 1.33 (1.06-1.67); PPA non-inferior",
+  "quote": "CADe improved (p < 0.05): APC (0.82 vs. 0.62, Ratio 1.33[95% CI 1.06-1.67])",
+  "confidence": "high"
+ },
+ {
+  "pmid": "39348179",
+  "code": "ai",
+  "primary_outcome": "Proportion of visits with prognosis documentation within 14 days",
+  "basis": "2.9% vs 1.1%, aOR 4.3, P<.001 (ML selection + care coaches; AI effect not isolated)",
+  "quote": "The proportion of visits with prognosis documentation within 14 days was higher in the intervention condition than in the control condition: 2.9% vs 1.1% (adjusted odds ratio = 4.3, P < .001).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41226043",
+  "code": "none",
+  "primary_outcome": "Adenoma miss rate (tandem)",
+  "basis": "AMR 21.3% vs 18.1%, p = 0.5",
+  "quote": "We did not find statistically significant differences between PolyDeep-assisted and conventional colonoscopy groups in AMR (21.3% vs. 18.1%, p = 0.5)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "40257799",
+  "code": "none",
+  "primary_outcome": "Enrollment in any therapeutic clinical trial",
+  "basis": "2.20% vs 2.03%; difference 0.18 pp (95% CI -0.25 to 0.58); P = .41",
+  "quote": "The intervention had no significant impact on the trial enrollment rate (intervention, 2.20% [95% CI, 1.97%-2.46%]; control, 2.03% [95% CI, 1.72%-2.39%]",
+  "confidence": "high"
+ },
+ {
+  "pmid": "40215593",
+  "code": "ai",
+  "primary_outcome": "Change in HADS scores before 2nd chemotherapy cycle",
+  "basis": "HADS-A 6 vs 8 (P=0.002); HADS-D 6 vs 9 (P<0.001)",
+  "quote": "the ChatGPT group exhibited significantly lower median HADS-Anxiety (6 [0-17] vs. 8 [1-17]; P = 0.002) and HADS-Depression (6 [0-20] vs. 9 [0-19]; P < 0.001) scores compared to controls",
+  "confidence": "high"
+ },
+ {
+  "pmid": "40897874",
+  "code": "ai",
+  "primary_outcome": "Efficacy: PPC, APC, ADR, PDR (primary not explicitly designated)",
+  "basis": "PDR 67.18% vs 56.92% reported as significant; no p-values given; ADR/APC numbers not reported",
+  "quote": "computer-aided detection (CADe) significantly improved polyp detection rates (PDR), achieving 67.18% in the CADe group versus 56.92% in the control group",
+  "confidence": "low"
+ },
+ {
+  "pmid": "41345775",
+  "code": "unclear",
+  "primary_outcome": "ML-QUS prediction accuracy / response rate (primary between-arm outcome not stated)",
+  "basis": "Response rates 93.0% (standard) vs 96.8% (experimental), no between-arm test reported; model accuracy 92%",
+  "quote": "Response rates were 93.0% (standard) and 96.8% (experimental).",
+  "confidence": "low"
+ },
+ {
+  "pmid": "39317205",
+  "code": "none",
+  "primary_outcome": "Detection rate of ESCC by nonexperts",
+  "basis": "47% vs 45% (P = 0.93)",
+  "quote": "The detection rate of ESCC among nonexperts was 47% in the AI group and 45% in the control group (P = 0.93), with no significant difference",
+  "confidence": "high"
+ },
+ {
+  "pmid": "40090348",
+  "code": "ai",
+  "primary_outcome": "Minimal ablative margin on intraprocedural CT",
+  "basis": "Mean margin 5.9 mm vs 2.2 mm (p<0.0001) at interim; control arm halted",
+  "quote": "The interim analysis showed a mean minimal ablative margin of 2·2 mm (SD 2·8) in the control group and 5·9 mm (2·7) in the experimental group (p<0·0001)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "39881074",
+  "code": "ai",
+  "primary_outcome": "Time to additional imaging and time to biopsy diagnosis",
+  "basis": "T_A reduced 6.4 days (p<0.001); T_B reduced 16.8 days (p=0.003)",
+  "quote": "the experimental group's mean T_A_ was reduced by 25% (6.4 fewer days [one-sided 95% CI > 0.3], p<0.001) and mean T_B_ was reduced by 30% (16.8 fewer days; 95% CI > 5.1], p=0.003)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "41530068",
+  "code": "none",
+  "primary_outcome": "Adenoma detection rate",
+  "basis": "ADR 45.9% vs 50.8% (p=0.20)",
+  "quote": "ADR was 45.9% in the WLI group and 50.8% in the WLI+AI group (p=0.20).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "38395537",
+  "code": "ai",
+  "primary_outcome": "APC (superiority) and adenomas per extraction (non-inferiority)",
+  "basis": "APC 0.70 vs 0.51 (p=0.015); APE 0.59 vs 0.66 non-inferior (p<0.001)",
+  "quote": "APC was higher with CAD compared with conventional colonoscopy (0·70 vs 0·51, p=0·015",
+  "confidence": "high"
+ },
+ {
+  "pmid": "39455850",
+  "code": "ai",
+  "primary_outcome": "Polyp detection rate",
+  "basis": "PDR and ADR significantly higher with AI; OR 1.50 (multivariate)",
+  "quote": "The group that utilized the AI model showed significantly higher PDR and adenoma detection rate (ADR) than the group that underwent colonoscopy without AI assistance.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "39033774",
+  "code": "none",
+  "primary_outcome": "Adenomas per colonoscopy (Lynch syndrome)",
+  "basis": "0.64 vs 0.64; adjusted RR 1.03 (0.72-1.47); p=0.87",
+  "quote": "the mean number of adenomas per colonoscopy was 0·64 (SD 1·57) in the CADe group and 0·64 (1·17) in the WLE group (adjusted rate ratio 1·03 [95% CI 0·72-1·47); p=0·87)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "37952555",
+  "code": "none",
+  "primary_outcome": "Miss rate of superficial ESCC and precancerous lesions (per lesion, per patient)",
+  "basis": "Per-lesion 1.7% vs 6.7%, RR 0.25 (0.06-1.08; p=0.079); per-patient 1.9% vs 5.1% (p=0.40)",
+  "quote": "Per-lesion miss rates were 1·7% (2/118; 95% CI 0·0-4·0) in the AI-first group versus 6·7% (6/90; 1·5-11·8) in the routine-first group (risk ratio 0·25, 95% CI 0·06-1·08; p=0·079).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "37536635",
+  "code": "ai",
+  "primary_outcome": "Adenoma miss rate (AI-assisted novice vs control novice)",
+  "basis": "3-arm; AMR 18.82% vs 43.69% (P<.001) AI-novice vs novice; non-inferior to experts",
+  "quote": "Both AMR and polyp miss rate were lower in the AN group than in the CN group (18.82% vs 43.69% [P < .001]",
+  "confidence": "high"
+ },
+ {
+  "pmid": "39329071",
+  "code": "ai",
+  "primary_outcome": "Patients' information needs (primary not explicitly designated)",
+  "basis": "Information needs decreased significantly more in chatbot group (p = 0.035)",
+  "quote": "Over time, patients' information needs decreased significantly more in the chatbot group than in the control group (p = 0.035).",
+  "confidence": "low"
+ },
+ {
+  "pmid": "38305278",
+  "code": "ai",
+  "primary_outcome": "ADR (trial primary: Endocuff-AI vs AI; AI vs HD comparison used)",
+  "basis": "3-arm; trial primary does not isolate AI; AI vs HD: ADR 53.8% vs 46.3%, P<0.01",
+  "quote": "Both Endocuff-AI and AI groups had a higher ADR, PDR, SDR, and advanced adenoma detection rate than the HD group (all P < 0.01).",
+  "confidence": "low"
+ },
+ {
+  "pmid": "38290758",
+  "code": "none",
+  "primary_outcome": "Adenoma detection rate",
+  "basis": "ADR 41% vs 43%, no significant difference",
+  "quote": "The ADR was 42% for all patients, and no significant difference emerged between AI-C and CC groups (41% vs 43%).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "37079002",
+  "code": "none",
+  "primary_outcome": "Trainees' adenoma detection rate",
+  "basis": "ADR not significantly different; secondary AMR 25.6% vs 38.6% (P=0.033)",
+  "quote": "The ADR was not significantly different between the two groups.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "37963587",
+  "code": "ai",
+  "primary_outcome": "Adenoma detection rate",
+  "basis": "3-arm; ADR 38.3% (WLE) vs 50.0% (CM-CADe) vs 54.8% (SD-CADe), both P<0.05",
+  "quote": "After adjustment, the ADR and pADR in both intervention groups were significantly higher than in controls (all P<0.05).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "39325575",
+  "code": "ai",
+  "primary_outcome": "Nurse outcomes (caring attitude, pain barrier identification, comfort care competence) and patient symptom interference; primary not designated",
+  "basis": "Significant improvements in nurse outcomes reported; no numbers given; patient effect within-group",
+  "quote": "the experimental group exhibited statistically significant improvements in patient-centered caring attitude, pain management barrier identification, and comfort care competence",
+  "confidence": "low"
+ },
+ {
+  "pmid": "38437999",
+  "code": "ai",
+  "primary_outcome": "Adenoma detection rate",
+  "basis": "ADR 42.5% vs 34.4%; P = .005",
+  "quote": "The ADR for the CADe group was significantly higher than the traditional colonoscopy group (42.5% vs 34.4%; P = .005).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "37567976",
+  "code": "none",
+  "primary_outcome": "Knowledge score and satisfaction (chatbot vs genetic counselor)",
+  "basis": "Knowledge 11 vs 12 (p=0.09); satisfaction 30 vs 30 (p=0.19)",
+  "quote": "There was no significant difference in median knowledge score between Chatbot and traditional counseling (11 vs. 12, p = 0.09) or in median patient satisfaction score (30 vs. 30, p = 0.19).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "38327275",
+  "code": "ai",
+  "primary_outcome": "Endoscopist sensitivity and specificity",
+  "basis": "Sensitivity 84.97% vs 72.07% (p<0.001); specificity 100% vs 100%",
+  "quote": "The sensitivity of the endoscopists in the experimental group was significantly higher than that of the control group (84.97 vs. 72.07%, p < 0.001)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "36749213",
+  "code": "ai",
+  "primary_outcome": "Detection rate of actionable lung nodules",
+  "basis": "0.59% vs 0.25%; OR 2.4 (1.3-4.7); P = .008",
+  "quote": "The trial met the predefined primary outcome, demonstrating an improved detection rate of actionable nodules in the AI group compared with the non-AI group",
+  "confidence": "high"
+ },
+ {
+  "pmid": "36220382",
+  "code": "ai",
+  "primary_outcome": "Adenoma detection rate",
+  "basis": "4-arm; ADR control 41.9% vs CADe 52.2%; P<.05",
+  "quote": "Significant increases in ADR and pADR were observed between the intervention and control groups (P < .05 in all comparisons).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "36208795",
+  "code": "none",
+  "primary_outcome": "Proximal adenoma/polyp miss rate (tandem)",
+  "basis": "Adenoma miss 20.0% vs 14.0% (P=.07); polyp miss 26.7% vs 19.6% (P=.06)",
+  "quote": "There was no difference in the miss rate for proximal adenomas (CADe vs conventional: 20.0% vs 14.0%, P = .07) and polyps (26.7% vs 19.6%, P = .06).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "36606571",
+  "code": "mixed",
+  "primary_outcome": "EUS-FNA diagnostic performance and first-pass yield (randomized part; primary not designated)",
+  "basis": "AI-guided FNA accuracy 93.8% etc. not significantly different vs control; first-pass diagnostic yield significantly improved (no numbers)",
+  "quote": "were not significantly different compared to the control group. CH-EUS MASTER-guided EUS-FNA significantly improved the first-pass diagnostic yield.",
+  "confidence": "low"
+ },
+ {
+  "pmid": "36754065",
+  "code": "none",
+  "primary_outcome": "Lesion detection rate (randomized pilot)",
+  "basis": "2.0% vs 1.3%; P = 0.21",
+  "quote": "CDSS-assisted endoscopy showed a higher lesion detection rate than conventional screening endoscopy, although statistically not significant (2.0 % vs. 1.3 %; P = 0.21)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "36892545",
+  "code": "none",
+  "primary_outcome": "Co-primary: adenomas per colonoscopy and adenomas per extraction",
+  "basis": "APC 0.73 vs 0.67 (P=0.496); APE lower with CADe (no p reported) due to more non-adenomatous polyps",
+  "quote": "There was no significant difference in adenomas per colonoscopy in the CADe and non-CADe groups (0.73 vs 0.67, P = 0.496).",
+  "confidence": "low"
+ },
+ {
+  "pmid": "41647953",
+  "code": "ai",
+  "primary_outcome": "ADR, APC, PDR (primary not explicitly designated)",
+  "basis": "ADR 10% vs 27%-37% (P=.0057); APC .62 vs .39 (P<.001, direction as printed ambiguous); PDR 17% vs 39%-56% (P<.001)",
+  "quote": "significant differences were found in the adenoma detection rate (ADR) between the 2 arms of the study, those performed without versus with DEEP^2^ (10% vs 27%-37%, respectively; P = .0057)",
+  "confidence": "low"
+ },
+ {
+  "pmid": "36832189",
+  "code": "none",
+  "primary_outcome": "PDR and ADR",
+  "basis": "None of the indicators differed between groups",
+  "quote": "None of the analyzed indicators (PDR and ADR during morning and afternoon colonoscopies) showed differences between the study and control groups.",
+  "confidence": "high"
+ },
+ {
+  "pmid": "37775472",
+  "code": "ai",
+  "primary_outcome": "Missed scanning rate of standard EUS stations",
+  "basis": "4.5% vs 14.3%; difference -9.8% (-12.2 to -7.5); p<0.0001",
+  "quote": "The EUS-IREAD-assisted group had a lower missed scanning rate of stations than the control group (4·5% [SD 0·8] vs 14·3% [1·0], -9·8% [95% CI -12·2 to -7·5]",
+  "confidence": "high"
+ },
+ {
+  "pmid": "36175457",
+  "code": "none",
+  "primary_outcome": "Image interpretation time (cross-over)",
+  "basis": "Total interpretation 7.8 vs 7 min, P = 0.1; dysplasia yield 100% vs 76.9% (P=0.06)",
+  "quote": "Total interpretation time did not differ significantly between groups (7.8 min VLE-IRIS vs. 7 min IRIS-VLE, P = 0.1)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "34530161",
+  "code": "ai",
+  "primary_outcome": "Adenoma miss rate (tandem)",
+  "basis": "AMR 20.12% vs 31.25%; OR 1.80 (1.08-3.02); P = .0247",
+  "quote": "AMR was lower in the CADe-first group compared with the HDWL-first group (20.12% [34/169] vs 31.25% [45/144]; odds ratio [OR], 1.8048; 95% confidence interval [CI], 1.0780-3.0217; P = .0247)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "35183551",
+  "code": "ai",
+  "primary_outcome": "Diagnostic accuracy",
+  "basis": "53.9% vs 43.8%; P = 0.019",
+  "quote": "the accuracy of the AI-assisted group (n = 295, 53.9%) was found to be significantly higher than those of the unaided group (n = 281, 43.8%; P = 0.019)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "35304117",
+  "code": "ai",
+  "primary_outcome": "Adenoma miss rate (tandem)",
+  "basis": "AMR 15.5% vs 32.4%; adjusted OR 0.38 (0.23-0.62)",
+  "quote": "AMR was 15.5% (38 of 246) and 32.4% (80 of 247) in the arm with AI and non-AI colonoscopy first, respectively (adjusted OR, 0.38; 95% CI, 0.23-0.62)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "32968933",
+  "code": "ai",
+  "primary_outcome": "Polyp detection rate",
+  "basis": "PDR 34.0% vs 38.7%, p < 0.001",
+  "quote": "The AI system significantly increased the PDR (34.0% vs 38.7%, p < 0.001).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "34477306",
+  "code": "none",
+  "primary_outcome": "Polyp detection rate",
+  "basis": "PDR 38.8% vs 36.2%, p = 0.183",
+  "quote": "AI group did not show significant increment in PDR (38.8% vs. 36.2%, p = 0.183)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "34297944",
+  "code": "ai",
+  "primary_outcome": "Gastric neoplasm miss rate (tandem)",
+  "basis": "6.1% vs 27.3%; RR 0.224 (0.068-0.744); p=0.015",
+  "quote": "The gastric neoplasm miss rate was significantly lower in the AI-first group than in the routine-first group (6·1%, 95% CI 1·6-17·9 [3/49] vs 27·3%",
+  "confidence": "high"
+ },
+ {
+  "pmid": "33429441",
+  "code": "ai",
+  "primary_outcome": "Number of blind spots",
+  "basis": "5.38 vs 9.82; P < 0.001",
+  "quote": "the ENDOANGEL group had fewer blind spots (mean 5.38 [standard deviation (SD) 4.32] vs. 9.82 [SD 4.98]; P < 0.001)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "34887491",
+  "code": "ai",
+  "primary_outcome": "Change in mean steps/day at 4 weeks",
+  "basis": "3-arm; MyCoach vs control net +3568.9 steps/day (1483-5655), P<0.001; SmartText vs control not reported",
+  "quote": "the net gain in this arm was significantly greater [net difference = 3568.9 steps/day (95% CI: 1483-5655), P value <0.001] compared to control arm",
+  "confidence": "low"
+ },
+ {
+  "pmid": "34218329",
+  "code": "ai",
+  "primary_outcome": "Adenoma miss rate (tandem)",
+  "basis": "AMR 13.8% vs 36.7%, P < 0.0001",
+  "quote": "The AMR of the CADe-first group was significantly lower than that of the SC-first group (13.8% vs. 36.7%, P < 0.0001).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "32317241",
+  "code": "none",
+  "primary_outcome": "Day 30 dosimetry (non-inferiority)",
+  "basis": "No significant differences in preimplant or Day 30 D90, V100, rectal doses; no formal NI test reported; planning time 2.38 vs 43.13 min",
+  "quote": "No significant differences were observed in preimplant or Day 30 prostate D_90%_, V_100%_, rectum V_100_, or rectum D_1cc_ between PIPA and conventional techniques.",
+  "confidence": "low"
+ },
+ {
+  "pmid": "33057696",
+  "code": "ai",
+  "primary_outcome": "Percentage of encounters with a serious illness conversation",
+  "basis": "4.6% vs 1.3%; adjusted difference 3.3 pp (2.3-4.5); P<.001 (ML + nudges; AI not isolated)",
+  "quote": "SICs were conducted among 1.3% in the control group and 4.6% in the intervention group, a significant difference (adjusted difference in percentage points, 3.3; 95% CI, 2.3-4.5; P < .001)",
+  "confidence": "high"
+ },
+ {
+  "pmid": "32562721",
+  "code": "ai",
+  "primary_outcome": "Adenoma miss rate (tandem)",
+  "basis": "13.89% vs 40.00%, P<.0001",
+  "quote": "The adenoma miss rate was significantly lower with CADe colonoscopy (13.89%; 95% CI, 8.24%-19.54%) than with routine colonoscopy (40.00%; 95% CI, 31.23%-48.77%, P<.0001).",
+  "confidence": "high"
+ },
+ {
+  "pmid": "31898644",
+  "code": "ai",
+  "primary_outcome": "Detection rate of polyps/adenomas",
+  "basis": "ADR and mean adenomas increased in CADe group, P < 0.001",
+  "quote": "Compared with group CON, the detection rate of adenomas increased in group CADe, the average number of adenomas increased",
+  "confidence": "high"
+ }
+]

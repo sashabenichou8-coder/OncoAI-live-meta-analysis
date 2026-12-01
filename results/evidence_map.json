@@ -2000,5 +2000,13 @@
 "kappa": 0.691,
 "disagreements": 12,
 "rule": "Direction of the primary outcome (AI vs no-AI arm); secondary outcomes do not change the code; co-primary outcomes in opposite directions = mixed."
+},
+"det_reliability": {
+"n": 110,
+"agreement": 0.955,
+"kappa": 0.905,
+"pooled_both": 41,
+"rr_identical_within_2pct": 41,
+"disagreements": 5
 }
 }

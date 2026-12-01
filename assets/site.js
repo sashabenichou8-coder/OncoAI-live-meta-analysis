@@ -101,7 +101,7 @@ const estBoxes = (p, measure) => p && p.est ? [
   [`Pooled ${measure}`, `${f2(p.est)} [${f2(p.lo)}, ${f2(p.hi)}]`], ['Trials', fmt(p.k)], ['p', pfmt(p.p)], ['I²', `${Math.round(p.i2)}%`],
   ...(p.pi_lo ? [['95% prediction interval', `${f2(p.pi_lo)} to ${f2(p.pi_hi)}`]] : [])
 ].map(e => `<div><span>${esc(e[0])}</span><b>${esc(e[1])}</b></div>`).join('') : '';
-const prelimNote = D => D.map ? `Preliminary analysis (${fmtDate(D.map.snapshot_date)}): random-effects REML, risk ratios. Effect sizes from PubMed abstracts only (counts, or reported ratios with 95% CI), checked word for word against the abstract; no full text and no risk-of-bias assessment yet.` : 'Random-effects model (REML, metafor), ratio measures on the log scale.';
+const prelimNote = D => D.map ? `Preliminary analysis (${fmtDate(D.map.snapshot_date)}): random-effects REML, risk ratios. Effect sizes from PubMed abstracts only, extracted twice independently (eligibility for pooling κ = 0.90; the 41 pooled risk ratios identical between extractors) and checked word for word against the abstract; no full text and no risk-of-bias assessment yet.` : 'Random-effects model (REML, metafor), ratio measures on the log scale.';
 function swimBars(trials) {
   const keys = Object.keys(SWIM), n = trials.length;
   if (!n) return '<div class="empty">No trial outside the meta-analysis in this category.</div>';

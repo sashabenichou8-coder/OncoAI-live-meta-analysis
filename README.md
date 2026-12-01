@@ -29,7 +29,7 @@ living-search/scripts/             pubmed_search.py, merge_embase.py, import_pri
 2. **Screening.** Team members open `living-search/oncoai_times.html`, enter a fine-grained GitHub token (Contents: read & write, this repository only; stored in their own browser) and mark each record *Eligible for full text* or *Exclude*. Decisions are committed to `living-search/data/decisions.json`.
 3. **Full text and extraction.** Full-text decisions and exclusion reasons go into `living-search/data/manual_prisma_stats.json`; included trials go into `data/extraction.csv` (one row per trial, see `data/CODEBOOK.md`).
 4. **Analysis.** Pushing `data/extraction.csv` triggers the R workflow, which runs `scripts/run_oncoai.R` and commits `figures/` and `results/`.
-- AI agents used during the build and what they did: `docs/AI_AGENTS_LOG.md`.
+- AI agents used during the build and what they did: `docs/AI_AGENTS_LOG.md`; double extraction and double coding files and agreement: `docs/double_extraction/`.
 
 5. **Website.** The pages only read the JSON/PNG files in the repository. Any value that does not exist yet is shown as "—"; no result is ever typed into the page.
 
