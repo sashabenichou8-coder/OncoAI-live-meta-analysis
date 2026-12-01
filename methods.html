@@ -18,6 +18,85 @@
 <meta name="theme-color" content="#11121a" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 <script src="assets/site.js"></script>
+<style>
+/* PRISMA 2020 flow diagram (methods page only) */
+.pf-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
+.pf-sum{margin:4px 0 0;color:var(--mute);font-size:16px;max-width:44em}.pf-sum b{color:var(--ink)}
+.pf-print{margin:0}
+.pf-fig{margin:0;padding:clamp(14px,2.4vw,28px)}
+.pf{--cg:64px;--rg:34px;--band:38px;--conn:color-mix(in srgb,var(--ink) 42%,transparent);--solid:linear-gradient(var(--glass2),var(--glass2)),var(--bg);
+  display:grid;grid-template-columns:var(--band) 18px minmax(0,1fr) var(--cg) minmax(0,1fr);row-gap:var(--rg);font-size:14px;line-height:1.45}
+.pf-band{grid-column:1;grid-row:var(--r);display:flex;align-items:center;justify-content:center;border-radius:12px;writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.pf-spine{grid-column:3;grid-row:var(--r);position:relative;z-index:0;pointer-events:none}
+.pf-spine::before{content:'';position:absolute;left:calc(50% - 1px);top:24px;bottom:24px;border-left:2px solid var(--conn)}
+.pf-box{position:relative;z-index:1;align-self:center;border:1px solid var(--edge);border-radius:14px;padding:12px 16px;background:var(--solid);box-shadow:0 1px 2px rgba(35,37,63,.05)}
+.pf-main{grid-column:3;grid-row:var(--r)}
+.pf-side{grid-column:5;grid-row:var(--r);background:linear-gradient(color-mix(in srgb,var(--coral) 10%,transparent),color-mix(in srgb,var(--coral) 10%,transparent)),var(--solid);border-color:color-mix(in srgb,var(--coral) 32%,transparent)}
+.pf-main.arr::before{content:'';position:absolute;top:-10px;left:calc(50% - 6px);border:6px solid transparent;border-bottom:0;border-top:9px solid var(--conn)}
+.pf-side::before{content:'';position:absolute;top:50%;left:calc(-1 * var(--cg) + 0px);width:calc(var(--cg) - 9px);border-top:2px solid var(--conn)}
+.pf-side::after{content:'';position:absolute;top:calc(50% - 5px);left:-10px;border:6px solid transparent;border-right:0;border-left:9px solid var(--conn)}
+.pf-pend{border-style:dashed;border-color:color-mix(in srgb,var(--ink) 28%,transparent);background:linear-gradient(color-mix(in srgb,var(--bg) 60%,transparent),color-mix(in srgb,var(--bg) 60%,transparent)),var(--solid)}
+.pf-side.pf-pend{border-color:color-mix(in srgb,var(--coral) 45%,transparent)}
+.pf-pend .pf-n{color:var(--mute)}
+.pf-h{font-weight:700;color:var(--ink)}
+.pf-n{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:2px}
+.pf-s{color:var(--mute);font-size:13px;margin-top:4px}
+.pf-list{list-style:none;margin:6px 0 0;padding:0;color:var(--mute);font-size:13px}
+.pf-list li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-top:1px dashed color-mix(in srgb,var(--ink) 12%,transparent)}
+.pf-list li span:last-child{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);white-space:nowrap}
+.pf-list small{display:block;font-size:12px;color:var(--faint)}
+.pf-db{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}.pf-db .pf-n{margin:0}
+.pf-incl{grid-column:3;grid-row:var(--r);border:0;color:#fff;padding:18px 20px;background:linear-gradient(135deg,var(--lead),color-mix(in srgb,var(--lead) 70%,var(--lav)));box-shadow:0 10px 30px -12px color-mix(in srgb,var(--lead) 70%,transparent)}
+.pf-incl .pf-h{color:#fff;font-size:16px}
+.pf-incl .pf-big{color:#fff}
+.pf-incl::after{content:'';position:absolute;top:100%;left:calc(50% - 1px);height:calc(var(--rg) / 2 + 1px);border-left:2px solid var(--conn)}
+.pf-big{display:block;font-size:clamp(40px,5vw,56px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 6px}
+.pf-big small{font-size:.42em;font-weight:700;letter-spacing:0;margin-right:8px;opacity:.85}
+.pf-tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+.pf-incl .pf-s{color:rgba(255,255,255,.85)}
+.pf-syn{grid-column:3 / 6;grid-row:var(--r);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--cg)}
+.pf-syn::before{content:'';position:absolute;top:calc(var(--rg) / -2);left:calc((100% - var(--cg)) / 4 - 1px);right:calc((100% - var(--cg)) / 4 - 1px);border-top:2px solid var(--conn)}
+.pf-out{position:relative;display:block;text-decoration:none;color:var(--ink);border-radius:16px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);
+  background:linear-gradient(color-mix(in srgb,var(--c) 20%,transparent),color-mix(in srgb,var(--c) 20%,transparent)),var(--solid)}
+.pf-out:hover{border-color:var(--c)}
+.pf-out::before{content:'';position:absolute;left:calc(50% - 1px);top:calc(var(--rg) / -2);height:calc(var(--rg) / 2 - 9px);border-left:2px solid var(--conn)}
+.pf-out::after{content:'';position:absolute;top:-10px;left:calc(50% - 6px);border:6px solid transparent;border-bottom:0;border-top:9px solid var(--conn)}
+.pf-eye{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}
+.pf-out .pf-big{color:var(--ink)}.pf-out .pf-h,.pf-out .pf-s{display:block}
+.pf-go{display:block;margin-top:10px;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--lead) 78%,var(--ink))}
+.pf-cap{margin-top:18px;padding-top:12px;border-top:1px solid var(--edge);font-size:13px;color:var(--mute)}
+.pf-warn{grid-column:1 / -1;padding:16px 18px;border-radius:14px;border:1px solid var(--coral);background:color-mix(in srgb,var(--coral) 12%,transparent);color:var(--ink)}
+.pf-warn ul{margin:6px 0 0;padding-left:18px}
+.pf-live{margin-top:14px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.pf-live b{color:var(--ink)}.pf-live .pulse{flex:none;margin-top:7px}
+@media (max-width:980px){.pf{--cg:44px;--band:32px}.pf .pf-box{padding:11px 13px}}
+/* phones: one column, exclusion boxes indented under their parent */
+@media (max-width:620px){
+  .pf{--rg:22px;--band:26px;--ind:30px;grid-template-columns:var(--band) 10px minmax(0,1fr)}
+  .pf-band,.pf-spine,.pf-main,.pf-side,.pf-incl,.pf-syn{grid-row:var(--rm)}
+  .pf-band{font-size:11px;letter-spacing:.1em;border-radius:10px}
+  .pf-spine::before{left:13px}
+  .pf-side,.pf-syn{grid-column:3}
+  .pf-side{margin-left:var(--ind)}
+  .pf-side::before{top:24px;left:calc(15px - var(--ind));width:calc(var(--ind) - 24px)}
+  .pf-side::after{top:19px}
+  .pf-main.arr::before{left:8px}
+  .pf-syn{--cg:10px}
+  .pf-out{padding:12px 12px}
+  .pf-big{font-size:42px}
+  .pf-incl{padding:16px}
+  .pf-live{padding:12px 14px}
+}
+@media print{
+  body.pf-printing>*:not(main),body.pf-printing main>section:not(#prisma),body.pf-printing .pf-print,body.pf-printing .pf-live{display:none!important}
+  body.pf-printing{padding:0!important;background:#fff}body.pf-printing::after,body.pf-printing::before{display:none!important}body.pf-printing #prisma{zoom:.64;padding:0}
+  body.pf-printing .pf-fig{backdrop-filter:none;-webkit-backdrop-filter:none;border-color:#ccc}
+  body.pf-printing *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.pf-printing .pf-box,body.pf-printing .pf-out{break-inside:avoid}
+  @page{margin:12mm}
+}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -25,10 +104,19 @@
   <h1>Methods</h1>
   <p class="lede">Predefined eligibility criteria, a sensitive PubMed strategy run weekly, title/abstract then full-text selection, and random-effects meta-analysis of ratio measures.</p>
 </section>
-<section style="padding-top:0">
-  <h2>PRISMA 2020 flow diagram</h2>
-  <p class="note" id="prismaNote" style="margin-bottom:12px"></p>
-  <div class="prisma glass" id="prismaDia" role="img" aria-label="PRISMA flow diagram"></div>
+<section style="padding-top:0" id="prisma">
+  <div class="pf-top">
+    <div>
+      <h2>PRISMA 2020 flow diagram</h2>
+      <p class="pf-sum" id="prismaSum"></p>
+    </div>
+    <button type="button" class="more pf-print" id="prismaPrint" hidden>Print diagram</button>
+  </div>
+  <figure class="pf-fig glass" id="prismaFig">
+    <div class="pf" id="prismaDia" role="group" aria-label="PRISMA 2020 flow diagram"><p class="note">Loading the flow diagram…</p></div>
+    <figcaption class="pf-cap" id="prismaCap"></figcaption>
+  </figure>
+  <div class="pf-live glass" id="prismaLive" hidden></div>
 </section>
 <section>
   <h2 style="margin-bottom:12px">Eligibility (PICOS)</h2>
@@ -57,37 +145,88 @@
 {
 const { $, esc, fmt, fmtDate, chrome, load } = OA;
 chrome('methods.html');
+const isNum = v => typeof v === 'number' && isFinite(v);
+const n = v => isNum(v) ? fmt(v) : '—';
 (async () => {
-  const D = await load(['map', 'state', 'archive', 'decisions', 'manual']);
-  const st = D.state || {}, m = D.manual || {};
-  const live = typeof st.total_records_identified === 'number' && st.total_records_identified > 0 && Array.isArray(D.archive);
-  let p, note;
-  if (live) {
-    const dec = Object.values(D.decisions || {});
-    p = { identified: st.total_records_identified, sources: [{ label: 'PubMed + EMBASE (cumulative)', n: st.total_records_identified }],
-      duplicates_removed: Math.max(0, st.total_records_identified - D.archive.length), screened: D.archive.length,
-      excluded: dec.filter(d => d.decision === 'excluded').length, excluded_reasons: [], fulltext: dec.filter(d => d.decision === 'included').length,
-      ft_excluded: m.full_text_excluded_total, ft_reasons: m.full_text_exclusion_reasons || [], included: m.included_trials, meta: null };
-    note = 'Living search, cumulative from 1 January 2010' + (st.last_run ? ' to ' + fmtDate(st.last_run) : '') + '.';
-  } else if (D.map) {
-    const q = D.map.prisma;
-    p = { identified: q.identified, sources: q.sources || [], duplicates_removed: q.duplicates_removed, screened: q.screened, excluded: q.excluded,
-      excluded_reasons: q.excluded_reasons, fulltext: q.included + q.uncertain, provisional: q.included, uncertain: q.uncertain,
-      ft_excluded: null, ft_reasons: [], included: q.included, prelim: true, meta: q.meta_included, meta_note: q.meta_note };
-    note = `Preliminary mapping, PubMed, searched ${fmtDate(D.map.snapshot_date)}. Title/abstract screening done; full-text stage not started, so the included total is provisional.`;
-  } else { $('prismaDia').textContent = 'Not available yet.'; return; }
-  $('prismaNote').textContent = note;
-  const box = (cls, head, n, extra) => `<div class="pb ${cls}"><div class="h">${esc(head)}</div>${n === undefined ? '' : `<b>${n === null ? '—' : fmt(n)}</b>`}${extra || ''}</div>`;
-  const ul = items => items && items.length ? `<ul>${items.map(i => `<li>${esc(i.label)}: ${fmt(i.n)}</li>`).join('')}</ul>` : '';
-  const down = '<div class="gap"></div><div class="pdown"></div><div class="gap"></div>';
-  const ftPending = p.ft_excluded === null || p.ft_excluded === undefined;
-  let h = `<div class="st">Identification</div>` + box('', 'Records identified', p.identified, ul(p.sources)) + box('side', 'Removed before screening', undefined, `<ul><li>Duplicate records: ${fmt(p.duplicates_removed)}</li></ul>`);
-  h += down + `<div class="st">Screening</div>` + box('', 'Records screened (title/abstract)', p.screened) + box('side', 'Records excluded', p.excluded, ul(p.excluded_reasons));
-  h += down + `<div class="st">Eligibility</div>` + box(ftPending ? 'todo' : '', 'Reports to assess on full text', p.fulltext, p.provisional !== undefined ? `<div class="s">${fmt(p.provisional)} included at title/abstract + ${fmt(p.uncertain)} uncertain</div>` : '')
-     + box(ftPending ? 'side todo' : 'side', 'Reports excluded at full text', ftPending ? undefined : p.ft_excluded, ftPending ? '<div class="s">Pending full-text review</div>' : ul(p.ft_reasons));
-  h += down + `<div class="st">Included</div>` + box('fin', 'Total trials included in the review', typeof p.included === 'number' ? p.included : null, p.prelim ? '<div class="s">Provisional: title/abstract stage</div>' : '') + '<div class="gap"></div>';
-  if (typeof p.meta === 'number') h += down + `<div class="st">Synthesis</div>` + box('meta', 'Included in the meta-analysis', p.meta, `<div class="s">${esc(p.meta_note || '')}</div>`) + '<div class="gap"></div>';
-  $('prismaDia').innerHTML = h;
+  const D = await load(['map', 'state', 'archive', 'decisions']);
+  const dia = $('prismaDia');
+  const map = D.map, q = map && map.prisma;
+  if (!q) { dia.innerHTML = '<div class="pf-warn"><b>The flow diagram cannot be drawn:</b> results/evidence_map.json could not be loaded.</div>'; return; }
+
+  /* Every number comes from results/evidence_map.json (the evidence actually analysed). */
+  const trials = Array.isArray(map.trials) ? map.trials : [];
+  const sources = Array.isArray(q.sources) ? q.sources : [];
+  const reasons = Array.isArray(q.excluded_reasons) ? q.excluded_reasons : [];
+  const sought = q.screened - q.excluded;
+  const metaN = q.meta_included;
+  const narrN = trials.filter(t => t.in_meta === false).length;
+  const sum = a => a.reduce((s, x) => s + (x.n || 0), 0);
+  const checks = [
+    [['identified', 'duplicates_removed', 'screened', 'excluded', 'uncertain', 'included', 'meta_included'].every(k => isNum(q[k])), 'all PRISMA counts are numbers'],
+    [q.identified - q.duplicates_removed === q.screened, `identified − duplicates = screened (${n(q.identified)} − ${n(q.duplicates_removed)} vs ${n(q.screened)})`],
+    [q.screened - q.excluded === q.included + q.uncertain, `screened − excluded = included + uncertain (${n(q.screened)} − ${n(q.excluded)} vs ${n(q.included)} + ${n(q.uncertain)})`],
+    [!sources.length || sum(sources) === q.identified, `database sources add up to records identified (${n(sum(sources))} vs ${n(q.identified)})`],
+    [!reasons.length || sum(reasons) === q.excluded, `exclusion reasons add up to records excluded (${n(sum(reasons))} vs ${n(q.excluded)})`],
+    [trials.length === q.included, `trial list matches studies included (${n(trials.length)} vs ${n(q.included)})`],
+    [trials.filter(t => t.in_meta === true).length === metaN, `trials flagged in_meta match the meta-analysis count (${n(trials.filter(t => t.in_meta === true).length)} vs ${n(metaN)})`],
+    [metaN + narrN === q.included, `meta-analysis + narrative synthesis = studies included (${n(metaN)} + ${n(narrN)} vs ${n(q.included)})`],
+  ];
+  const failed = checks.filter(c => !c[0]);
+  const snap = map.snapshot_date ? fmtDate(map.snapshot_date) : 'date not recorded';
+  $('prismaCap').innerHTML = `Source: results/evidence_map.json, search snapshot ${esc(snap)}. PubMed only; title/abstract screening by AI agents; full text, EMBASE and human double screening pending.`;
+  if (failed.length) {
+    dia.innerHTML = `<div class="pf-warn"><b>Flow diagram withheld: the PRISMA counts in the data are inconsistent.</b> The numbers will be shown again once these checks pass:<ul>${failed.map(c => `<li>${esc(c[1])}</li>`).join('')}</ul></div>`;
+    $('prismaSum').textContent = '';
+  } else {
+    $('prismaSum').innerHTML = `From <b>${n(q.identified)}</b> PubMed records to <b>${n(q.included)}</b> randomized trials included (provisional): <b>${n(metaN)}</b> pooled in the meta-analysis and <b>${n(narrN)}</b> described in the narrative synthesis.`;
+    const band = (label, c, r, rm) => `<div class="pf-band" style="--c:${c};--r:${r};--rm:${rm}">${esc(label)}</div>`;
+    const box = (cls, r, rm, inner) => `<div class="pf-box ${cls}" style="--r:${r};--rm:${rm}">${inner}</div>`;
+    const split = l => { const m = String(l).match(/^(.*?)\s*\((.*)\)\s*$/); return m ? `${esc(m[1].replace(/,\s*/, ' '))}<small>${esc(m[2])}</small>` : esc(l); };
+    const list = items => items.length ? `<ul class="pf-list">${items.map(i => `<li><span>${split(i.label)}</span><span>${n(i.n)}</span></li>`).join('')}</ul>` : '';
+    const nn = v => `<span class="pf-n">n = ${n(v)}</span>`;
+    let h = '';
+    h += band('Identification', 'var(--lav)', '1', '1 / 3');
+    h += band('Screening', 'var(--lead)', '2 / 5', '3 / 9');
+    h += band('Included', 'var(--mint)', '5 / 7', '9 / 11');
+    h += '<div class="pf-spine" style="--r:1 / 6;--rm:1 / 10" aria-hidden="true"></div>';
+    h += box('pf-main', 1, 1, `<div class="pf-h">Records identified from:</div>
+      <div class="pf-db"><span>Databases</span>${nn(q.identified)}</div>${list(sources)}
+      <div class="pf-db"><span>Registers</span><span>n = 0</span></div>`);
+    h += box('pf-side', 1, 2, `<div class="pf-h">Records removed before screening:</div><ul class="pf-list">
+      <li><span>Duplicate records</span><span>${n(q.duplicates_removed)}</span></li>
+      <li><span>Marked ineligible by automation tools</span><span>0</span></li>
+      <li><span>Removed for other reasons</span><span>0</span></li></ul>`);
+    h += box('pf-main arr', 2, 3, `<div class="pf-h">Records screened</div>${nn(q.screened)}<div class="pf-s">Title and abstract</div>`);
+    h += box('pf-side', 2, 4, `<div class="pf-h">Records excluded</div>${nn(q.excluded)}${list(reasons)}`);
+    h += box('pf-main arr', 3, 5, `<div class="pf-h">Reports sought for retrieval</div>${nn(sought)}<div class="pf-s">${n(q.included)} eligible + ${n(q.uncertain)} uncertain on title/abstract</div>`);
+    h += box('pf-side pf-pend', 3, 6, `<div class="pf-h">Reports not retrieved</div><span class="pf-n">n = —</span><div class="pf-s">Full-text stage pending</div>`);
+    h += box('pf-main pf-pend arr', 4, 7, `<div class="pf-h">Reports assessed for eligibility</div><span class="pf-n">${n(q.included)} + ${n(q.uncertain)}</span><div class="pf-s">${n(q.included)} eligible on title/abstract + ${n(q.uncertain)} to verify on full text</div>`);
+    h += box('pf-side pf-pend', 4, 8, `<div class="pf-h">Reports excluded at full text</div><span class="pf-n">Pending</span><div class="pf-s">Reasons will be listed after full-text review</div>`);
+    h += `<div class="pf-box pf-incl arr" style="--r:5;--rm:9"><div class="pf-h">Studies included in review</div><span class="pf-big"><small>n =</small>${n(q.included)}</span><span class="pf-tag">Provisional: title/abstract stage</span></div>`;
+    h += `<div class="pf-syn" style="--r:6;--rm:10">
+      <a class="pf-out" href="meta-analysis.html" style="--c:var(--mint);--c2:#3f8f73"><span class="pf-eye">Quantitative synthesis</span><span class="pf-h">Meta-analysis</span><span class="pf-big"><small>n =</small>${n(metaN)}</span><span class="pf-s">${esc(q.meta_note || '')}</span><span class="pf-go">Forest plots →</span></a>
+      <a class="pf-out" href="synthesis.html" style="--c:var(--lav);--c2:var(--lead)"><span class="pf-eye">Narrative synthesis</span><span class="pf-h">SWiM</span><span class="pf-big"><small>n =</small>${n(narrN)}</span><span class="pf-s">Included trials not pooled, synthesised without meta-analysis</span><span class="pf-go">Narrative synthesis →</span></a></div>`;
+    dia.innerHTML = h;
+    dia.setAttribute('aria-label', `PRISMA 2020 flow diagram: ${n(q.identified)} records identified, ${n(q.duplicates_removed)} duplicates removed, ${n(q.screened)} screened, ${n(q.excluded)} excluded, ${n(q.included)} studies included (provisional), ${n(metaN)} in the meta-analysis and ${n(narrN)} in the narrative synthesis.`);
+    const pb = $('prismaPrint');
+    if (typeof window.print === 'function') {
+      pb.hidden = false;
+      pb.addEventListener('click', () => { document.body.classList.add('pf-printing'); window.print(); });
+      window.addEventListener('afterprint', () => document.body.classList.remove('pf-printing'));
+    }
+  }
+
+  /* Living search: shown separately, never mixed into the diagram above. */
+  const st = D.state;
+  if (st && isNum(st.total_records_identified) && st.total_records_identified > 0) {
+    const uniq = Array.isArray(D.archive) ? D.archive.length : null;
+    const dec = D.decisions && typeof D.decisions === 'object' ? Object.keys(D.decisions).length : 0;
+    const when = st.last_run ? `baseline run ${esc(fmtDate(st.last_run))}` : 'baseline run';
+    const tail = dec > 0 ? `${n(dec)} screened by humans so far in <a href="living-search/oncoai_times.html">The OncoAI Times</a>` : `awaiting human screening in <a href="living-search/oncoai_times.html">The OncoAI Times</a>`;
+    const live = $('prismaLive');
+    live.innerHTML = `<span class="pulse" aria-hidden="true"></span><span><b>Living search</b> (automated PubMed, ${when}): <b>${n(st.total_records_identified)}</b> records identified${uniq === null ? '' : `, <b>${n(uniq)}</b> after de-duplication`}, ${tail}. These records are not yet counted in the diagram above.</span>`;
+    live.hidden = false;
+  }
 })();
 }
 </script>
