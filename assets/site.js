@@ -31,6 +31,18 @@ function chrome(current) {
   const h = document.createElement('header'); h.className = 'site';
   h.innerHTML = `<div class="wrap"><div class="bar glass"><a class="brand" href="index.html"><span class="pulse"></span>OncoAI Live</a><nav>${PAGES.map(([u, l]) => `<a href="${u}"${u === current ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></div>`;
   document.body.prepend(h);
+  const I = {
+    'index.html': '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    'trials.html': '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    'meta-analysis.html': '<path d="M12 3v18"/><path d="M5 8h10M8 13h9M4 18h8"/><path d="M14 18l3-2.5 3 2.5-3 2.5z"/>',
+    'synthesis.html': '<rect x="3" y="5" width="18" height="4" rx="2"/><rect x="3" y="11" width="12" height="4" rx="2"/><rect x="3" y="17" width="15" height="4" rx="2"/>',
+    'category.html': '<circle cx="6" cy="12" r="3"/><circle cx="14" cy="12" r="2"/><circle cx="20" cy="12" r="1.3"/><path d="M9 12h3M16 12h2.7"/>',
+    'methods.html': '<path d="M4 4h16v4H4zM8 10h8v4H8zM10 16h4v4h-4z"/><path d="M12 8v2M12 14v2"/>'
+  };
+  const short = { 'index.html': 'Home', 'trials.html': 'Trials', 'meta-analysis.html': 'Meta', 'synthesis.html': 'Synthesis', 'category.html': 'Categories', 'methods.html': 'Methods' };
+  const t = document.createElement('nav'); t.className = 'tabbar glass'; t.setAttribute('aria-label', 'Sections');
+  t.innerHTML = Object.keys(short).map(u => `<a href="${u}"${u === current ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[u]}</svg><span>${short[u]}</span></a>`).join('');
+  document.body.append(t);
   const f = document.createElement('footer'); f.className = 'site wrap';
   f.innerHTML = `<div class="glass"><span>OncoAI Live · living systematic review of randomized trials of AI in oncology</span><span><a href="living-search/oncoai_times.html">The OncoAI Times</a> · <a href="about.html">About</a></span></div>`;
   document.body.append(f);
@@ -46,21 +58,24 @@ async function load(paths) {
 /* Forest plot drawn in SVG at real pixel size. rows: {type:'head'|'study'|'pool', label, est, lo, hi, w, col, pi_lo, pi_hi} */
 function forestSVG(box, rows, measure, favoursLow) {
   const draw = () => {
-    const W = Math.max(560, box.clientWidth), rowH = 26, top = 30, H = top + rows.length * rowH + 58;
-    const labW = Math.min(300, W * .36), valW = 150, x0 = labW + 16, x1 = W - valW - 10;
+    const compact = box.clientWidth < 560;
+    const W = compact ? Math.max(300, box.clientWidth) : box.clientWidth, rowH = compact ? 44 : 26, top = 30, H = top + rows.length * rowH + 58;
+    const labW = Math.min(300, W * .36), valW = 150, x0 = compact ? 10 : labW + 16, x1 = compact ? W - 10 : W - valW - 10;
     const vals = rows.filter(r => r.est).flatMap(r => [r.lo, r.hi]);
     const lo = Math.max(0.1, Math.min(...vals, 0.8)), hi = Math.min(10, Math.max(...vals, 1.25));
     const L = Math.log, X = v => x0 + (L(Math.min(hi, Math.max(lo, v))) - L(lo)) / (L(hi) - L(lo)) * (x1 - x0);
     const ticks = [0.1, 0.25, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 3, 5, 10].filter(t => t >= lo && t <= hi);
     const wmax = Math.max(1, ...rows.filter(r => r.w).map(r => r.w));
-    let s = `<line x1="${X(1)}" y1="${top - 8}" x2="${X(1)}" y2="${H - 44}" stroke="var(--faint)" stroke-width="1.5"/>`;
+    let s = compact ? rows.map((r, i) => r.type === 'head' ? '' : `<line x1="${X(1)}" y1="${top + i * rowH + rowH / 2}" x2="${X(1)}" y2="${top + i * rowH + rowH / 2 + 18}" stroke="var(--faint)" stroke-width="1.5"/>`).join('')
+      : `<line x1="${X(1)}" y1="${top - 8}" x2="${X(1)}" y2="${H - 44}" stroke="var(--faint)" stroke-width="1.5"/>`;
     s += `<text x="12" y="16" font-size="13" font-weight="700" style="fill:var(--mute)">Study</text><text x="${W - 12}" y="16" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--mute)">${esc(measure)} [95% CI]</text>`;
     rows.forEach((r, i) => {
-      const y = top + i * rowH + rowH / 2, lab = r.label.length > 44 ? r.label.slice(0, 42) + '…' : r.label;
-      if (r.type === 'head') { s += `<text x="12" y="${y + 5}" font-size="14" font-weight="700">${esc(lab)}</text>`; return; }
-      s += `<text x="${r.type === 'pool' ? 12 : 22}" y="${y + 5}" font-size="13"${r.type === 'pool' ? ' font-weight="700"' : ''}>${esc(lab)}</text>`;
-      if (!r.est) { s += `<text x="${W - 12}" y="${y + 5}" text-anchor="end" font-size="13" style="fill:var(--faint)">not pooled</text>`; return; }
-      s += `<text x="${W - 12}" y="${y + 5}" text-anchor="end" font-size="13"${r.type === 'pool' ? ' font-weight="700"' : ''}>${f2(r.est)} [${f2(r.lo)}, ${f2(r.hi)}]</text>`;
+      const yy = top + i * rowH + rowH / 2, y = compact ? yy + 9 : yy, ty = compact ? yy - 8 : yy + 5;
+      const maxc = compact ? Math.floor((W - 150) / 7) : 44, lab = r.label.length > maxc ? r.label.slice(0, maxc - 2) + '…' : r.label;
+      if (r.type === 'head') { s += `<text x="${compact ? 10 : 12}" y="${compact ? yy + 4 : yy + 5}" font-size="14" font-weight="700">${esc(r.label.length > (compact ? Math.floor(W / 8) : 60) ? r.label.slice(0, compact ? Math.floor(W / 8) - 2 : 58) + '…' : r.label)}</text>`; return; }
+      s += `<text x="${compact ? 10 : (r.type === 'pool' ? 12 : 22)}" y="${ty}" font-size="13"${r.type === 'pool' ? ' font-weight="700"' : ''}>${esc(lab)}</text>`;
+      if (!r.est) { s += `<text x="${W - 12}" y="${ty}" text-anchor="end" font-size="13" style="fill:var(--faint)">not pooled</text>`; return; }
+      s += `<text x="${W - (compact ? 10 : 12)}" y="${ty}" text-anchor="end" font-size="13"${r.type === 'pool' ? ' font-weight="700"' : ''}>${f2(r.est)} [${f2(r.lo)}, ${f2(r.hi)}]</text>`;
       if (r.type === 'pool') {
         if (r.pi_lo && r.pi_hi && (r.pi_lo < r.lo - 1e-6 || r.pi_hi > r.hi + 1e-6)) s += `<line x1="${X(r.pi_lo)}" y1="${y}" x2="${X(r.pi_hi)}" y2="${y}" stroke="${r.col}" stroke-width="2" opacity=".45"/>`;
         s += `<polygon points="${X(r.lo)},${y} ${X(r.est)},${y - 8} ${X(r.hi)},${y} ${X(r.est)},${y + 8}" fill="${r.col}"/>`;
