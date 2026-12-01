@@ -8,7 +8,9 @@ French step-by-step guide for clinicians: [LISEZ_MOI.md](LISEZ_MOI.md).
 ## Structure
 
 ```
-index.html                         website (Overview, Forest plots, Subgroups, PRISMA, Timeline, Download, About, Citations)
+index.html, trials.html, meta-analysis.html, synthesis.html,
+category.html, methods.html, about.html   website pages (shared code in assets/site.css + assets/site.js)
+manifest.webmanifest, assets/icon-*.png   iPhone / Android home-screen app
 docs/SEARCH_STRATEGY.md            PubMed strategy (generated from the script), draft Embase translation, PICOS, exclusion reasons
 data/extraction_template.csv       data-extraction sheet (copy to data/extraction.csv)
 data/CODEBOOK.md                   column definitions for the extraction sheet
@@ -27,7 +29,7 @@ living-search/scripts/             pubmed_search.py, merge_embase.py, import_pri
 2. **Screening.** Team members open `living-search/oncoai_times.html`, enter a fine-grained GitHub token (Contents: read & write, this repository only; stored in their own browser) and mark each record *Eligible for full text* or *Exclude*. Decisions are committed to `living-search/data/decisions.json`.
 3. **Full text and extraction.** Full-text decisions and exclusion reasons go into `living-search/data/manual_prisma_stats.json`; included trials go into `data/extraction.csv` (one row per trial, see `data/CODEBOOK.md`).
 4. **Analysis.** Pushing `data/extraction.csv` triggers the R workflow, which runs `scripts/run_oncoai.R` and commits `figures/` and `results/`.
-5. **Website.** `index.html` only reads the JSON/PNG files in the repository. Any value that does not exist yet is shown as "—"; no result is ever typed into the page.
+5. **Website.** The pages only read the JSON/PNG files in the repository. Any value that does not exist yet is shown as "—"; no result is ever typed into the page.
 
 The PubMed section of `docs/SEARCH_STRATEGY.md` is generated from the constants in `pubmed_search.py`. After changing the query, run `python living-search/scripts/build_search_doc.py` (`--check` verifies that the document is in sync).
 
@@ -39,7 +41,7 @@ The PubMed section of `docs/SEARCH_STRATEGY.md` is generated from the constants 
 4. In `living-search/oncoai_times.html`, set `GITHUB_OWNER` and `GITHUB_REPO`.
 5. Optional: add an `NCBI_API_KEY` repository secret (*Settings → Secrets and variables → Actions*).
 6. *Actions → "OncoAI Live baseline search" → Run workflow* (**once**). The weekly search then runs automatically.
-7. Edit the `CONFIG` block at the bottom of `index.html` (authors, contact e-mails).
+7. Edit the `CONFIG` block at the top of `assets/site.js` (authors, contact).
 
 Local preview: `python3 -m http.server` in the repository root, then open `http://localhost:8000` (the page does not work from `file://`).
 Local analysis: `Rscript scripts/run_oncoai.R` (needs packages `metafor`, `jsonlite`).

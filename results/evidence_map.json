@@ -930,8 +930,8 @@
 "main_result": "ADR Endocuff-AI 58.7%, AI 53.8%, HD 46.3%; both AI arms > HD (all P<0.01)",
 "n": null,
 "in_meta": false,
-"swim": "flag",
-"swim_basis": "AI in both arms (Endocuff+AI vs AI): not eligible, to exclude at full text"
+"swim": "ai",
+"swim_basis": "AI alone vs standard HD colonoscopy: higher ADR (53.8% vs 46.3%, P < 0.01); the primary comparison (Endocuff+AI vs AI) does not test AI"
 },
 {
 "pmid": "38290758",
@@ -1724,7 +1724,7 @@
 ],
 "context": {
 "ai scribes and ambient documentation": {
-"note": "Randomized trials of ambient AI scribes exist in primary care and multispecialty settings, but none of their abstracts reports a cancer population, so none is eligible for this review. Listed for context only (PubMed search, 1 December 2026). The weekly search now includes ambient-AI and scribe terms.",
+"note": "Extended PubMed search (1 December 2026): ambient AI, AI scribes, digital scribes, speech recognition, consultation recording and transcription, AI-drafted clinical documentation, letters, summaries and replies to patient messages, each combined with cancer terms and a randomized design. No randomized trial in a cancer population was found. Randomized trials of ambient AI scribes exist in multispecialty outpatient settings (the largest includes 14 specialties), but their abstracts neither report oncology participants nor oncology-specific results, so none is eligible. They are listed here for context only. The weekly search includes ambient-AI and scribe terms so that the first oncology trial will be captured.",
 "trials": [
 {
 "pmid": "41935758",
@@ -1767,6 +1767,13 @@
 "year": 2025,
 "journal": "Appl Clin Inform",
 "author": "Kakaday"
+},
+{
+"pmid": "38619840",
+"title": "AI-Generated Draft Replies Integrated Into Health Records and Physicians' Electronic Communication.",
+"year": 2024,
+"journal": "JAMA Netw Open",
+"author": "Tai-Seale"
 }
 ]
 }

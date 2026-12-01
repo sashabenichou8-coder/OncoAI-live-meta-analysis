@@ -18,7 +18,7 @@ Aucune connaissance en programmation n'est nécessaire : tout se fait dans le na
 ## 2. Déposer les fichiers
 
 1. Dans le dépôt vide : **Add file → Upload files** (ou lien « uploading an existing file »).
-2. Glissez **tout le contenu** de ce dossier (pas le dossier lui-même) : `index.html`, `docs/`, `data/`, `scripts/`, `figures/`, `results/`, `living-search/`, `.github/`, `.nojekyll`, `.gitignore`, `README.md`, `LISEZ_MOI.md`.
+2. Glissez **tout le contenu** de ce dossier (pas le dossier lui-même) : `index.html` et les autres pages `.html`, `assets/`, `manifest.webmanifest`, `docs/`, `data/`, `scripts/`, `figures/`, `results/`, `living-search/`, `.github/`, `.nojekyll`, `.gitignore`, `README.md`, `LISEZ_MOI.md`.
 3. **Commit changes**.
 
 ⚠ **Fichiers cachés.** Les noms qui commencent par un point (`.github`, `.nojekyll`) sont masqués par défaut (sur Mac : `Cmd + Maj + .` dans le Finder pour les afficher). Vérifiez après l'envoi que le dossier `.github/workflows/` contient bien les 3 fichiers `.yml`. Sinon, créez-les un par un avec **Add file → Create new file**, en tapant le chemin complet comme nom (par ex. `.github/workflows/oncoai_living_search.yml`) et en collant le contenu.
@@ -119,18 +119,13 @@ Les nombres d'identification et de tri sont calculés automatiquement. Ceux du t
 
 ## 11. Auteurs, contact et nom du projet
 
-Dans `index.html` (crayon **Edit**), tout en bas, modifiez uniquement le bloc `CONFIG` :
+Dans `assets/site.js` (crayon **Edit**), tout en haut, modifiez uniquement le bloc `CONFIG` :
 
 ```js
-const CONFIG = {
-  authors: 'A. Auteur, B. Auteur, C. Auteur',
-  contactEmails: ['nom@hopital.fr'],
-  emailSubject: 'OncoAI Live Meta-Analysis - Enquiry',
-  updateCycle: 'every six months',
-};
+const CONFIG = { authors: 'A. Auteur, B. Auteur, C. Auteur', contact: 'nom@hopital.fr' };
 ```
 
-Tant que `contactEmails` est vide, le bouton de contact est masqué. Le numéro PROSPERO et le journal se modifient dans la section *About* de `index.html` une fois connus.
+Ces informations s'affichent sur la page *About* (`about.html`). Le numéro PROSPERO et le journal se modifient dans `about.html` une fois connus.
 
 **Changer le nom « OncoAI Live »** : dans `index.html` (titre `<title>`, logo de la barre de navigation, `emailSubject`), dans `living-search/oncoai_times.html` (titre, en-tête « The OncoAI Times », pied de page ; si vous renommez ce fichier, mettez à jour les liens vers lui dans `index.html`), les noms des workflows dans `.github/workflows/`, et les en-têtes de `README.md`, `LISEZ_MOI.md`, `docs/SEARCH_STRATEGY.md` et `scripts/run_oncoai.R`. Renommer le dépôt GitHub change l'adresse du site et impose de mettre à jour `GITHUB_REPO` (étape 4).
 
