@@ -50,7 +50,7 @@
 </main>
 <script>
 {
-const { DOMAINS, DCOL, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote } = OA;
+const { setEmpty, DOMAINS, DCOL, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote } = OA;
 chrome('meta-analysis.html');
 let cmp = 'assist', D = {};
 function render() {
@@ -59,8 +59,8 @@ function render() {
   const ep = $('ep').value, d = F && F[ep];
   if (!d) {
     ['tbl', 'est'].forEach(id => $(id).innerHTML = '');
-    $('fp').innerHTML = '<div class="empty">No extracted effect sizes for this comparison yet.</div>';
-    $('sg').innerHTML = '<div class="empty">Subgroup estimates appear with the first analysis.</div>'; $('fpLinks').textContent = ''; return;
+    setEmpty($('fp'), '<div class="empty">No extracted effect sizes for this comparison yet.</div>');
+    setEmpty($('sg'), '<div class="empty">Subgroup estimates appear with the first analysis.</div>'); $('fpLinks').textContent = ''; return;
   }
   const line = (label, col, b, link) => `<tr${col ? '' : ' class="all"'}><td>${col ? `<span class="dot" style="background:${col}"></span>` : ''}${link ? `<a href="${link}">${esc(label)}</a>` : esc(label)}</td><td>${fmt(b ? b.k : 0)}</td><td>${b && b.est ? `${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]` : (b && b.k === 1 ? 'single trial' : '—')}</td><td>${b && b.est ? pfmt(b.p) : '—'}</td><td>${b && b.est ? Math.round(b.i2) + '%' : '—'}</td></tr>`;
   $('tbl').innerHTML = `<thead><tr><th>Category</th><th>Trials</th><th>${esc(d.measure)} [95% CI]</th><th>p</th><th>I²</th></tr></thead><tbody>`
@@ -81,7 +81,7 @@ function render() {
   const facs = Object.keys(d.subgroups || {});
   fill($('fac'), facs.length ? facs.map(k => [k, FACTORS[k] || k]) : [['', 'No subgroup with ≥ 2 categories yet']]);
   const sg = d.subgroups && d.subgroups[$('fac').value];
-  if (!sg) { $('sg').innerHTML = '<div class="empty">Not enough trials per subgroup yet.</div>'; return; }
+  if (!sg) { setEmpty($('sg'), '<div class="empty">Not enough trials per subgroup yet.</div>'); return; }
   const sr = sg.levels.map(l => poolRow(`${l.level} (k = ${l.k})`, l.est ? l : null, 'var(--lav)'));
   sr.push({ type: 'head', label: `Test for subgroup differences: p ${pfmt(sg.p_interaction)}` });
   forestSVG($('sg'), sr, d.measure, d.favours_low);

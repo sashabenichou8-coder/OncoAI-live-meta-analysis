@@ -2008,5 +2008,11 @@
 "pooled_both": 41,
 "rr_identical_within_2pct": 41,
 "disagreements": 5
+},
+"screening_reliability": {
+"double_screened": 233,
+"agreements": 223,
+"conflicts": 10,
+"note": "Two screeners each ran half of the PubMed search; records retrieved by both halves were screened independently by both."
 }
 }

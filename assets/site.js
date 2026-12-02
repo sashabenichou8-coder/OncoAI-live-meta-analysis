@@ -103,12 +103,14 @@ function forestSVG(box, rows, measure, favoursLow) {
   if (box._ro) box._ro.disconnect();
   box._ro = new ResizeObserver(draw); box._ro.observe(box.parentElement); draw();
 }
+/* Show a message instead of a plot: stop the previous plot's resize observer first, otherwise it redraws the old plot */
+function setEmpty(box, html) { if (box._ro) { box._ro.disconnect(); box._ro = null; } box.innerHTML = html; }
 const poolRow = (label, p, col) => p && p.est ? { type: 'pool', label, est: p.est, lo: p.lo, hi: p.hi, pi_lo: p.pi_lo, pi_hi: p.pi_hi, col } : { type: 'pool', label };
 const estBoxes = (p, measure) => p && p.est ? [
   [`Pooled ${measure}`, `${f2(p.est)} [${f2(p.lo)}, ${f2(p.hi)}]`], ['Trials', fmt(p.k)], ['p', pfmt(p.p)], ['I²', `${Math.round(p.i2)}%`],
   ...(p.pi_lo ? [['95% prediction interval', `${f2(p.pi_lo)} to ${f2(p.pi_hi)}`]] : [])
 ].map(e => `<div><span>${esc(e[0])}</span><b>${esc(e[1])}</b></div>`).join('') : '';
-const prelimNote = D => D.map ? `Preliminary analysis (${fmtDate(D.map.snapshot_date)}): random-effects REML, risk ratios. Effect sizes from PubMed abstracts only, extracted twice independently (eligibility for pooling κ = 0.90; the 41 pooled risk ratios identical between extractors) and checked word for word against the abstract; no full text and no risk-of-bias assessment yet.` : 'Random-effects model (REML, metafor), ratio measures on the log scale.';
+const prelimNote = D => D.map ? `Preliminary analysis (${fmtDate(D.map.snapshot_date)}): random-effects REML, risk ratios. Effect sizes from PubMed abstracts only, extracted twice independently (eligibility for pooling κ = 0.91; the 41 pooled risk ratios identical between extractors) and checked word for word against the abstract; no full text and no risk-of-bias assessment yet.` : 'Random-effects model (REML, metafor), ratio measures on the log scale.';
 function swimBars(trials) {
   const keys = Object.keys(SWIM), n = trials.length;
   if (!n) return '<div class="empty">No trial outside the meta-analysis in this category.</div>';
@@ -120,5 +122,5 @@ function trialRow(t) {
   const meta = `${t.author}${t.author ? ', ' : ''}${t.journal} · PMID ${t.pmid}${t.n ? ' · n = ' + fmt(t.n) : ''}`;
   return `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a>${t.in_meta ? '<span class="badge">in meta-analysis</span>' : ''}${t.swim ? `<span class="badge" style="background:color-mix(in srgb,${SWIM[t.swim][1]} 22%,transparent);color:var(--ink)">${SWIM[t.swim][0]}</span>` : ''}</div><div class="m">${esc(meta)}</div>${t.swim_basis ? `<div class="res"><b>Direction of effect:</b> ${esc(t.swim_basis)}</div>` : ''}${t.main_result ? `<div class="res">${t.primary_endpoint ? '<b>' + esc(t.primary_endpoint) + ':</b> ' : ''}${esc(t.main_result)}</div>` : ''}</div><span class="tag"><span class="dot" style="background:${DCOL[t.domain] || 'var(--faint)'}"></span>${esc(DLABEL[t.domain] || t.domain || '')}</span></div>`;
 }
-return { authorLine, SWIM, swimBars, CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
+return { setEmpty, authorLine, SWIM, swimBars, CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
 })();

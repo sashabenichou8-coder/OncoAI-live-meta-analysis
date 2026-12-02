@@ -53,7 +53,7 @@
 </main>
 <script>
 {
-const { swimBars, DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
+const { setEmpty, swimBars, DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
 chrome('category.html');
 const LEDE = {
   colonoscopy: 'AI during colonoscopy to detect or characterise adenomas and polyps: precancerous colorectal lesions, kept apart from cancer screening.',
@@ -81,7 +81,7 @@ function render() {
   const st = F ? F.studies.filter(t => t.domain === dm[0]).sort((a, c) => a.est - c.est) : [];
   if (!st.length) {
     $('est').innerHTML = '';
-    $('fp').innerHTML = `<div class="empty">No pooled analysis for this category yet: ${trials.length ? 'the included trials do not share a common endpoint with extracted effect sizes (detection rate). Their individual results are listed below.' : 'no eligible trial yet.'}</div>`;
+    setEmpty($('fp'), `<div class="empty">No pooled analysis for this category yet: ${trials.length ? 'the included trials do not share a common endpoint with extracted effect sizes (detection rate). Their individual results are listed below.' : 'no eligible trial yet.'}</div>`);
   } else {
     const rows = st.map(t => ({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col }));
     rows.push(poolRow(st.length > 1 ? 'Pooled (random effects)' : 'Single trial, not pooled', st.length > 1 ? b : null, col));
