@@ -60,7 +60,7 @@ chrome('index.html');
   const det = D.forest && D.forest.assist && D.forest.assist.DET;
   const lastYear = Math.max(...trials.map(t => t.year || 0));
   $('figs').innerHTML = [[fmt(n), 'trials included'], [fmt(em.prisma.meta_included), 'in the meta-analysis'],
-    [det && det.pooled ? f2(det.pooled.est) : '—', 'pooled RR, detection rate'], [fmt(byDom['radiotherapy']), 'in radiotherapy']]
+    [det && det.pooled ? f2(det.pooled.est) : '—', det && det.by_domain && det.by_domain[DOMAINS[0][0]] ? `pooled RR, lesion detection (${det.by_domain[DOMAINS[0][0]].k}/${det.pooled.k} adenoma)` : 'pooled RR, lesion detection'], [fmt(byDom['radiotherapy']), byDom['radiotherapy'] === 1 ? 'trial in radiotherapy' : 'trials in radiotherapy']]
     .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
   const years = []; for (let y = 2019; y <= lastYear; y++) years.push(y);
   const cnt = years.map(y => trials.filter(t => t.year === y).length), max = Math.max(1, ...cnt);
@@ -87,8 +87,8 @@ chrome('index.html');
   new ResizeObserver(draw).observe(box);
   $('cards').innerHTML = DOMAINS.map(d => {
     const b = det && det.by_domain && det.by_domain[d[0]], inMeta = trials.filter(t => t.domain === d[0] && t.in_meta).length;
-    const r = b && b.est ? `Detection rate: <b>RR ${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]</b>, ${b.k} trials` : inMeta ? `${inMeta} trial in the meta-analysis; not enough to pool` : 'No common endpoint to pool yet';
-    return `<a class="cat glass" href="category.html#${d[3]}" style="--c:${DCOL[d[0]]}"><h3>${esc(d[1])}</h3><div class="k">${byDom[d[0]]}<small>trials</small></div><div class="r">${r}</div></a>`;
+    const r = b && b.est ? `Detection rate: <b>RR ${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]</b>, ${b.k} trials` : inMeta ? `${inMeta} trial in the meta-analysis; not enough to pool` : byDom[d[0]] ? 'No common endpoint to pool yet' : 'No eligible trial yet';
+    return `<a class="cat glass" href="category.html#${d[3]}" style="--c:${DCOL[d[0]]}"><h3>${esc(d[1])}</h3><div class="k">${byDom[d[0]]}<small>${byDom[d[0]] === 1 ? 'trial' : 'trials'}</small></div><div class="r">${r}</div></a>`;
   }).join('');
 })();
 }

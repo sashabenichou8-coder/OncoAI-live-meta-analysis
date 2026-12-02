@@ -15,7 +15,7 @@ docs/SEARCH_STRATEGY.md            PubMed strategy (generated from the script), 
 data/extraction_template.csv       data-extraction sheet (copy to data/extraction.csv)
 data/CODEBOOK.md                   column definitions for the extraction sheet
 scripts/run_oncoai.R               meta-analysis: writes figures/ and results/
-figures/  results/                 analysis output (empty until the analysis has run)
+figures/  results/                 analysis output (forest plots, pooled results, evidence map)
 living-search/oncoai_times.html    "The OncoAI Times": screening front page (decisions saved to GitHub)
 living-search/data/                archive.json, new_hits.json, decisions.json, state.json, manual_prisma_stats.json
 living-search/scripts/             pubmed_search.py, merge_embase.py, import_prior_csv.py, build_search_doc.py
@@ -50,8 +50,8 @@ Local analysis: `Rscript scripts/run_oncoai.R` (needs packages `metafor`, `jsonl
 
 ## Renaming the project
 
-The site name is **OncoAI Live**; the screening page keeps the short masthead *The OncoAI Times*, and file names keep the `oncoai` prefix. If the name changes again, update: the `<title>`, nav brand, hero and `CONFIG.emailSubject` in `index.html`; the title, masthead, footer and `localStorage` keys (`oncoai_times_*`) in `living-search/oncoai_times.html` (rename the file too and update the links to it in `index.html`); the workflow names in `.github/workflows/`; the `tool` parameter in `pubmed_search.py`; the headers of `scripts/run_oncoai.R` and `docs/SEARCH_STRATEGY.md`; this README and `LISEZ_MOI.md`. Renaming the GitHub repository changes the website URL and requires updating `GITHUB_REPO`.
+The site name is **OncoAI Live**; the screening page keeps the short masthead *The OncoAI Times*, and file names keep the `oncoai` prefix. If the name changes again, update: the `<title>` of each page and the nav brand in `assets/site.js` (`chrome()`); the title, masthead, footer and `localStorage` keys (`oncoai_times_*`) in `living-search/oncoai_times.html` (rename the file too and update the links to it in `index.html`); the workflow names in `.github/workflows/`; the `tool` parameter in `pubmed_search.py`; the headers of `scripts/run_oncoai.R` and `docs/SEARCH_STRATEGY.md`; this README and `LISEZ_MOI.md`. Renaming the GitHub repository changes the website URL and requires updating `GITHUB_REPO`.
 
 ## Status
 
-Protocol stage: PROSPERO registration pending, no trials included yet. The Embase strategy is a draft that must be validated by a medical librarian before use. Results on the website are preliminary and not peer reviewed; not medical advice.
+Preliminary title/abstract map (1 December 2026): 110 trials included, 42 pooled in the detection-rate meta-analysis, 68 in the narrative synthesis (see the website). PROSPERO registration pending. The Embase strategy is a draft that must be validated by a medical librarian before use. Results on the website are preliminary and not peer reviewed; not medical advice.

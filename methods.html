@@ -130,7 +130,7 @@
 </section>
 <section id="quality">
   <h2 style="margin-bottom:6px">Quality control: double screening, extraction and coding</h2>
-  <p class="note" style="margin:0 0 14px">Every step that produces data was done twice, independently, and every disagreement was adjudicated. Raw files of both passes and the comparison report: <a href="docs/double_extraction/COMPARISON_REPORT.md">docs/double_extraction/</a>.</p>
+  <p class="note" style="margin:0 0 14px">Data extraction and narrative-synthesis coding were done twice, independently; title/abstract screening was double for the 233 records retrieved by both search halves (223/233 agreed) and single for the others. Every disagreement was adjudicated. Raw files of both passes and the comparison report: <a href="https://github.com/sashabenichou8-coder/OncoAI-live-meta-analysis/blob/main/docs/double_extraction/COMPARISON_REPORT.md">comparison report</a>.</p>
   <div class="qc" id="qc"></div>
   <p class="note" style="margin-top:12px">These checks were performed by independent AI agents working blinded to each other, with adjudication by the coordinating reviewer. Double human screening and extraction on full texts remain required before publication.</p>
 </section>
@@ -146,7 +146,7 @@
 <section>
   <h2 style="margin-bottom:12px">Search, synthesis and updates</h2>
   <div class="glass panel prose">
-    <p><b>Search.</b> PubMed with MeSH and free-text terms for cancer, artificial intelligence and randomized design; bare “AI” is not searched because it also means aromatase inhibitor. Records not yet indexed as randomized trials are captured through title/abstract terms. EMBASE is searched manually at each six-monthly update. Full strategy: <a href="docs/SEARCH_STRATEGY.md">docs/SEARCH_STRATEGY.md</a>.</p>
+    <p><b>Search.</b> PubMed with MeSH and free-text terms for cancer, artificial intelligence and randomized design; bare “AI” is not searched because it also means aromatase inhibitor. Records not yet indexed as randomized trials are captured through title/abstract terms. EMBASE is searched manually at each six-monthly update. Living-search strategy: <a href="https://github.com/sashabenichou8-coder/OncoAI-live-meta-analysis/blob/main/docs/SEARCH_STRATEGY.md">SEARCH_STRATEGY.md</a>. The 110 included trials come from the mapping search of 1 December 2026 (PubMed sub-queries with the randomized-controlled-trial publication type, plus a complementary search; <a href="https://github.com/sashabenichou8-coder/OncoAI-live-meta-analysis/blob/main/docs/MAPPING_PRISMA_2026-12-01.md">MAPPING_PRISMA_2026-12-01.md</a>). The broader living strategy (6,206 records) has not yet been screened, so the included set may be incomplete.</p>
     <p><b>Synthesis.</b> Random-effects meta-analysis (REML, metafor) of risk ratios, overall and by category, with 95% prediction intervals and meta-regression for subgroup differences. Cluster-randomized trials contribute their cluster-adjusted ratio. Tandem (back-to-back) designs are not pooled with parallel trials.</p>
   </div>
   <div class="steps">
@@ -163,13 +163,13 @@ chrome('methods.html');
 const isNum = v => typeof v === 'number' && isFinite(v);
 const n = v => isNum(v) ? fmt(v) : '—';
 (async () => {
-  const D = await load(['map', 'state', 'archive', 'decisions']);
+  const D = await load(['map', 'state', 'decisions']);
   (() => {
     const m = D.map || {}, sr = m.screening_reliability, dr = m.det_reliability, wr = m.swim_reliability;
     const pc = (a, b) => Math.round(100 * a / b) + '%';
     const cards = [];
-    if (sr) cards.push(['Title/abstract screening', `${pc(sr.agreements, sr.double_screened)}`, `${OA.fmt(sr.agreements)} of ${OA.fmt(sr.double_screened)} records screened by both reviewers agreed; ${sr.conflicts} conflicts adjudicated.`]);
-    if (dr) cards.push(['Data extraction (meta-analysis)', `κ = ${dr.kappa.toFixed(2)}`, `Second extraction blinded to the first. Agreement on eligibility for pooling ${dr.agreement * dr.n | 0}/${dr.n}; the ${dr.pooled_both} pooled risk ratios identical between extractors (${dr.rr_identical_within_2pct}/${dr.pooled_both}, difference < 2%).`]);
+    if (sr) cards.push(['Title/abstract screening', `${pc(sr.agreements, sr.double_screened)}`, `${OA.fmt(sr.agreements)} of ${OA.fmt(sr.double_screened)} records screened by both AI screeners agreed; ${sr.conflicts} conflicts adjudicated.`]);
+    if (dr) cards.push(['Data extraction (meta-analysis)', `κ = ${dr.kappa.toFixed(2)}`, `Second extraction blinded to the first. Agreement on eligibility for pooling ${dr.agreement * dr.n | 0}/${dr.n}; the ${dr.pooled_both} pooled risk ratios agreed within 2% between extractors (${dr.rr_identical_within_2pct}/${dr.pooled_both}).`]);
     if (wr) cards.push(['Narrative synthesis coding (SWiM)', `κ = ${wr.kappa.toFixed(2)}`, `Direction of effect coded twice, blinded: ${Math.round(wr.agreement * wr.n)}/${wr.n} agreed; ${wr.disagreements} disagreements adjudicated on the primary outcome.`]);
     cards.push(['Source verification', '100%', 'Every number used in the meta-analysis was checked word for word against the abstract, re-downloaded from PubMed, and the AI vs control arm was re-read for each trial.']);
     OA.$('qc').innerHTML = cards.map(c => `<div class="glass"><span class="t">${OA.esc(c[0])}</span><span class="k">${OA.esc(c[1])}</span><p>${OA.esc(c[2])}</p></div>`).join('');
@@ -220,13 +220,13 @@ const n = v => isNum(v) ? fmt(v) : '—';
       <div class="pf-db"><span>Registers</span><span>n = 0</span></div>`);
     h += box('pf-side', 1, 2, `<div class="pf-h">Records removed before screening:</div><ul class="pf-list">
       <li><span>Duplicate records</span><span>${n(q.duplicates_removed)}</span></li>
-      <li><span>Marked ineligible by automation tools</span><span>0</span></li>
+      <li><span>Marked ineligible by automation tools<small>none before screening; screening itself was done by AI agents (see below)</small></span><span>0</span></li>
       <li><span>Removed for other reasons</span><span>0</span></li></ul>`);
-    h += box('pf-main arr', 2, 3, `<div class="pf-h">Records screened</div>${nn(q.screened)}<div class="pf-s">Title and abstract</div>`);
+    h += box('pf-main arr', 2, 3, `<div class="pf-h">Records screened</div>${nn(q.screened)}<div class="pf-s">Title and abstract, screened by AI agents (large language models); not yet verified by humans</div>`);
     h += box('pf-side', 2, 4, `<div class="pf-h">Records excluded</div>${nn(q.excluded)}${list(reasons)}`);
     h += box('pf-main arr', 3, 5, `<div class="pf-h">Reports sought for retrieval</div>${nn(sought)}<div class="pf-s">${n(q.included)} eligible + ${n(q.uncertain)} uncertain on title/abstract</div>`);
     h += box('pf-side pf-pend', 3, 6, `<div class="pf-h">Reports not retrieved</div><span class="pf-n">n = —</span><div class="pf-s">Full-text stage pending</div>`);
-    h += box('pf-main pf-pend arr', 4, 7, `<div class="pf-h">Reports assessed for eligibility</div><span class="pf-n">${n(q.included)} + ${n(q.uncertain)}</span><div class="pf-s">${n(q.included)} eligible on title/abstract + ${n(q.uncertain)} to verify on full text</div>`);
+    h += box('pf-main pf-pend arr', 4, 7, `<div class="pf-h">Reports to assess for eligibility (full text)</div><span class="pf-n">Pending</span><div class="pf-s">${n(q.included)} eligible + ${n(q.uncertain)} uncertain on title/abstract; full-text assessment not started</div>`);
     h += box('pf-side pf-pend', 4, 8, `<div class="pf-h">Reports excluded at full text</div><span class="pf-n">Pending</span><div class="pf-s">Reasons will be listed after full-text review</div>`);
     h += `<div class="pf-box pf-incl arr" style="--r:5;--rm:9"><div class="pf-h">Studies included in review</div><span class="pf-big"><small>n =</small>${n(q.included)}</span><span class="pf-tag">Provisional: title/abstract stage</span></div>`;
     h += `<div class="pf-syn" style="--r:6;--rm:10">
@@ -245,13 +245,14 @@ const n = v => isNum(v) ? fmt(v) : '—';
   /* Living search: shown separately, never mixed into the diagram above. */
   const st = D.state;
   if (st && isNum(st.total_records_identified) && st.total_records_identified > 0) {
-    const uniq = Array.isArray(D.archive) ? D.archive.length : null;
+    let uniq = isNum(st.unique_records) ? st.unique_records : null;
     const dec = D.decisions && typeof D.decisions === 'object' ? Object.keys(D.decisions).length : 0;
     const when = st.last_run ? `baseline run ${esc(fmtDate(st.last_run))}` : 'baseline run';
     const tail = dec > 0 ? `${n(dec)} screened by humans so far in <a href="living-search/oncoai_times.html">The OncoAI Times</a>` : `awaiting human screening in <a href="living-search/oncoai_times.html">The OncoAI Times</a>`;
     const live = $('prismaLive');
     live.innerHTML = `<span class="pulse" aria-hidden="true"></span><span><b>Living search</b> (automated PubMed, ${when}): <b>${n(st.total_records_identified)}</b> records identified${uniq === null ? '' : `, <b>${n(uniq)}</b> after de-duplication`}, ${tail}. These records are not yet counted in the diagram above.</span>`;
     live.hidden = false;
+    if (uniq === null) fetch('living-search/data/archive.json').then(r => r.ok ? r.json() : null).then(a => { if (Array.isArray(a)) { uniq = a.length; live.innerHTML = live.innerHTML.replace('records identified,', `records identified, <b>${n(uniq)}</b> after de-duplication,`); } }).catch(() => {});
   }
 })();
 }

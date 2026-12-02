@@ -297,6 +297,9 @@ def main():
 
     archive.extend(fresh)
     save_json(ARCHIVE_PATH, archive)
+    state = load_json(STATE_PATH, state)
+    state["unique_records"] = len(archive)
+    save_json(STATE_PATH, state)
 
     new_hits = load_json(NEW_HITS_PATH, [])
     new_hits.extend(fresh)

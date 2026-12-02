@@ -1,3 +1,5 @@
+> **Update after mapping:** 40090348 (COVER-ALL, liver ablation margins) was reclassified from colonoscopy to "Treatment decisions & procedures" (website counts: colonoscopy 71, treatment decisions & procedures 6). Trial 38305278 was recoded (its AI-alone vs standard arm is eligible).
+
 # Systematic mapping — PRISMA title/abstract stage (search date 2026-12-01)
 
 PubMed only (PubMed MCP). Main search: 7 sub-queries (AI terms × cancer terms × "Randomized Controlled Trial"[pt] × English × publication date 2010/01/01–3000/12/31), screened independently by two agents (233 records double-screened, 223 agreements = 95.7%, 10 conflicts adjudicated by the coordinator). Complementary search G1 (records describing a randomized design in title/abstract but not yet tagged RCT in PubMed, n = 472) screened by a third agent. **Title/abstract stage only — full-text review, human verification and Embase still to do.**

@@ -21,6 +21,7 @@ from datetime import date
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 ARCHIVE_PATH = os.path.join(DATA_DIR, "archive.json")
+STATE_PATH = os.path.join(DATA_DIR, "state.json")
 
 
 def load_json(path, default):
@@ -94,6 +95,9 @@ def main():
 
     archive.extend(added)
     save_json(ARCHIVE_PATH, archive)
+    state = load_json(STATE_PATH, {})
+    state["unique_records"] = len(archive)
+    save_json(STATE_PATH, state)
     print(f"Imported {len(added)} new record(s) into the archive as already-known (prior_search).")
 
 

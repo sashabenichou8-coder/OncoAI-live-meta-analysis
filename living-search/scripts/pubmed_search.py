@@ -369,6 +369,7 @@ def main():
     # --since backfill on pdat shouldn't change what next Monday's regular
     # run considers "already covered". The total_records_identified counter,
     # however, should be saved either way.
+    state["unique_records"] = len(archive)
     if args.since is None or args.baseline:
         state["last_run"] = date.today().isoformat()
     save_state(state)

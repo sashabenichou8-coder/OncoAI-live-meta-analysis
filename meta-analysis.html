@@ -38,6 +38,7 @@
     <div class="sec-head" style="margin-bottom:10px"><h3>Forest plot, all categories</h3><span class="note" id="fpLinks"></span></div>
     <div class="est" id="est"></div>
     <div class="fwrap" id="fp"></div>
+    <p class="note" id="mixNote" hidden>The overall estimate pools different lesion types (colorectal adenoma, upper-GI neoplasia, prostate cancer); interpret it by category.</p>
   </div>
 </section>
 <section style="padding-top:0">
@@ -64,7 +65,7 @@ function render() {
   }
   const line = (label, col, b, link) => `<tr${col ? '' : ' class="all"'}><td>${col ? `<span class="dot" style="background:${col}"></span>` : ''}${link ? `<a href="${link}">${esc(label)}</a>` : esc(label)}</td><td>${fmt(b ? b.k : 0)}</td><td>${b && b.est ? `${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]` : (b && b.k === 1 ? 'single trial' : '—')}</td><td>${b && b.est ? pfmt(b.p) : '—'}</td><td>${b && b.est ? Math.round(b.i2) + '%' : '—'}</td></tr>`;
   $('tbl').innerHTML = `<thead><tr><th>Category</th><th>Trials</th><th>${esc(d.measure)} [95% CI]</th><th>p</th><th>I²</th></tr></thead><tbody>`
-    + line('All categories', null, d.pooled)
+    + line('All categories', null, d.pooled || { k: d.studies.length })
     + DOMAINS.map(x => line(x[1], DCOL[x[0]], d.by_domain && d.by_domain[x[0]], `category.html#${x[3]}`)).join('') + '</tbody>';
   const rows = [];
   DOMAINS.forEach(x => {
@@ -76,13 +77,14 @@ function render() {
   rows.push(poolRow('Overall (random effects)', d.pooled, 'var(--lead)'));
   forestSVG($('fp'), rows, d.measure, d.favours_low);
   $('est').innerHTML = estBoxes(d.pooled, d.measure);
+  $('mixNote').hidden = !(d.pooled && Object.keys(d.by_domain || {}).length > 1);
   const base = `figures/Forest_${ep}_by_domain${cmp === 'replace' ? '_replace' : ''}`;
   $('fpLinks').innerHTML = `R figure: <a href="${base}.pdf">PDF</a> · <a href="${base}.png">PNG</a>`;
   const facs = Object.keys(d.subgroups || {});
   fill($('fac'), facs.length ? facs.map(k => [k, FACTORS[k] || k]) : [['', 'No subgroup with ≥ 2 categories yet']]);
   const sg = d.subgroups && d.subgroups[$('fac').value];
   if (!sg) { setEmpty($('sg'), '<div class="empty">Not enough trials per subgroup yet.</div>'); return; }
-  const sr = sg.levels.map(l => poolRow(`${l.level} (k = ${l.k})`, l.est ? l : null, 'var(--lav)'));
+  const sr = sg.levels.map(l => poolRow(`${l.level.charAt(0).toUpperCase() + l.level.slice(1)} (k = ${l.k})`, l.est ? l : null, 'var(--lav)'));
   sr.push({ type: 'head', label: `Test for subgroup differences: p ${pfmt(sg.p_interaction)}` });
   forestSVG($('sg'), sr, d.measure, d.favours_low);
 }

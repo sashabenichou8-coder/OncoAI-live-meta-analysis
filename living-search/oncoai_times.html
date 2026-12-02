@@ -233,7 +233,7 @@
 <div class="page">
 
   <div class="utility-bar">
-    <span id="topLeftDate"></span>
+    <span><a href="../index.html" style="color:inherit;text-decoration:none;font-weight:700">&larr; OncoAI Live</a> &middot; <span id="topLeftDate"></span></span>
     <div class="account-status">
       <span class="account-dot" id="accountDot"></span>
       <span id="accountLabel">Not connected</span>
@@ -257,8 +257,8 @@
   <div class="glance">
     <div class="glance-label">At a Glance</div>
     <div class="glance-row">
-      <div><span class="num" id="tickerIncluded">&mdash;</span><span class="lbl">Trials Included</span></div>
-      <div><span class="num" id="tickerPatients">&mdash;</span><span class="lbl">Patients Pooled</span></div>
+      <div><span class="num" id="tickerIncluded">&mdash;</span><span class="lbl">Included (living search)</span></div>
+      <div><span class="num" id="tickerPatients">&mdash;</span><span class="lbl">Patients (living search)</span></div>
       <div><span class="num" id="tickerPending">0</span><span class="lbl">Pending Screening</span></div>
       <div><span class="num" id="tickerScreened">0</span><span class="lbl">Screened This Round</span></div>
       <div><span class="num" id="tickerLastRun">&mdash;</span><span class="lbl">Last Updated</span></div>
@@ -302,13 +302,14 @@
     <p>
       Create one at GitHub &rarr; Settings &rarr; Developer settings &rarr;
       Personal access tokens &rarr; Fine-grained tokens &rarr; Repository access:
-      only this repo &rarr; Permissions: <strong>Contents: Read and write</strong>.
+      only this repo &rarr; Permissions: <strong>Contents: Read and write</strong>. Set an expiry of 30 days or less.
     </p>
     <label for="nameInput">Your name (shown next to your decisions)</label>
     <input type="text" id="nameInput" placeholder="e.g. Dr Martin">
     <label for="tokenInput">GitHub personal access token</label>
     <input type="password" id="tokenInput" placeholder="github_pat_...">
     <div class="actions">
+      <button class="link-btn" id="settingsForget">Forget token</button>
       <button class="link-btn" id="settingsCancel">Cancel</button>
       <button class="btn" id="settingsSave" style="text-transform:none; letter-spacing:normal;">Save</button>
     </div>
@@ -354,7 +355,7 @@
   };
 
   const today = new Date();
-  const dateStr = today.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const dateStr = today.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   els.topLeftDate.textContent = dateStr;
   els.editionDate.textContent = dateStr;
 
@@ -385,6 +386,13 @@
     els.nameInput.value = name || '';
     els.tokenInput.value = token || '';
     els.settingsOverlay.classList.add('open');
+  });
+  document.getElementById('settingsForget').addEventListener('click', () => {
+    try { localStorage.removeItem('oncoai_times_token'); } catch (e) {}
+    els.tokenInput.value = '';
+    refreshAccountUI();
+    els.settingsOverlay.classList.remove('open');
+    showToast('Token removed from this device.');
   });
   els.settingsCancel.addEventListener('click', () => els.settingsOverlay.classList.remove('open'));
   els.settingsSave.addEventListener('click', () => {
@@ -474,7 +482,20 @@
   }
 
   const readIds = new Set(safeGet('oncoai_times_read_ids', []));
-  const state = { newHits: [], archive: [], decisions: {}, lastRun: null };
+  const state = { newHits: [], archive: null, decisions: {}, lastRun: null, uniqueRecords: null };
+  const PAGE = 40; const shown = { new: PAGE, included: PAGE, excluded: PAGE, archive: PAGE };
+  const fmtN = v => typeof v === 'number' ? v.toLocaleString('en-US') : '—';
+  function renderPaged(container, list, key, opts) {
+    container.innerHTML = '';
+    list.slice(0, shown[key]).forEach(r => container.appendChild(storyCard(r, opts)));
+    if (list.length > shown[key]) {
+      const more = document.createElement('button');
+      more.className = 'btn'; more.style.cssText = 'display:block;margin:12px auto;column-span:all';
+      more.textContent = `Show more (${fmtN(list.length - shown[key])} remaining)`;
+      more.addEventListener('click', () => { shown[key] += PAGE * 5; render(); });
+      container.appendChild(more);
+    }
+  }
 
   function esc(v) {
     return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -555,57 +576,68 @@
     const included = allCandidates.filter(r => decided(recordKey(r)) && decided(recordKey(r)).decision === 'included');
     const excluded = allCandidates.filter(r => decided(recordKey(r)) && decided(recordKey(r)).decision === 'excluded');
 
-    els.tickerPending.textContent = undecided.length;
-    els.tickerScreened.textContent = included.length + excluded.length;
-    els.tickerLastRun.textContent = state.lastRun ? String(state.lastRun).slice(0, 10) : '—';
+    els.tickerPending.textContent = fmtN(undecided.length);
+    els.tickerScreened.textContent = fmtN(included.length + excluded.length);
+    els.tickerLastRun.textContent = state.lastRun ? new Date(state.lastRun + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '—';
 
-    const pubmedCount = state.archive.filter(r => r.source === 'PubMed').length;
-    const embaseCount = state.archive.filter(r => r.source === 'Embase').length;
-    els.sourceCounts.textContent = `PubMed: ${pubmedCount} in archive · Embase: ${embaseCount} in archive`;
+    if (state.archive) {
+      const pubmedCount = state.archive.filter(r => r.source === 'PubMed').length;
+      const embaseCount = state.archive.filter(r => r.source === 'Embase').length;
+      els.sourceCounts.textContent = `PubMed: ${fmtN(pubmedCount)} in archive · Embase: ${fmtN(embaseCount)} in archive`;
+    } else {
+      els.sourceCounts.textContent = `${fmtN(state.uniqueRecords)} unique records in archive`;
+    }
 
     els.newColumns.innerHTML = '';
     if (undecided.length === 0) {
       renderEmpty(els.newColumns, 'No unscreened candidates right now. New PubMed hits appear here automatically every Monday; EMBASE hits appear once submitted.');
     } else {
-      undecided.forEach(r => els.newColumns.appendChild(storyCard(r)));
+      renderPaged(els.newColumns, undecided, 'new');
     }
 
     els.includedColumns.innerHTML = '';
     if (included.length === 0) {
       renderEmpty(els.includedColumns, 'No trials marked eligible for full text yet.');
     } else {
-      included.forEach(r => els.includedColumns.appendChild(storyCard(r)));
+      renderPaged(els.includedColumns, included, 'included');
     }
 
     els.excludedColumns.innerHTML = '';
     if (excluded.length === 0) {
       renderEmpty(els.excludedColumns, 'No trials excluded yet.');
     } else {
-      excluded.forEach(r => els.excludedColumns.appendChild(storyCard(r)));
+      renderPaged(els.excludedColumns, excluded, 'excluded');
     }
 
+    renderArchive();
+  }
+
+  function renderArchive() {
     els.archiveList.innerHTML = '';
-    if (state.archive.length === 0) {
-      renderEmpty(els.archiveList, 'The archive is empty so far.');
-    } else {
-      const groups = groupByWeek(state.archive);
-      const weeks = Object.keys(groups).sort().reverse();
-      for (const wk of weeks) {
-        const label = document.createElement('div');
-        label.className = 'archive-week';
-        label.textContent = `Added on ${wk} (${groups[wk].length})`;
-        els.archiveList.appendChild(label);
-        const cols = document.createElement('div');
-        cols.className = 'columns';
-        groups[wk].forEach(r => cols.appendChild(storyCard(r, { readOnly: true })));
-        els.archiveList.appendChild(cols);
-      }
-    }
+    if (state.archive === null) { renderEmpty(els.archiveList, 'Open this tab to load the archive.'); return; }
+    if (state.archive.length === 0) { renderEmpty(els.archiveList, 'The archive is empty so far.'); return; }
+    const sorted = state.archive.slice().sort((a, b) => String(b.date_added || '').localeCompare(String(a.date_added || '')));
+    const label = document.createElement('div');
+    label.className = 'archive-week';
+    label.textContent = `${fmtN(sorted.length)} records, most recently added first`;
+    els.archiveList.appendChild(label);
+    const cols = document.createElement('div');
+    cols.className = 'columns';
+    els.archiveList.appendChild(cols);
+    renderPaged(cols, sorted, 'archive', { readOnly: true });
+  }
+
+  async function loadArchive() {
+    if (state.archive !== null) return;
+    renderEmpty(els.archiveList, 'Loading the archive…');
+    const a = await fetchJSON('./data/archive.json');
+    state.archive = a || [];
+    render(); renderPrisma();
   }
 
   function renderPrisma() {
     const identified = state.totalIdentified;
-    const uniqueScreened = state.archive.length;
+    const uniqueScreened = typeof state.uniqueRecords === 'number' ? state.uniqueRecords : (state.archive ? state.archive.length : 0);
     const duplicatesRemoved = identified !== null ? Math.max(0, identified - uniqueScreened) : null;
 
     const excludedCount = Object.values(state.decisions).filter(d => d.decision === 'excluded').length;
@@ -623,7 +655,7 @@
         <div class="prisma-stage-label">Identification</div>
         <div class="prisma-row">
           <div class="prisma-box id-box">
-            <div class="big">${identified !== null ? identified.toLocaleString() : '—'}</div>
+            <div class="big">${identified !== null ? identified.toLocaleString('en-US') : '—'}</div>
             Records identified<br>PubMed + Embase (cumulative, all searches to date)
           </div>
         </div>
@@ -636,7 +668,7 @@
         <div class="prisma-arrow-down">&darr;</div>
         <div class="prisma-row">
           <div class="prisma-box excl-box">
-            <span class="big">${duplicatesRemoved !== null ? duplicatesRemoved.toLocaleString() : '—'}</span> duplicates removed
+            <span class="big">${duplicatesRemoved !== null ? duplicatesRemoved.toLocaleString('en-US') : '—'}</span> duplicates removed
           </div>
         </div>
 
@@ -644,14 +676,14 @@
         <div class="prisma-arrow-down">&darr;</div>
         <div class="prisma-row">
           <div class="prisma-box id-box">
-            <div class="big">${uniqueScreened.toLocaleString()}</div>
+            <div class="big">${uniqueScreened.toLocaleString('en-US')}</div>
             Unique records screened
           </div>
         </div>
         <div class="prisma-arrow-down">&darr;</div>
         <div class="prisma-row">
           <div class="prisma-box excl-box">
-            <span class="big">${excludedCount.toLocaleString()}</span> excluded on title/abstract
+            <span class="big">${excludedCount.toLocaleString('en-US')}</span> excluded on title/abstract
           </div>
         </div>
 
@@ -659,7 +691,7 @@
         <div class="prisma-arrow-down">&darr;</div>
         <div class="prisma-row">
           <div class="prisma-box id-box">
-            <div class="big">${eligibleCount.toLocaleString()}</div>
+            <div class="big">${eligibleCount.toLocaleString('en-US')}</div>
             Marked "Eligible for full text" &mdash; awaiting/undergoing full-text assessment
           </div>
         </div>
@@ -711,15 +743,14 @@
   }
 
   async function init() {
-    const [newHits, archive, stateFile, decisionsFile, manualPrisma] = await Promise.all([
+    const [newHits, stateFile, decisionsFile, manualPrisma] = await Promise.all([
       fetchJSON('./data/new_hits.json'),
-      fetchJSON('./data/archive.json'),
       fetchJSON('./data/state.json'),
       fetchJSON('./data/decisions.json'),
       fetchJSON('./data/manual_prisma_stats.json'),
     ]);
     state.newHits = newHits || [];
-    state.archive = archive || [];
+    state.uniqueRecords = stateFile && typeof stateFile.unique_records === 'number' ? stateFile.unique_records : null;
     state.lastRun = stateFile && stateFile.last_run ? stateFile.last_run : null;
     state.totalIdentified = stateFile && typeof stateFile.total_records_identified === 'number'
       ? stateFile.total_records_identified : null;
@@ -743,6 +774,7 @@
       els.includedView.style.display = which === 'included' ? 'block' : 'none';
       els.excludedView.style.display = which === 'excluded' ? 'block' : 'none';
       els.archiveView.style.display = which === 'archive' ? 'block' : 'none';
+      if (which === 'archive') loadArchive();
       els.prismaView.style.display = which === 'prisma' ? 'block' : 'none';
     });
   });

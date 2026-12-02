@@ -264,7 +264,7 @@
 "n": null,
 "in_meta": false,
 "swim": "mixed",
-"swim_basis": "Co-primary outcomes split: adenomas per colonoscopy 0.74 vs 0.60 (P = .0002) but non-inferiority on positive predictive value not shown",
+"swim_basis": "Co-primary outcomes split: adenomas per colonoscopy 0.74 vs 0.60 (P = .0002) but non-inferiority on percent positive agreement not shown",
 "swim_coder1": "ai",
 "swim_coder2": "mixed",
 "swim_adjudication": "co-primary outcomes in opposite directions",

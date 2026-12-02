@@ -60,7 +60,7 @@ const LEDE = {
   screening: 'AI for screening and early detection of cancer itself: upper gastrointestinal endoscopy, mammography, chest imaging.',
   diagnosis: 'AI that guides diagnosis and staging, such as targeted prostate biopsy or skin-lesion classification.',
   radiotherapy: 'AI in radiotherapy: auto-contouring, treatment planning and adaptive workflows.',
-  systemic: 'AI-driven decisions around systemic treatment, surgery and procedures: risk prediction, decision support, guidance.',
+  systemic: 'AI that drives treatment decisions and procedures: risk prediction and decision support around systemic treatment and surgery, intra-procedural guidance (ablation margins, augmented-reality surgery).',
   scribes: 'AI scribes and ambient AI that listen to the consultation and draft clinical documentation, to reduce documentation burden and free time for patients.',
   supportive: 'AI tools for patients and care teams during and after treatment: chatbots, language models, apps, symptom management.'
 };
@@ -74,14 +74,14 @@ function render() {
   const trials = D.map ? D.map.trials.filter(t => t.domain === dm[0]) : [];
   const F = D.forest && D.forest[cmp] && D.forest[cmp].DET, b = F && F.by_domain && F.by_domain[dm[0]];
   const inMeta = trials.filter(t => t.in_meta).length;
-  $('figs').innerHTML = [[fmt(trials.length), 'trials included'], [fmt(inMeta), 'in the meta-analysis'],
-    [b && b.est ? f2(b.est) : '—', 'pooled RR, detection rate'], [b && b.est ? Math.round(b.i2) + '%' : '—', 'heterogeneity (I²)']]
+  $('figs').innerHTML = [[fmt(trials.length), trials.length === 1 ? 'trial included' : 'trials included'], [fmt(inMeta), 'in the meta-analysis'],
+    [b && b.est ? f2(b.est) : '—', 'pooled RR, lesion detection'], [b && b.est ? Math.round(b.i2) + '%' : '—', 'heterogeneity (I²)']]
     .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
   $('maNote').textContent = prelimNote(D);
   const st = F ? F.studies.filter(t => t.domain === dm[0]).sort((a, c) => a.est - c.est) : [];
   if (!st.length) {
     $('est').innerHTML = '';
-    setEmpty($('fp'), `<div class="empty">No pooled analysis for this category yet: ${trials.length ? 'the included trials do not share a common endpoint with extracted effect sizes (detection rate). Their individual results are listed below.' : 'no eligible trial yet.'}</div>`);
+    setEmpty($('fp'), `<div class="empty">No pooled analysis for this category yet: ${!trials.length ? 'no eligible trial yet.' : cmp === 'replace' ? 'no trial in this category compares AI replacing a human step on detection rate.' : 'the included trials do not share a common endpoint with extracted effect sizes (detection rate). Their individual results are listed below.'}</div>`);
   } else {
     const rows = st.map(t => ({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col }));
     rows.push(poolRow(st.length > 1 ? 'Pooled (random effects)' : 'Single trial, not pooled', st.length > 1 ? b : null, col));

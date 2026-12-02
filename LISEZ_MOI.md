@@ -122,12 +122,20 @@ Les nombres d'identification et de tri sont calculés automatiquement. Ceux du t
 Dans `assets/site.js` (crayon **Edit**), tout en haut, modifiez uniquement le bloc `CONFIG` :
 
 ```js
-const CONFIG = { authors: 'A. Auteur, B. Auteur, C. Auteur', contact: 'nom@hopital.fr' };
+const CONFIG = {
+  authors: [{ name: 'Prénom Nom', aff: [1] }, { name: 'Prénom Nom', aff: [1] }],
+  affiliations: ['Service, Hôpital, Institution, Ville, Pays'],
+  short: 'Nom1 X, Nom2 Y',
+  site: 'https://<compte>.github.io/OncoAI-live-meta-analysis/',
+  contact: ''
+};
 ```
+
+Attention : `authors` est une **liste** d'objets (pas un simple texte), sinon la barre de navigation et le pied de page ne s'affichent plus.
 
 Ces informations s'affichent sur la page *About* (`about.html`). Le numéro PROSPERO et le journal se modifient dans `about.html` une fois connus.
 
-**Changer le nom « OncoAI Live »** : dans `index.html` (titre `<title>`, logo de la barre de navigation, `emailSubject`), dans `living-search/oncoai_times.html` (titre, en-tête « The OncoAI Times », pied de page ; si vous renommez ce fichier, mettez à jour les liens vers lui dans `index.html`), les noms des workflows dans `.github/workflows/`, et les en-têtes de `README.md`, `LISEZ_MOI.md`, `docs/SEARCH_STRATEGY.md` et `scripts/run_oncoai.R`. Renommer le dépôt GitHub change l'adresse du site et impose de mettre à jour `GITHUB_REPO` (étape 4).
+**Changer le nom « OncoAI Live »** : dans le `<title>` de chaque page et dans `assets/site.js` (logo de la barre de navigation, fonction `chrome()`), dans `living-search/oncoai_times.html` (titre, en-tête « The OncoAI Times », pied de page ; si vous renommez ce fichier, mettez à jour les liens vers lui dans `index.html`), les noms des workflows dans `.github/workflows/`, et les en-têtes de `README.md`, `LISEZ_MOI.md`, `docs/SEARCH_STRATEGY.md` et `scripts/run_oncoai.R`. Renommer le dépôt GitHub change l'adresse du site et impose de mettre à jour `GITHUB_REPO` (étape 4).
 
 ## 12. Aperçu local (facultatif)
 
