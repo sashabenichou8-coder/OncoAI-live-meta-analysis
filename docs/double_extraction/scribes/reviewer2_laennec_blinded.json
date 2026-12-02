@@ -1,0 +1,844 @@
+{
+ "reviewer": "Laennec",
+ "queries": [
+  {
+   "query": "(ambient OR scribe OR scribes) AND (artificial intelligence OR AI OR large language model) AND randomized [2010-]",
+   "count": 198
+  },
+  {
+   "query": "\"Documentation\"[MeSH] AND (\"Artificial Intelligence\"[MeSH] OR \"Natural Language Processing\"[MeSH] OR \"large language model\") AND randomized [2010-]",
+   "count": 700
+  },
+  {
+   "query": "(ambient/scribe/digital scribe [tiab]) AND (randomized OR RCT[pt]) [2010-] (noisy: ambient temperature)",
+   "count": 1039
+  },
+  {
+   "query": "(\"ambient AI\" OR \"AI scribe(s)\" OR \"ambient scribe(s)\" OR \"ambient listening\" OR \"ambient documentation\" OR \"digital scribe\" OR \"ambient clinical\")[tiab] AND (random* OR trial)[tiab]",
+   "count": 46
+  },
+  {
+   "query": "(\"Burnout, Professional\"[MeSH] OR burnout) AND (AI OR ambient OR scribe* OR LLM OR generative) AND (randomized OR RCT OR crossover OR stepped wedge)",
+   "count": 42
+  },
+  {
+   "query": "(patient portal/inbox/discharge summary/referral or clinic letters/handoff/hospital course) AND (LLM/generative/GPT/AI) AND (randomized/stepped-wedge/cluster)",
+   "count": 22
+  },
+  {
+   "query": "(ambient/scribe/documentation) AND journals(NEJM AI, JAMA Netw Open, JAMIA, Appl Clin Inform, Ann Fam Med, JAMA, JAMIA Open, NPJ Digit Med, JAMA Intern Med) AND randomized/crossover AND AI [2018-]",
+   "count": 19
+  },
+  {
+   "query": "(DAX/Dragon Ambient/Abridge/Nabla/Suki/Ambience/Heidi/Tali/DeepScribe/Knowtex/Copilot/Nuance) AND (scribe/documentation/notes) AND (random*/trial)",
+   "count": 16
+  },
+  {
+   "query": "(EHR[MeSH] OR clinical documentation/notes/medical records) AND (generative/LLM/ChatGPT/GPT-4/speech recognition/voice) AND (RCT[pt] OR randomized[ti] OR cluster/stepped-wedge/crossover trial)",
+   "count": 25
+  },
+  {
+   "query": "(ambient OR scribe*) AND AI AND (systematic review OR meta-analysis OR scoping review) [2024-]",
+   "count": 47
+  },
+  {
+   "query": "PubMed search of 15 ClinicalTrials.gov NCT numbers for ambient-AI trials",
+   "count": 9
+  },
+  {
+   "query": "(Relisten OR VoiceEMR OR voice assistant OR speech-to-text OR ASR) AND (LLM/generative/AI) AND documentation AND (random*/trial)",
+   "count": 8
+  },
+  {
+   "query": "(ambient/AI scribe/digital scribe/medical scribe) AND AI AND Preprint[pt]",
+   "count": 43
+  },
+  {
+   "query": "(message/in basket/inbox) AND draft* AND (LLM/generative/AI/GPT) AND (random*/stepped wedge/waitlist)",
+   "count": 8
+  },
+  {
+   "query": "(nurse/nursing) AND (ambient/AI scribe/speech recognition/LLM/generative) AND documentation AND (randomized/stepped-wedge/crossover)",
+   "count": 9
+  },
+  {
+   "query": "(radiology reports/operative notes/letters/progress notes/visit notes/clinical notes) AND (LLM/generative/GPT) AND RCT",
+   "count": 11
+  },
+  {
+   "query": "(ambient/scribe/documentation)[ti] AND (randomized/trial/stepped-wedge/crossover)[ti] AND (AI/language model/generative) [2022-]",
+   "count": 74
+  },
+  {
+   "query": "find_related_articles from 8 included ambient RCTs (screened top ~60 unseen)",
+   "count": 400
+  },
+  {
+   "query": "find_related_articles from 4 drafting RCTs (screened top ~40 unseen)",
+   "count": 400
+  },
+  {
+   "query": "ClinicalTrials.gov: intervention ambient/AI scribe/DAX/Abridge/Nabla, interventional",
+   "count": 60
+  },
+  {
+   "query": "ClinicalTrials.gov: condition documentation burden/physician burnout/clinical documentation AND intervention AI/ambient/scribe/LLM/generative",
+   "count": 23
+  }
+ ],
+ "included": [
+  {
+   "pmid": "41497288",
+   "first_author": "Lukac",
+   "year": 2025,
+   "journal": "NEJM AI",
+   "title": "Ambient AI Scribes in Clinical Practice: A Randomized Trial.",
+   "subtype": "ambient",
+   "design": "parallel",
+   "setting": "USA (UCLA Health, academic outpatient; 14 specialties)",
+   "n_clinicians": 238,
+   "n_patients_or_encounters": "72,369 visits (24,696 DAX arm; 23,653 Nabla arm; 24,020 control)",
+   "ai_product": "Microsoft DAX Copilot v2.0 and Nabla v1.5 (two AI arms)",
+   "comparator": "Usual care (no scribe)",
+   "primary_endpoint": "Change from baseline in log time-in-note (Epic Signal)",
+   "main_result": "Nabla reduced time-in-note by 9.5% vs control (95% CI -17.2% to -1.8%; P=0.02); DAX -1.7% (95% CI -9.4% to +5.9%; P=0.66); secondary Mini-Z, PTL and PFI-WE improved for both scribes.",
+   "direction": "mixed",
+   "burnout_result": "PFI-Work Exhaustion (0-4) vs control: DAX -0.32 (95% CI -0.55 to -0.08); Nabla -0.23 (-0.46 to +0.01); Mini-Z total +2.83 (DAX) and +2.69 (Nabla); PTL -39.9 (DAX) and -31.7 (Nabla).",
+   "doc_time": {
+    "measure": "Time-in-note per note, % difference vs control (Nabla arm; DAX arm -1.7%, 95% CI -9.4 to +5.9)",
+    "ai_mean": null,
+    "ai_sd": null,
+    "ai_n": 79,
+    "ctl_mean": null,
+    "ctl_sd": null,
+    "ctl_n": 80,
+    "md": -9.5,
+    "md_lo": -17.2,
+    "md_hi": -1.8,
+    "unit": "% change vs control"
+   },
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "unclear",
+   "notes": "Three-arm covariate-constrained randomization (79/79/80). NCT06792890. Preprint version PMID 40672471 (medRxiv) is the same trial - do not double count. Retrospective registration. Absolute means without SD not reported (log-scale mixed model); baseline medians 4m23s/4m47s/5m22s."
+  },
+  {
+   "pmid": "41625485",
+   "first_author": "Afshar",
+   "year": 2025,
+   "journal": "NEJM AI",
+   "title": "A Pragmatic Randomized Controlled Trial of Ambient Artificial Intelligence to Improve Health Practitioner Well-Being.",
+   "subtype": "ambient",
+   "design": "stepped-wedge",
+   "setting": "USA (UW Health, Wisconsin and Illinois ambulatory clinics; 8 specialties, 45.5% family medicine)",
+   "n_clinicians": 66,
+   "n_patients_or_encounters": "71,487 notes (27,092 ambient AI)",
+   "ai_product": "Abridge (EHR-embedded, Epic)",
+   "comparator": "Usual care periods (practice as usual before crossover)",
+   "primary_endpoint": "Co-primary: Stanford PFI professional fulfillment and work exhaustion/interpersonal disengagement",
+   "main_result": "Ambient AI reduced work exhaustion/interpersonal disengagement by 0.44 points (95% CI -0.62 to -0.25; P<0.001); professional fulfillment +0.14 (95% CI 0.004 to 0.28; P=0.04, not significant at alpha 0.025); time on notes -0.36 h per 8 h patient time (95% CI -0.55 to -0.17).",
+   "direction": "ai",
+   "burnout_result": "PFI work exhaustion/interpersonal disengagement -0.44 (95% CI -0.62 to -0.25); proportion above high-WE/ID threshold fell from 56.1% at baseline to 35.4% at study end; NNT 1.68.",
+   "doc_time": {
+    "measure": "Week-averaged time spent on notes per 8 h scheduled patient time (adjusted, stepped-wedge mixed model)",
+    "ai_mean": null,
+    "ai_sd": null,
+    "ai_n": 66,
+    "ctl_mean": null,
+    "ctl_sd": null,
+    "ctl_n": 66,
+    "md": -0.36,
+    "md_lo": -0.55,
+    "md_hi": -0.17,
+    "unit": "hours"
+   },
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "unclear",
+   "notes": "Individually randomized stepped-wedge (3 x 6-week waves, 24 weeks), stratified by specialty. NCT06517082. Implementation/protocol paper PMID 40959192 (and preprint 39763559) describe same trial. Binary burnout proportions reported only as baseline vs end-of-study (not by arm), so not extracted as 2x2."
+  },
+  {
+   "pmid": "40097146",
+   "first_author": "Kakaday",
+   "year": 2025,
+   "journal": "Appl Clin Inform",
+   "title": "The STREAMLINE Pilot Study on Time Reduction and Efficiency in AI-Mediated Logging for Improved Note-Taking Experience.",
+   "subtype": "ambient",
+   "design": "parallel",
+   "setting": "USA (Samaritan Health Services, Oregon; community primary care: family medicine, internal medicine, pediatrics, urgent care)",
+   "n_clinicians": 45,
+   "n_patients_or_encounters": null,
+   "ai_product": "Nuance/Microsoft DAX Copilot",
+   "comparator": "Traditional documentation",
+   "primary_endpoint": "Documentation efficiency (Epic Signal time in notes per visit, characters per note)",
+   "main_result": "No significant between-group difference overall; among high-frequency users (n=7) time in notes per problem-focused visit fell 1.4 min (P=0.38); control metrics largely unchanged.",
+   "direction": "none",
+   "burnout_result": null,
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "no",
+   "notes": "Pilot RCT, 25 DAX vs 20 control; likely NCT06605976 (Samaritan, 45 enrolled). Full text not in PMC XML; group means/SD not available from abstract. Analyses largely post hoc by usage tier."
+  },
+  {
+   "pmid": "40675605",
+   "first_author": "Shin",
+   "year": 2025,
+   "journal": "Appl Clin Inform",
+   "title": "The Influence of Artificial Intelligence Scribes on Clinician Experience and Efficiency among Pediatric Subspecialists: A Rapid, Randomized Quality Improvement Trial.",
+   "subtype": "ambient",
+   "design": "parallel",
+   "setting": "USA (Children's Healthcare of Atlanta / Emory; pediatric subspecialties)",
+   "n_clinicians": 23,
+   "n_patients_or_encounters": null,
+   "ai_product": "Microsoft/Nuance DAX Copilot",
+   "comparator": "Usual documentation (control)",
+   "primary_endpoint": "KLAS Net EHR Experience; EHR log efficiency (pajama time, time in notes); wRVUs (difference-in-differences)",
+   "main_result": "KLAS Net EHR Experience rose 52.6 to 75.2 in intervention vs 37.3 to 30 in control; no significant change in pajama time (-9.4 min/scheduled day, 95% CI -41.2 to +22.4) or time in notes per encounter (+0.2 min, 95% CI -6.6 to +6.9).",
+   "direction": "mixed",
+   "burnout_result": "Self-reported burnout fell from 8/9 (89%) to 5/9 (56%) in intervention; stable at 3/8 (38%) in control.",
+   "doc_time": {
+    "measure": "Time in notes per encounter, difference-in-differences",
+    "ai_mean": null,
+    "ai_sd": null,
+    "ai_n": 12,
+    "ctl_mean": null,
+    "ctl_sd": null,
+    "ctl_n": 11,
+    "md": 0.2,
+    "md_lo": -6.6,
+    "md_hi": 6.9,
+    "unit": "minutes per note"
+   },
+   "burnout_binary": {
+    "measure": "Experiencing burnout (single item), post-intervention survey",
+    "ai_events": 5,
+    "ai_n": 9,
+    "ctl_events": 3,
+    "ctl_n": 8
+   },
+   "preprint": false,
+   "oncology_participants": "unclear",
+   "notes": "Randomized QI trial, 12 intervention vs 11 control; survey completers 9 vs 8. Likely NCT06812234. Pediatric subspecialties may include hematology-oncology (not confirmed from abstract). Post burnout control count inferred from 'remained stable at 3 (38%)'."
+  },
+  {
+   "pmid": "40896303",
+   "first_author": "Wendt",
+   "year": 2025,
+   "journal": "Future Healthc J",
+   "title": "Deploying ambient clinical intelligence to improve care: A research article assessing the impact of nuance DAX on documentation burden and burnout.",
+   "subtype": "ambient",
+   "design": "stepped-wedge",
+   "setting": "USA (Providence health system, 7 states; family medicine)",
+   "n_clinicians": 24,
+   "n_patients_or_encounters": null,
+   "ai_product": "Nuance Dragon Ambient eXperience (DAX) 2021",
+   "comparator": "Late-implementation group (usual documentation during study)",
+   "primary_endpoint": "Documentation burden (Epic Signal) and monthly provider-reported burnout/frustration",
+   "main_result": "Difference-in-differences: minutes in notes per appointment -1.73 (P=0.007), pajama time -29.3 min (P=0.01), minutes in notes per day -16.9 (P=0.001) vs late implementers; self-reported burnout 57.1% pre vs 26.8% post (RR 0.5).",
+   "direction": "ai",
+   "burnout_result": "'Felt burned out' (usually/always) 57.1% of surveys before vs 26.8% after DAX implementation (RR 0.5, 95% CI 0.3-0.9) - pooled pre/post, not by randomized arm.",
+   "doc_time": {
+    "measure": "Minutes in notes per appointment, follow-up period (Early months 3-7 vs Late months 3-6); DiD estimate",
+    "ai_mean": 10.6,
+    "ai_sd": 3.9,
+    "ai_n": 12,
+    "ctl_mean": 10.6,
+    "ctl_sd": 6.4,
+    "ctl_n": 12,
+    "md": -1.73,
+    "md_lo": null,
+    "md_hi": null,
+    "unit": "minutes per appointment"
+   },
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "no",
+   "notes": "Described as randomised step-wedge (early vs late, 12/12); effectively 2-group delayed-start; 2 late-group providers got software early (ITT). DiD md has no CI reported. Burnout binary pooled pre/post across arms (unit = surveys) so not extracted as 2x2. DAX licences provided by Nuance. Reported per STROBE."
+  },
+  {
+   "pmid": "41935758",
+   "first_author": "Etagiuri",
+   "year": 2026,
+   "journal": "J Arthroplasty",
+   "title": "Evaluating the Impact of Artificial Intelligence Scribes on Clinical Workflow and Documentation Quality: A Randomized Controlled Trial.",
+   "subtype": "ambient",
+   "design": "parallel",
+   "setting": "Canada (University of Saskatchewan; single-surgeon adult reconstruction/arthroplasty clinic)",
+   "n_clinicians": 1,
+   "n_patients_or_encounters": "304 patients randomized (139 AI scribe vs 140 conventional analysed)",
+   "ai_product": "AI scribe (product not named in abstract)",
+   "comparator": "Conventional dictation-transcription or preconstructed templates",
+   "primary_endpoint": "Physician encounter time and administrative processing time",
+   "main_result": "AI scribes significantly reduced physician and administrative processing times (P<0.0001); letters rated more complete/clear, but 19 medical errors with AI vs 9 conventional.",
+   "direction": "ai",
+   "burnout_result": null,
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "no",
+   "notes": "Patient-level randomization with a single surgeon. Full text not in PMC; numeric times not in abstract. Possibly NCT07489469 (Saskatchewan, ortho AI scribe vs templates). Letter quality rated by ChatGPT."
+  },
+  {
+   "pmid": "41671532",
+   "first_author": "Toussi",
+   "year": 2026,
+   "journal": "JCO Oncol Pract",
+   "title": "Impact of AI Scribes on Physician Productivity and Workflow in Medical Oncology.",
+   "subtype": "ambient",
+   "design": "parallel",
+   "setting": "Unclear country (first author University of Saskatchewan; billing reported in USD); multisite community oncology practice; medical oncology + primary care",
+   "n_clinicians": 25,
+   "n_patients_or_encounters": null,
+   "ai_product": "Knowtex AI scribe (EMR-integrated)",
+   "comparator": "Control phase (delayed exposure / usual documentation)",
+   "primary_endpoint": "Billing/productivity metrics (visits and billing per working day); surveys on documentation burden",
+   "main_result": "Intervention arm had more visits per working day (beta 3.35, SE 1.08, P=0.010) and higher total billing per day (beta $433.61, SE $134.82, P=0.007); no change in diagnostic codes or documentation quality; EMR challenges perceived lower (P<0.001).",
+   "direction": "ai",
+   "burnout_result": null,
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "yes",
+   "notes": "22 medical oncologists + 3 PCPs randomly assigned to initial vs control (waitlist) phase. Arm sizes not in abstract; full text not in PMC. Self-reported reduced in-clinic documentation hours (no numbers in abstract)."
+  },
+  {
+   "pmid": "41729180",
+   "first_author": "Chowdhury",
+   "year": 2026,
+   "journal": "J Am Med Inform Assoc",
+   "title": "Comparing ambient scribes: a randomized crossover clinical trial addressing ambient scribe technologies' impact on physician burnout.",
+   "subtype": "ambient",
+   "design": "crossover",
+   "setting": "USA (Duke University tertiary academic medical center; outpatient clinicians, multiple specialties)",
+   "n_clinicians": 160,
+   "n_patients_or_encounters": null,
+   "ai_product": "Two ambient AI scribes ('product A' vs 'product B', vendors blinded in abstract)",
+   "comparator": "Other ambient AI scribe (head-to-head; no no-AI control)",
+   "primary_endpoint": "Workflow satisfaction (1-7), burnout (Copenhagen Burnout Inventory), efficiency metrics",
+   "main_result": "Product B improved satisfaction more than A (mean difference 0.60, 95% CI 0.32-0.90) and reduced minutes-in-notes per day more (B-A -3.19 min, 95% CI -4.87 to -1.50); both reduced personal and work burnout vs baseline without meaningful between-tool difference.",
+   "direction": "unclear",
+   "burnout_result": "Both tools reduced CBI personal and work burnout from baseline; no meaningful difference between tools; no change in patient-related burnout.",
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "unclear",
+   "notes": "FLAG: head-to-head AI vs AI comparison; no usual-care control arm, so not usable for AI-vs-control pooling. 80/80 randomized, 136 survey respondents. Full text not in PMC XML. Letter PMID 42956819 comments on it."
+  },
+  {
+   "pmid": "43077293",
+   "first_author": "Dorr",
+   "year": 2026,
+   "journal": "J Am Med Inform Assoc",
+   "title": "Rapid comparative evaluation of 2 ambient artificial intelligence applications in a learning health system.",
+   "subtype": "ambient",
+   "design": "crossover",
+   "setting": "USA (OHSU, Portland OR; ambulatory providers)",
+   "n_clinicians": 100,
+   "n_patients_or_encounters": "16,479 clinical encounters",
+   "ai_product": "Abridge vs Nabla",
+   "comparator": "Other ambient AI scribe (head-to-head) plus pre-period EHR metrics",
+   "primary_endpoint": "Provider satisfaction/usability, efficiency, note quality (multi-domain LHS evaluation)",
+   "main_result": "In the cluster randomized crossover, Abridge had higher usability (SUS 78.5 vs 73) and was preferred 3:1 over Nabla; total EHR time decreased ~5 min/day and same-day closure rose ~5% initially (attenuated).",
+   "direction": "unclear",
+   "burnout_result": null,
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "unclear",
+   "notes": "FLAG: head-to-head AI vs AI, cluster randomized crossover; no randomized no-AI control. Also included simulated encounters for quality. Full text not in PMC."
+  },
+  {
+   "pmid": "41734793",
+   "first_author": "Webb",
+   "year": 2026,
+   "journal": "Appl Clin Inform",
+   "title": "Crossover Evaluation of Two Ambient AI Scribe Tools in the Emergency Department.",
+   "subtype": "ambient",
+   "design": "crossover",
+   "setting": "USA (UT Southwestern; emergency department faculty)",
+   "n_clinicians": 20,
+   "n_patients_or_encounters": null,
+   "ai_product": "DAX vs Abridge",
+   "comparator": "Other ambient AI scribe (head-to-head)",
+   "primary_endpoint": "Perceived work burden, usability (SUS, UMUX-Lite), PDQI-9 quality, satisfaction, preference",
+   "main_result": "DAX associated with greater reduction in perceived burden (median 1.5 vs 2; P=0.025) and higher PDQI-9 (39 vs 36.5; P=0.011), but adjusted models attributed differences mostly to order effects; SUS 73.5 vs 73.5.",
+   "direction": "unclear",
+   "burnout_result": null,
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "no",
+   "notes": "FLAG: abstract says 'prospective crossover' with alternating 3-week phases; randomization of sequence not stated in abstract (full text not in PMC XML) - verify. Head-to-head, no no-AI control. 18/20 completed. Classified as RCT by scoping review PMID 42421723."
+  },
+  {
+   "pmid": "42208058",
+   "first_author": "Talwalkar",
+   "year": 2026,
+   "journal": "JMIR Med Educ",
+   "title": "Ambient AI Scribes to Create Educational Feedback Notes for Medical Students: Randomized Trial.",
+   "subtype": "ambient",
+   "design": "parallel",
+   "setting": "USA (Yale School of Medicine; medical interviewing workshop for first-year students)",
+   "n_clinicians": 13,
+   "n_patients_or_encounters": "102 students (feedback on 94)",
+   "ai_product": "Ambient AI scribe transcript + LLM summarization (product not named in abstract)",
+   "comparator": "Human-only written feedback",
+   "primary_endpoint": "Quality of narrative feedback (EFeCT score)",
+   "main_result": "EFeCT scores higher for human-edited AI narratives (median 3.00) than human-only (median 2.00; P<.001); NASA-TLX and SUS did not differ (P=.31, P=.40).",
+   "direction": "ai",
+   "burnout_result": null,
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "no",
+   "notes": "FLAG (likely exclude at consensus): educational feedback documentation, not clinical patient documentation; instructors randomized."
+  },
+  {
+   "pmid": "38619840",
+   "first_author": "Tai-Seale",
+   "year": 2024,
+   "journal": "JAMA Netw Open",
+   "title": "AI-Generated Draft Replies Integrated Into Health Records and Physicians' Electronic Communication.",
+   "subtype": "drafting",
+   "design": "parallel",
+   "setting": "USA (UC San Diego Health; family medicine and general internal medicine)",
+   "n_clinicians": 52,
+   "n_patients_or_encounters": "10,679 replies to patient messages (incl. 70 non-randomized contemporary controls)",
+   "ai_product": "Epic/GPT-4 generative AI draft replies to patient portal messages",
+   "comparator": "Delayed activation (waiting list) plus non-randomized contemporary controls",
+   "primary_endpoint": "Time reading and replying to messages, reply length",
+   "main_result": "GenAI drafts associated with 21.8% longer read time (95% CI 5.2% to 41.0%), -5.9% reply time (95% CI -16.6% to 6.2%; P=.33) and 17.9% longer replies (95% CI 10.1% to 26.2%).",
+   "direction": "none",
+   "burnout_result": null,
+   "doc_time": {
+    "measure": "Reply time per patient message, % change with GenAI drafts (mixed model incl. contemporary controls)",
+    "ai_mean": null,
+    "ai_sd": null,
+    "ai_n": 25,
+    "ctl_mean": null,
+    "ctl_sd": null,
+    "ctl_n": 27,
+    "md": -5.9,
+    "md_lo": -16.6,
+    "md_hi": 6.2,
+    "unit": "% change"
+   },
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "no",
+   "notes": "Randomized waiting-list QI study (25 immediate vs 27 delayed, 3-week delay); effect estimate pools randomized and non-randomized contemporary control (n=70). Medians reported per period (reply time T1: 60 s immediate vs 64 s delayed)."
+  },
+  {
+   "pmid": "42150962",
+   "first_author": "Rust",
+   "year": 2026,
+   "journal": "Lancet Digit Health",
+   "title": "Effects of large language model-generated, patient-oriented discharge summaries on patient activation: a single-centre, single-blind, randomised controlled trial in Germany.",
+   "subtype": "drafting",
+   "design": "parallel",
+   "setting": "Germany (Helios University Hospital Wuppertal; internal medicine inpatients)",
+   "n_clinicians": null,
+   "n_patients_or_encounters": "128 patients (64 vs 64)",
+   "ai_product": "GPT-4o (2024-11-20) generating patient-oriented discharge summaries, reviewed by treating physician",
+   "comparator": "Standard discharge summary",
+   "primary_endpoint": "Patient activation (PAM-13) at discharge",
+   "main_result": "LLM-generated PODS increased PAM-13 at discharge (Hodges-Lehmann median difference 9.6 points, 95% CI 4.3-15.1; p=0.0009).",
+   "direction": "ai",
+   "burnout_result": null,
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "unclear",
+   "notes": "FLAG: patient-level RCT of LLM-drafted patient-facing discharge document; outcome is patient activation, not clinician workload. DRKS00035739. Full text not in PMC."
+  },
+  {
+   "pmid": "41852979",
+   "first_author": "Sukhadeve",
+   "year": 2026,
+   "journal": "J Pharm Bioallied Sci",
+   "title": "Evaluation of Artificial Intelligence-Generated Emergency Department Summaries and their Impact on Hospital Handoff Efficiency and Patient Outcomes.",
+   "subtype": "drafting",
+   "design": "parallel",
+   "setting": "India (tertiary care hospital emergency department; author affiliation Nagpur)",
+   "n_clinicians": null,
+   "n_patients_or_encounters": "500 patients (250 vs 250)",
+   "ai_product": "NLP-based AI model generating ED handoff summaries (physician-reviewed); generative nature unclear",
+   "comparator": "Physician-written summaries",
+   "primary_endpoint": "Handoff completion time",
+   "main_result": "AI-generated summaries reduced handoff completion time (8.2 +/- 1.5 vs 12.7 +/- 2.1 min; P<0.001) with similar accuracy (92.4% vs 94.1%; P=0.07) and adverse events (2.4% vs 2.8%).",
+   "direction": "ai",
+   "burnout_result": null,
+   "doc_time": {
+    "measure": "Handoff completion time (summary-based handoff)",
+    "ai_mean": 8.2,
+    "ai_sd": 1.5,
+    "ai_n": 250,
+    "ctl_mean": 12.7,
+    "ctl_sd": 2.1,
+    "ctl_n": 250,
+    "md": null,
+    "md_lo": null,
+    "md_hi": null,
+    "unit": "minutes"
+   },
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "unclear",
+   "notes": "FLAG: sparse methods (randomization method, AI model, registration not described); very low SDs; AI described as NLP-trained, not clearly LLM; handoff time rather than documentation time. Risk of bias high."
+  },
+  {
+   "pmid": "40178837",
+   "first_author": "Tailor",
+   "year": 2025,
+   "journal": "JAMA Ophthalmol",
+   "title": "Evaluation of AI Summaries on Interdisciplinary Understanding of Ophthalmology Notes.",
+   "subtype": "drafting",
+   "design": "parallel",
+   "setting": "USA (Mayo Clinic, Rochester; ophthalmology inpatient and outpatient notes)",
+   "n_clinicians": "489 ophthalmologist reviews; 362 non-ophthalmology clinician respondents",
+   "n_patients_or_encounters": null,
+   "ai_product": "LLM-generated plain language summaries appended to ophthalmology notes (ophthalmologist-reviewed)",
+   "comparator": "Standard ophthalmology note without summary",
+   "primary_endpoint": "Recipient (non-ophthalmology clinician) understanding, satisfaction and clarity surveys",
+   "main_result": "Notes with PLS improved diagnostic understanding (+9.0 percentage points, 95% CI 0.3-18.2), note detail satisfaction (+21.5 pp) and clarity (+23.0 pp); 26% of PLS had errors (none severe).",
+   "direction": "ai",
+   "burnout_result": null,
+   "doc_time": null,
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "unclear",
+   "notes": "FLAG: randomized QI study in routine care (unit of randomization not clear in abstract; full text not in PMC XML). Intervention is LLM-drafted note section for interdisciplinary communication; outcomes are recipient comprehension, not author workload."
+  },
+  {
+   "pmid": "40691284",
+   "first_author": "Ke",
+   "year": 2025,
+   "journal": "NPJ Digit Med",
+   "title": "Clinical and economic impact of a large language model in perioperative medicine: a randomized crossover trial.",
+   "subtype": "drafting",
+   "design": "crossover",
+   "setting": "Singapore (Singapore General Hospital preoperative evaluation clinic; anesthesiology residents)",
+   "n_clinicians": 14,
+   "n_patients_or_encounters": "272 real patient encounters (111 PEACH-used vs 161 without)",
+   "ai_product": "PEACH (PErioperative AI CHatbot; LLM with RAG) for summarization, perioperative plans and referral letter drafting",
+   "comparator": "Standard workflow without AI (alternate clinic day)",
+   "primary_endpoint": "Documentation time per patient",
+   "main_result": "Documentation time non-significantly lower with PEACH (17.53 vs 19.35 min; p=0.192); significant savings in moderate-complexity cases (5.77 min, p=0.010) and experienced residents (20.0 vs 24.6 min, p=0.040).",
+   "direction": "none",
+   "burnout_result": null,
+   "doc_time": {
+    "measure": "Documentation time per patient (as-used analysis: encounters where PEACH used vs not)",
+    "ai_mean": 17.53,
+    "ai_sd": null,
+    "ai_n": 111,
+    "ctl_mean": 19.35,
+    "ctl_sd": null,
+    "ctl_n": 161,
+    "md": null,
+    "md_lo": null,
+    "md_hi": null,
+    "unit": "minutes"
+   },
+   "burnout_binary": null,
+   "preprint": false,
+   "oncology_participants": "no",
+   "notes": "FLAG: LLM clinical decision support with documentation/referral drafting rather than pure scribe; 2-day randomized crossover order (block randomized, stratified by experience); 26 intervention-day non-use encounters analysed in control group (not ITT). SD not reported in text."
+  }
+ ],
+ "excluded": [
+  {
+   "pmid": "40672471",
+   "reason": "Duplicate: medRxiv preprint of Lukac UCLA RCT (41497288)"
+  },
+  {
+   "pmid": "40959192",
+   "reason": "Protocol/implementation playbook of Afshar trial (41625485); no trial results"
+  },
+  {
+   "pmid": "39763559",
+   "reason": "Preprint of 40959192 playbook; no trial results"
+  },
+  {
+   "pmid": "39500346",
+   "reason": "Pre-post observational (Univ. Iowa)"
+  },
+  {
+   "pmid": "42949694",
+   "reason": "Observational within-physician analysis (20 EDs)"
+  },
+  {
+   "pmid": "42391625",
+   "reason": "Retrospective cohort"
+  },
+  {
+   "pmid": "39312397",
+   "reason": "Mock consultations by medical students (simulation); Dutch digital scribe"
+  },
+  {
+   "pmid": "42932770",
+   "reason": "Non-randomized longitudinal controlled study (Atrium DAX; NCT06329427)"
+  },
+  {
+   "pmid": "38937369",
+   "reason": "Qualitative interviews"
+  },
+  {
+   "pmid": "39240568",
+   "reason": "Nonrandomized clinical trial (AI-powered documentation)"
+  },
+  {
+   "pmid": "42490603",
+   "reason": "Non-randomized controlled trial (LLM discharge letter copilot)"
+  },
+  {
+   "pmid": "41875421",
+   "reason": "Proof-of-concept, non-randomized (Relisten); protocol 40193189"
+  },
+  {
+   "pmid": "40193189",
+   "reason": "Protocol (Relisten)"
+  },
+  {
+   "pmid": "42200293",
+   "reason": "Retrospective-prospective cohort"
+  },
+  {
+   "pmid": "42225877",
+   "reason": "Innovation evaluation, non-randomized"
+  },
+  {
+   "pmid": "42337645",
+   "reason": "Prospective non-randomized implementation"
+  },
+  {
+   "pmid": "41563771",
+   "reason": "Observational (JAMA Psychiatry); preprint 40463564"
+  },
+  {
+   "pmid": "40463564",
+   "reason": "Observational preprint"
+  },
+  {
+   "pmid": "42125891",
+   "reason": "Nonrandomized trial, medical students OSCE"
+  },
+  {
+   "pmid": "41507920",
+   "reason": "Mixed-methods pilot, non-randomized"
+  },
+  {
+   "pmid": "42412948",
+   "reason": "Algorithm development/validation"
+  },
+  {
+   "pmid": "42320966",
+   "reason": "Silent trial protocol"
+  },
+  {
+   "pmid": "43057368",
+   "reason": "Protocol only (Wisconsin nursing stepped-wedge, NCT07456241); no results"
+  },
+  {
+   "pmid": "42082252",
+   "reason": "Protocol only (psychiatry digital vs human scribes)"
+  },
+  {
+   "pmid": "41757203",
+   "reason": "Protocol only (Epic chart summarization)"
+  },
+  {
+   "pmid": "42922608",
+   "reason": "Preprint RCT of Epic chart summarization tool for pre-charting - summarizes chart, does not draft documentation (FLAG borderline)"
+  },
+  {
+   "pmid": "42671176",
+   "reason": "Comparative E&M coding study, non-randomized"
+  },
+  {
+   "pmid": "42574744",
+   "reason": "Retrospective pre-post"
+  },
+  {
+   "pmid": "41719826",
+   "reason": "Simulation trial with simulated patient (anesthesia preconsultation)"
+  },
+  {
+   "pmid": "37976385",
+   "reason": "Standardized patients (simulation), ChatGPT HPI"
+  },
+  {
+   "pmid": "42932273",
+   "reason": "Simulated patient records (Kyoto pilot RCT; NCT07187050)"
+  },
+  {
+   "pmid": "41058330",
+   "reason": "Simulated in-basket messages survey"
+  },
+  {
+   "pmid": "43109142",
+   "reason": "Offline blinded rating of AI vs nurse replies"
+  },
+  {
+   "pmid": "40288886",
+   "reason": "Offline rating of AI discharge summaries"
+  },
+  {
+   "pmid": "41118162",
+   "reason": "Offline sequential validation, not randomized real-world"
+  },
+  {
+   "pmid": "38633805",
+   "reason": "Offline LLM evaluation (preprint of 40526634)"
+  },
+  {
+   "pmid": "40526634",
+   "reason": "Offline LLM evaluation"
+  },
+  {
+   "pmid": "41746691",
+   "reason": "Standardized patients reading GPT-4 discharge letters (simulation)"
+  },
+  {
+   "pmid": "40288466",
+   "reason": "LLM simplification of MRI reports for patient comprehension; not clinician documentation drafting"
+  },
+  {
+   "pmid": "42701995",
+   "reason": "Randomized crossover of voice-to-text for pharma medical science liaisons; not clinical documentation"
+  },
+  {
+   "pmid": "41981090",
+   "reason": "LLM ICD-10 coding RCT; coding not documentation"
+  },
+  {
+   "pmid": "40608484",
+   "reason": "AI clinical coding crossover RCT; coding not documentation"
+  },
+  {
+   "pmid": "39778597",
+   "reason": "NLP real-time CDI advice (Dragon Medical Advisor) crossover; not generative note drafting"
+  },
+  {
+   "pmid": "32521556",
+   "reason": "ASR voice-generated progress notes (VGEENS); classic speech recognition, non-generative"
+  },
+  {
+   "pmid": "29233669",
+   "reason": "Description of VGEENS system; classic speech recognition"
+  },
+  {
+   "pmid": "26531850",
+   "reason": "Classic web-based speech recognition RCT"
+  },
+  {
+   "pmid": "28893812",
+   "reason": "Human scribes RCT (non-AI)"
+  },
+  {
+   "pmid": "37194260",
+   "reason": "Human scribe services RCT (non-AI)"
+  },
+  {
+   "pmid": "30242380",
+   "reason": "Human medical scribes crossover (non-AI)"
+  },
+  {
+   "pmid": "42348212",
+   "reason": "LLM medical record abstraction for sepsis quality feedback; not documentation drafting"
+  },
+  {
+   "pmid": "42362867",
+   "reason": "Generative AI clinical decision support (not documentation)"
+  },
+  {
+   "pmid": "42487935",
+   "reason": "Cross-sectional + simulated standardized cases"
+  },
+  {
+   "pmid": "41689094",
+   "reason": "LLM chatbot for patients, not documentation"
+  },
+  {
+   "pmid": "42956819",
+   "reason": "Letter to editor on Chowdhury trial"
+  },
+  {
+   "pmid": "42932522",
+   "reason": "Editorial"
+  },
+  {
+   "pmid": "42932521",
+   "reason": "Editorial"
+  },
+  {
+   "pmid": "41444884",
+   "reason": "Systematic review/meta-analysis (screened; no additional RCTs)"
+  },
+  {
+   "pmid": "42421723",
+   "reason": "Scoping review (screened for RCTs: Shin, Chowdhury, Wendt, Lukac, Webb)"
+  },
+  {
+   "pmid": "42712310",
+   "reason": "Scoping review"
+  },
+  {
+   "pmid": "42141955",
+   "reason": "Scoping review"
+  },
+  {
+   "pmid": "43103916",
+   "reason": "Scoping review"
+  },
+  {
+   "pmid": "40598136",
+   "reason": "Systematic review"
+  },
+  {
+   "pmid": "41037268",
+   "reason": "Pre-post QI survey (multisite)"
+  },
+  {
+   "pmid": "41071550",
+   "reason": "Retrospective cohort"
+  },
+  {
+   "pmid": "40314951",
+   "reason": "Pre-post QI pilot"
+  },
+  {
+   "pmid": "39657021",
+   "reason": "Pre-post survey"
+  },
+  {
+   "pmid": "42618038",
+   "reason": "Retrospective pre-post"
+  },
+  {
+   "pmid": "41920565",
+   "reason": "Observational multisite"
+  },
+  {
+   "pmid": "41100159",
+   "reason": "Pre-post QI pilot"
+  },
+  {
+   "pmid": "42283666",
+   "reason": "Observational"
+  },
+  {
+   "pmid": "40456513",
+   "reason": "Mixed methods, non-randomized"
+  },
+  {
+   "pmid": "42114818",
+   "reason": "Implementation, non-randomized (pediatric heme-onc)"
+  },
+  {
+   "pmid": "41251650",
+   "reason": "Comparative, non-randomized"
+  }
+ ],
+ "registry_notes": "ClinicalTrials.gov completed/ongoing without located PubMed results: NCT07598721 (UW Abridge, completed), NCT06778148 (Colorado Abridge pilot), NCT07157943 (CHOA Abridge vs DAX), NCT07456241 (Wisconsin nursing stepped-wedge, completed 2026-09; protocol 43057368 only), NCT07637591 (Samsung VoiceEMR ED), NCT07647159 (Moscow neurology voice assistant), NCT07489469 (Saskatchewan ortho; may correspond to 41935758), NCT07302906 (SOAR Brazil), NCT07498582 (UNC Evidently summarization), NCT07953400/NCT07966920/NCT07750600/NCT07742618/NCT07866001 (not yet complete)."
+}

@@ -146,7 +146,7 @@
 </style>
 <section id="ambient">
   <h2 style="margin-bottom:6px">Companion review: ambient AI scribes across medicine</h2>
-  <p class="note" style="margin:0 0 14px">No randomized trial of ambient AI scribes has been run in a cancer population, so this part is a separate review covering every specialty. It feeds the <a href="index.html?view=ambient">Ambient AI view</a> and does not enter the oncology PRISMA flow above.</p>
+  <p class="note" style="margin:0 0 14px">Randomized evidence on ambient AI scribes comes almost entirely from outside oncology (one oncology trial so far), so this part is a separate review covering every specialty. It feeds the <a href="index.html?view=ambient">Ambient AI view</a> and does not enter the oncology PRISMA flow above.</p>
   <div class="pico" style="margin-bottom:12px">
     <div class="glass"><b>Population</b><p>Clinicians (and their patients) in any medical specialty and care setting.</p></div>
     <div class="glass"><b>Intervention</b><p>Ambient AI scribes that listen to the consultation and draft the note, or generative AI drafting other clinical documentation (patient-message replies, letters, summaries) in real care.</p></div>
@@ -199,7 +199,7 @@ const n = v => isNum(v) ? fmt(v) : '—';
     box.innerHTML = `<div class="amb-flow">
       ${step('', ['Records identified (PubMed, ClinicalTrials.gov, snowballing)', p.identified], OA.esc(p.identified_note || ''))}
       ${step('', ['Reports assessed (abstract, full text where open)', p.assessed], (p.excluded_reasons || []).map(x => `${OA.esc(x[0])}: ${x[1]}`).join(' · '))}
-      ${step('fin', ['Randomized trials included', p.included], `${OA.fmt(p.pooled_doct || 0)} pooled for documentation time · ${OA.fmt(p.pooled_burn || 0)} for burnout`)}
+      ${step('fin', ['Randomized trials included', p.included], (p.pooled_doct || p.pooled_burn) ? `${OA.fmt(p.pooled_doct || 0)} pooled for documentation time · ${OA.fmt(p.pooled_burn || 0)} for burnout` : 'No pooled estimate yet: outcomes measured in incompatible units; effects shown side by side')}
     </div>
     <p class="note" style="margin-top:12px">${OA.esc(r.text || '')}</p>`;
   })();

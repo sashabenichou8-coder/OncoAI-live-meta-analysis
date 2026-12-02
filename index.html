@@ -60,7 +60,7 @@ const LEDE = {
   all: 'A living systematic review and meta-analysis of randomized controlled trials that test an artificial-intelligence tool in clinical care against care without it: every cancer category, AI during colonoscopy, and a companion review of ambient AI scribes across all of medicine.',
   cancer: 'Randomized controlled trials of AI in the care of people with cancer, from screening to follow-up. Colonoscopy (precancerous lesions) and AI scribes are shown in their own views.',
   colonoscopy: 'Randomized controlled trials of AI during colonoscopy (computer-aided detection and characterisation of adenomas and polyps): precancerous colorectal lesions, the largest body of randomized evidence for AI in gastroenterology.',
-  ambient: 'Companion review: randomized controlled trials of ambient AI scribes and AI-drafted clinical documentation in any medical specialty, because no oncology-specific trial exists yet.'
+  ambient: 'Companion review: randomized controlled trials of ambient AI scribes and AI-drafted clinical documentation in any medical specialty. Only one of them was run in oncology, so the evidence comes mostly from other specialties.'
 };
 (async () => {
   const D = await load(['map', 'forest']);
@@ -73,12 +73,13 @@ const LEDE = {
   $('headline').textContent = HEAD[VIEW](n);
   $('lede').textContent = LEDE[VIEW];
   const F = D.forest && D.forest.assist || {}, det = F.DET, inMeta = trials.filter(t => t.in_meta).length;
-  const lastYear = Math.max(...trials.map(t => t.year || 0)), firstYear = Math.min(2019, ...trials.map(t => t.year || 9999));
+  const lastYear = Math.max(...trials.map(t => t.year || 0)), firstYear = Math.min(VIEW === 'ambient' ? 9999 : 2019, ...trials.map(t => t.year || 9999));
   const pts = trials.reduce((s, t) => s + (t.n || 0), 0);
   let figs;
   if (VIEW === 'ambient') {
     const dt = F.DOCT && F.DOCT.pooled, enc = trials.reduce((s, t) => s + (t.n_encounters || 0), 0);
-    figs = [[fmt(n), 'randomized trials'], [fmt(pts), 'clinicians randomized'], [dt && dt.est != null ? `${dt.est.toFixed(1)} min` : '—', dt && dt.est != null ? `pooled difference, documentation time (${dt.k} trials)` : 'documentation time: not pooled yet'], [fmt(trials.filter(t => t.swim === 'ai').length), 'favour AI on the primary outcome']];
+    const cl = trials.filter(t => t.n_unit === 'clinicians').reduce((s, t) => s + t.n, 0);
+    figs = [[fmt(n), 'randomized trials'], [fmt(cl), 'clinicians randomized'], [fmt(trials.filter(t => t.swim === 'ai').length), 'favour AI on the primary outcome'], [fmt(trials.filter(t => t.oncology).length), 'trial in oncology']];
   } else {
     figs = [[fmt(n), 'trials included'], [fmt(inMeta), 'in the meta-analysis'],
       [det && det.pooled && det.pooled.est ? f2(det.pooled.est) : '—', VIEW === 'all' && det && det.by_domain && det.by_domain[DOMAINS[0][0]] ? `pooled RR, lesion detection (${det.by_domain[DOMAINS[0][0]].k}/${det.pooled.k} adenoma)` : `pooled RR, lesion detection${det && det.pooled ? ` (${det.pooled.k} trials)` : ''}`],
@@ -106,7 +107,8 @@ const LEDE = {
         const v = byDom[d[0]] || 0, col = `var(${d[2]})`, x = vertical ? 60 : (W / k) * (i + .5), y = vertical ? (H / k) * (i + .5) : H * .44;
         if (i < k - 1) s += `<line x1="${x}" y1="${y}" x2="${vertical ? 60 : (W / k) * (i + 1.5)}" y2="${vertical ? (H / k) * (i + 1.5) : y}" stroke="var(--faint)" stroke-width="2" stroke-dasharray="3 6"/>`;
         s += `<a href="category.html#${d[3]}"><circle cx="${x}" cy="${y}" r="${r(v) + 8}" fill="${col}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r(v)}" fill="${col}" opacity="${v ? .9 : .35}"/>`;
-        if (vertical) s += `<text x="${60 + rMax + 22}" y="${y - 2}" font-size="22" font-weight="800">${v}</text><text x="${60 + rMax + 22}" y="${y + 18}" font-size="14" style="fill:var(--mute)">${esc(d[1])}</text>`;
+        if (vertical) { const tx = 60 + rMax + 22, fit = (W - tx - 6) / 7.6, two = d[1].length > fit && d[1].includes(' & ');
+          s += `<text x="${tx}" y="${y - 2}" font-size="22" font-weight="800">${v}</text><text x="${tx}" y="${y + 18}" font-size="14" style="fill:var(--mute)">${two ? d[1].split(' & ').map((t, j) => `<tspan x="${tx}" dy="${j ? 17 : 0}">${esc(t)}${j ? '' : ' &amp;'}</tspan>`).join('') : esc(d[1])}</text>`; }
         else {
           const parts = d[1].split(/ & |: /), ly = H * .44 + rMax + 30;
           s += `<text x="${x}" y="${y - r(v) - 14}" text-anchor="middle" font-size="24" font-weight="800">${v}</text><text x="${x}" y="${ly}" text-anchor="middle" font-size="14" style="fill:var(--mute)">${parts.map((t, j) => `<tspan x="${x}" dy="${j ? 18 : 0}">${esc(t)}${j < parts.length - 1 ? (d[1].includes(':') ? ':' : ' &amp;') : ''}</tspan>`).join('')}</text>`;
@@ -120,12 +122,14 @@ const LEDE = {
   }
   if (single) {
     $('cardsTitle').textContent = 'Main results';
-    $('cardsNote').textContent = VIEW === 'ambient' ? 'Pooled where at least two trials report the same outcome; otherwise the direction of each primary outcome.' : 'Pooled lesion detection and the trials synthesised narratively.';
+    $('cardsNote').textContent = VIEW === 'ambient' ? 'Outcomes are measured in incompatible units, so nothing is pooled yet: direction of each primary outcome, and the effects side by side.' : 'Pooled lesion detection and the trials synthesised narratively.';
     $('cardsLink').textContent = 'Full meta-analysis →';
     const eps = Object.entries(F).filter(([, d]) => d.pooled && d.pooled.est != null);
     const sw = k => trials.filter(t => !t.in_meta && t.swim === k).length, nm = trials.filter(t => !t.in_meta).length;
     const cards = eps.map(([ep, d]) => { const lin = !!d.linear, p = d.pooled, v = x => lin ? x.toFixed(1) : f2(x);
       return `<a class="cat glass" href="meta-analysis.html" style="--c:var(--vtint)"><h3>${esc(d.label || ep)}</h3><div class="k">${v(p.est)}<small>${esc(lin ? (d.unit || '') + ' (mean difference)' : 'risk ratio')}</small></div><div class="r">95% CI <b>${v(p.lo)} to ${v(p.hi)}</b> · ${p.k} trials · I² ${Math.round(p.i2)}%</div></a>`; });
+    if (VIEW === 'ambient' && D.scribes) { const e = D.scribes.effects || [], dt = e.filter(x => x.group === 'Documentation time').length, bo = e.filter(x => x.group === 'Burnout').length;
+      cards.push(`<a class="cat glass" href="meta-analysis.html" style="--c:var(--d6)"><h3>Documentation time and burnout</h3><div class="k">${dt + bo}<small>reported effects</small></div><div class="r"><b>${dt}</b> on documentation time · <b>${bo}</b> on burnout · not pooled (incompatible units)</div></a>`); }
     cards.push(`<a class="cat glass" href="synthesis.html" style="--c:var(--mint)"><h3>Narrative synthesis</h3><div class="k">${nm}<small>${nm === 1 ? 'trial' : 'trials'}</small></div><div class="r"><b>${sw('ai')}</b> favour AI · <b>${sw('none')}</b> no significant difference · <b>${sw('mixed') + sw('unclear')}</b> mixed or unclear</div></a>`);
     cards.push(`<a class="cat glass" href="trials.html" style="--c:var(--faint)"><h3>All trials</h3><div class="k">${n}<small>trials</small></div><div class="r">${themeList.slice(0, 3).map(([t, c]) => `${esc(t)} <b>${c}</b>`).join(' · ')}</div></a>`);
     $('cards').innerHTML = cards.join('');

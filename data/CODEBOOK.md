@@ -25,7 +25,7 @@ UTF-8 CSV, comma-separated, decimal point `.` (a decimal comma is also accepted)
 **Domain** (exact values)
 
 - `precancerous colorectal lesions (colonoscopy)` — AI during colonoscopy for adenoma/polyp detection or characterisation (CADe/CADx, quality AI). Kept separate because the target is a precancerous lesion, not cancer.
-- `ai scribes and ambient documentation` — ambient AI / AI scribes drafting clinical documentation in oncology care
+- `ai scribes and ambient documentation` — ambient AI / AI scribes drafting clinical documentation; the companion review (all specialties) is in `results/scribes.json`
 - `screening and early detection` — screening/early detection of cancer itself (e.g. mammography, lung CT, upper GI endoscopy)
 - `diagnosis and staging`
 - `radiotherapy`

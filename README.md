@@ -55,3 +55,9 @@ The site name is **OncoAI Live**; the screening page keeps the short masthead *T
 ## Status
 
 Preliminary title/abstract map (1 December 2026): 110 trials included, 42 pooled in the detection-rate meta-analysis, 68 in the narrative synthesis (see the website). PROSPERO registration pending. The Embase strategy is a draft that must be validated by a medical librarian before use. Results on the website are preliminary and not peer reviewed; not medical advice.
+
+## Site views and companion review
+
+A switch under the header filters every page: **All** · **Cancer** (every cancer category except colonoscopy and AI scribes) · **Colonoscopy** · **Ambient AI**. The view is carried in the URL (`?view=cancer`) and remembered in the browser. The Cancer-view pooled estimate is computed by `scripts/run_oncoai.R` (`by_view`).
+
+The Ambient AI view is a companion review of randomized trials of ambient AI scribes and AI-drafted documentation in **all specialties**: `results/scribes.json` (15 RCTs, two blinded reviewers, raw files in `docs/double_extraction/scribes/`). Outcomes are in incompatible units, so effects are shown side by side rather than pooled.

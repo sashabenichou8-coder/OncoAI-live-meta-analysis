@@ -47,13 +47,12 @@
   <div class="list glass" id="list"></div>
 </section>
 <section id="ctx" style="padding-top:0" hidden>
-  <div class="sec-head"><div><h2>Related trials outside the review scope</h2><p class="note" id="ctxNote"></p></div></div>
-  <div class="list glass" id="ctxList"></div>
+  <div class="glass panel"><h3>Reported effects, side by side (not pooled)</h3><p class="note" id="ctxNote"></p><div id="ctxList"></div></div>
 </section>
 </main>
 <script>
 {
-const { VIEW, ENDPOINTS, fill, setEmpty, swimBars, DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
+const { effectsTable, VIEW, ENDPOINTS, fill, setEmpty, swimBars, DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
 chrome('category.html');
 const LEDE = {
   colonoscopy: 'AI during colonoscopy to detect or characterise adenomas and polyps: precancerous colorectal lesions, kept apart from cancer screening.',
@@ -61,7 +60,7 @@ const LEDE = {
   diagnosis: 'AI that guides diagnosis and staging, such as targeted prostate biopsy or skin-lesion classification.',
   radiotherapy: 'AI in radiotherapy: auto-contouring, treatment planning and adaptive workflows.',
   systemic: 'AI that drives treatment decisions and procedures: risk prediction and decision support around systemic treatment and surgery, intra-procedural guidance (ablation margins, augmented-reality surgery).',
-  scribes: 'Companion review across all of medicine: ambient AI scribes that listen to the consultation and draft the note, and generative AI that drafts other clinical documentation (replies to patient messages, letters). No oncology-specific randomized trial exists yet, so the evidence comes from other specialties.',
+  scribes: 'Companion review across all of medicine: ambient AI scribes that listen to the consultation and draft the note, and generative AI that drafts other clinical documentation (replies to patient messages, letters). Only one trial was run in oncology (Toussi 2026, medical oncology), so most of the evidence comes from other specialties.',
   supportive: 'AI tools for patients and care teams during and after treatment: chatbots, language models, apps, symptom management.'
 };
 let D = {}, cmp = 'assist';
@@ -78,7 +77,7 @@ function render(keepEp) {
   fill($('ep'), eps.length ? eps.map(k => [k, ENDPOINTS[k] || k]) : [['', '']]); $('ep').hidden = eps.length < 2;
   $('cmp').hidden = dm[3] === 'scribes';
   const F = FC[$('ep').value], b = F && F.by_domain && F.by_domain[dm[0]], lin = F && F.linear, v = x => lin ? x.toFixed(1) : f2(x);
-  const what = F ? (lin ? `pooled ${(F.label || '').toLowerCase()} (${F.unit || 'MD'})` : `pooled RR, ${(F.label || 'lesion detection').toLowerCase()}`) : 'pooled estimate';
+  const what = lin ? (b && b.est != null ? `pooled ${(F.label || '').toLowerCase()} (${F.unit || 'MD'})` : 'pooled effect: not yet (incompatible outcomes)') : 'pooled RR, lesion detection';
   const inMeta = trials.filter(t => t.in_meta).length;
   $('figs').innerHTML = [[fmt(trials.length), trials.length === 1 ? 'trial included' : 'trials included'], [fmt(inMeta), 'in the meta-analysis'],
     [b && b.est != null ? v(b.est) : '—', what], [b && b.est != null ? Math.round(b.i2) + '%' : '—', 'heterogeneity (I²)']]
@@ -95,9 +94,9 @@ function render(keepEp) {
     $('est').innerHTML = estBoxes(b, F.measure, lin);
   }
   $('swim').innerHTML = swimBars(trials.filter(t => !t.in_meta));
-  const ctx = D.map && D.map.context && D.map.context[dm[0]];
-  $('ctx').hidden = !ctx;
-  if (ctx) { $('ctxNote').textContent = ctx.note; $('ctxList').innerHTML = ctx.trials.map(t => `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a></div><div class="m">${esc(t.author)}, ${esc(t.journal)} · PMID ${esc(t.pmid)}</div></div><span class="tag">not cancer-specific</span></div>`).join(''); }
+  const isSc = dm[3] === 'scribes' && D.scribes;
+  $('ctx').hidden = !isSc;
+  if (isSc) { $('ctxNote').textContent = D.scribes.meta_note; $('ctxList').innerHTML = effectsTable(D.scribes.effects); }
   $('list').innerHTML = trials.map(trialRow).join('') || '<div class="row"><span></span><span>No trial in this category yet.</span></div>';
 }
 $('cmp').querySelectorAll('button').forEach(x => x.onclick = () => { cmp = x.dataset.c; $('cmp').querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); render(); });

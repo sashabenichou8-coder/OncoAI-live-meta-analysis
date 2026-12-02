@@ -35,13 +35,20 @@
 </section>
 <section style="padding-top:0">
   <div class="glass panel">
-    <div class="sec-head" style="margin-bottom:10px"><h3>Forest plot, all categories</h3><span class="note" id="fpLinks"></span></div>
+    <div class="sec-head" style="margin-bottom:10px"><h3 id="fpTitle">Forest plot, all categories</h3><span class="note" id="fpLinks"></span></div>
     <div class="est" id="est"></div>
     <div class="fwrap" id="fp"></div>
     <p class="note" id="mixNote" hidden>The overall estimate pools different lesion types (colorectal adenoma, upper-GI neoplasia, prostate cancer); interpret it by category.</p>
   </div>
 </section>
-<section style="padding-top:0">
+<section style="padding-top:0" id="effSec" hidden>
+  <div class="glass panel">
+    <h3>Ambient AI scribes: reported effects, side by side</h3>
+    <p class="note" id="effNote"></p>
+    <div id="eff"></div>
+  </div>
+</section>
+<section style="padding-top:0" id="sgSec">
   <div class="glass panel">
     <h3 style="margin-bottom:10px">Subgroups</h3>
     <div class="ctl"><label>Factor<select id="fac"></select></label></div>
@@ -51,7 +58,7 @@
 </main>
 <script>
 {
-const { VIEW, VIEWS, setEmpty, DOMAINS, DCOL, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote } = OA;
+const { effectsTable, inView, VIEW, VIEWS, setEmpty, DOMAINS, DCOL, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote } = OA;
 chrome('meta-analysis.html');
 let cmp = 'assist', D = {};
 function render() {
@@ -71,14 +78,16 @@ function render() {
   const rows = [];
   DOMAINS.forEach(x => {
     const st = d.studies.filter(t => t.domain === x[0]).sort((a, b) => a.est - b.est); if (!st.length) return;
-    rows.push({ type: 'head', label: `${x[1]} (k = ${st.length})` });
+    rows.push({ type: 'head', label: `${x[1]} (k = ${new Set(st.map(t => String(t.id).replace(/[ab]$/, ''))).size})` });
     st.forEach(t => rows.push({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col: DCOL[x[0]] }));
     if (st.length > 1) rows.push(poolRow(DOMAINS.length > 1 ? 'Subtotal' : 'Pooled (random effects)', d.by_domain[x[0]], DCOL[x[0]]));
   });
   if (DOMAINS.length > 1) rows.push(poolRow(VIEW === 'all' ? 'Overall (random effects)' : `Overall, ${VIEWS[VIEW].label.toLowerCase()} (random effects)`, d.pooled, 'var(--lead)'));
   forestSVG($('fp'), rows, d.measure, d.favours_low, d.linear);
   $('est').innerHTML = estBoxes(d.pooled, d.measure, d.linear);
-  $('mixNote').hidden = !(d.pooled && d.measure !== 'MD' && Object.keys(d.by_domain || {}).length > 1);
+  const mix = d.pooled && d.measure !== 'MD' && Object.keys(d.by_domain || {}).length > 1;
+  $('mixNote').hidden = !(mix || d.note);
+  $('mixNote').textContent = d.note || 'The overall estimate pools different lesion types (colorectal adenoma, upper-GI neoplasia, prostate cancer); interpret it by category.';
   const base = d.figure || (VIEW === 'all' ? `figures/Forest_${ep}_by_domain${cmp === 'replace' ? '_replace' : ''}` : null);
   $('fpLinks').innerHTML = base ? `R figure: <a href="${base}.pdf">PDF</a> · <a href="${base}.png">PNG</a>` : '';
   const facs = Object.keys(d.subgroups || {});
@@ -94,8 +103,10 @@ $('cmp').querySelectorAll('button').forEach(b => b.onclick = () => { cmp = b.dat
 (async () => {
   D = await load(['map', 'forest']);
   $('maNote').textContent = VIEW === 'ambient' && D.scribes ? D.scribes.meta_note : prelimNote(D);
-  if (VIEW === 'ambient') { $('cmp').hidden = true; }
-  if (VIEW !== 'all') document.querySelector('.pagehead .lede').textContent = DOMAINS.length > 1 ? `${VIEWS[VIEW].label}: categories pooled, then each category separately.` : `${VIEWS[VIEW].label}: pooled estimates.`;
+  if (DOMAINS.length === 1) $('fpTitle').textContent = 'Forest plot';
+  if (VIEW === 'ambient') { $('cmp').hidden = true; $('sgSec').hidden = true; }
+  if (D.scribes && inView('ai scribes and ambient documentation')) { $('effSec').hidden = false; $('effNote').textContent = D.scribes.meta_note; $('eff').innerHTML = effectsTable(D.scribes.effects); }
+  if (VIEW !== 'all') document.querySelector('.pagehead .lede').textContent = DOMAINS.length > 1 ? `${VIEWS[VIEW].label}: categories pooled, then each category separately.` : (VIEW === 'ambient' ? 'Ambient AI: effects reported by the trials, side by side (not pooled yet).' : `${VIEWS[VIEW].label}: pooled estimates.`);
   render();
 })();
 }

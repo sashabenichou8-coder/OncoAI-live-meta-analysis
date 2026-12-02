@@ -38,7 +38,7 @@ const inView = dom => VIEWS[VIEW].keys.includes(dom);
 const DLABEL = Object.fromEntries(ALL_DOMAINS.map(d => [d[0], d[1]]));
 const DCOL = Object.fromEntries(ALL_DOMAINS.map(d => [d[0], `var(${d[2]})`]));
 const BYSLUG = Object.fromEntries(ALL_DOMAINS.map(d => [d[3], d]));
-const ENDPOINTS = { DOCT: 'Documentation time (mean difference, minutes)', BURN: 'Clinician burnout (RR)', DET: 'Detection rate (RR)', RECALL: 'Recall / false positives (RR)', OS: 'Overall survival (HR)', ACU: 'Acute care use (RR)' };
+const ENDPOINTS = { PFI: 'Burnout: work exhaustion (PFI, mean difference)', DET: 'Detection rate (RR)', RECALL: 'Recall / false positives (RR)', OS: 'Overall survival (HR)', ACU: 'Acute care use (RR)' };
 const FACTORS = { AI_type: 'AI type', AI_role: 'Role of AI', Regulatory_cleared: 'Regulatory clearance', Tumortype: 'Tumour type', Publication_period: 'Publication period', Randomization_unit: 'Randomization unit', Blinding: 'Blinding', RoB2_overall: 'Risk of bias (RoB 2)', Centers: 'Centres', Region: 'Region', Sample_over_1000: 'Sample size > 1000', Publication_type: 'Publication type', Industry_funded: 'Industry funding', CONSORT_AI: 'CONSORT-AI reporting' };
 const SWIM = { ai: ['Favours AI', 'var(--mint)'], none: ['No significant difference', 'var(--d1)'], mixed: ['Mixed', 'var(--d4)'], unclear: ['Unclear', 'var(--faint)'], flag: ['Not eligible (to exclude)', 'var(--coral)'] };
 const PAGES = [['index.html', 'Overview'], ['trials.html', 'Trials'], ['meta-analysis.html', 'Meta-analysis'], ['synthesis.html', 'Synthesis'], ['category.html', 'Categories'], ['methods.html', 'Methods'], ['about.html', 'About']];
@@ -144,7 +144,7 @@ function forestSVG(box, rows, measure, favoursLow, linear) {
       const L = Math.log; X = v => x0 + (L(Math.min(hi, Math.max(lo, v))) - L(lo)) / (L(hi) - L(lo)) * (x1 - x0);
       ticks = [0.1, 0.25, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 3, 5, 10].filter(t => t >= lo && t <= hi);
     }
-    const nf = v => linear ? v.toFixed(1) : f2(v);
+    const nf = v => linear ? v.toFixed(hi - lo < 5 ? 2 : 1) : f2(v);
     const wmax = Math.max(1, ...rows.filter(r => r.w).map(r => r.w));
     let s = compact ? rows.map((r, i) => r.type === 'head' ? '' : `<line x1="${X(nul)}" y1="${top + i * rowH + rowH / 2}" x2="${X(nul)}" y2="${top + i * rowH + rowH / 2 + 18}" stroke="var(--faint)" stroke-width="1.5"/>`).join('')
       : `<line x1="${X(nul)}" y1="${top - 8}" x2="${X(nul)}" y2="${H - 44}" stroke="var(--faint)" stroke-width="1.5"/>`;
@@ -177,7 +177,7 @@ function forestSVG(box, rows, measure, favoursLow, linear) {
 }
 /* Show a message instead of a plot: stop the previous plot's resize observer first, otherwise it redraws the old plot */
 function setEmpty(box, html) { if (box._ro) { box._ro.disconnect(); box._ro = null; } box.innerHTML = html; }
-const poolRow = (label, p, col) => p && p.est != null ? { type: 'pool', label, est: p.est, lo: p.lo, hi: p.hi, pi_lo: p.pi_lo, pi_hi: p.pi_hi, col } : { type: 'pool', label };
+const poolRow = (label, p, col) => p && p.est != null ? { type: 'pool', label, est: p.est, lo: p.lo, hi: p.hi, pi_lo: p.pi_lo, pi_hi: p.pi_hi, col } : { type: 'pool', label: /^(Pooled|Subtotal|Overall)/.test(label) ? 'Not pooled' : label };
 const estBoxes = (p, measure, linear) => p && p.est != null ? [
   [`Pooled ${measure}`, linear ? `${p.est.toFixed(1)} [${p.lo.toFixed(1)}, ${p.hi.toFixed(1)}]` : `${f2(p.est)} [${f2(p.lo)}, ${f2(p.hi)}]`], ['Trials', fmt(p.k)], ['p', pfmt(p.p)], ['I²', `${Math.round(p.i2)}%`],
   ...(p.pi_lo != null && p.k >= 3 ? [['95% prediction interval', linear ? `${p.pi_lo.toFixed(1)} to ${p.pi_hi.toFixed(1)}` : `${f2(p.pi_lo)} to ${f2(p.pi_hi)}`]] : [])
@@ -190,9 +190,15 @@ function swimBars(trials) {
   return `<div class="track" style="height:30px;border-radius:10px;overflow:hidden;display:flex;background:color-mix(in srgb,var(--ink) 6%,transparent)">${keys.filter(k => c[k]).map(k => `<i title="${SWIM[k][0]}: ${c[k]}" style="display:block;height:100%;width:${100 * c[k] / n}%;background:${SWIM[k][1]}"></i>`).join('')}</div>
   <div class="chips" style="margin-top:8px">${keys.filter(k => c[k]).map(k => `<span style="font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;margin-right:12px"><span class="dot" style="background:${SWIM[k][1]}"></span>${SWIM[k][0]} <b style="color:var(--ink)">${c[k]}</b></span>`).join('')}</div>`;
 }
+/* side-by-side table of effects reported in incompatible units (not pooled) */
+function effectsTable(effects) {
+  if (!effects || !effects.length) return '';
+  const groups = [...new Set(effects.map(e => e.group))];
+  return groups.map(g => `<h3 style="margin:14px 0 6px">${esc(g)}</h3><div class="tablewrap"><table class="res eff"><thead><tr><th>Trial</th><th>Outcome</th><th>Effect of AI</th><th>Comparison</th></tr></thead><tbody>${effects.filter(e => e.group === g).map(e => `<tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(e.pmid)}/">${esc(e.label)}</a></td><td>${esc(e.measure)}</td><td><b>${esc(e.effect)}</b></td><td>${esc(e.contrast)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+}
 function trialRow(t) {
   const meta = `${t.author}${t.author ? ', ' : ''}${t.journal} · PMID ${t.pmid}${t.n ? ' · ' + fmt(t.n) + (t.n_unit ? ' ' + t.n_unit : '') + ' randomized' : ''}${t.setting ? ' · ' + t.setting : ''}${t.preprint ? ' · preprint' : ''}`;
-  return `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a>${t.in_meta ? '<span class="badge">in meta-analysis</span>' : ''}${t.swim ? `<span class="badge" style="background:color-mix(in srgb,${SWIM[t.swim][1]} 22%,transparent);color:var(--ink)">${SWIM[t.swim][0]}</span>` : ''}</div><div class="m">${esc(meta)}</div>${t.swim_basis ? `<div class="res"><b>Direction of effect:</b> ${esc(t.swim_basis)}</div>` : ''}${t.main_result ? `<div class="res">${t.primary_endpoint ? '<b>' + esc(t.primary_endpoint) + ':</b> ' : ''}${esc(t.main_result)}</div>` : ''}</div><span class="tag"><span class="dot" style="background:${DCOL[t.domain] || 'var(--faint)'}"></span>${esc(DLABEL[t.domain] || t.domain || '')}</span></div>`;
+  return `<div class="row"><span class="y">${esc(t.year)}</span><div><div class="t"><a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(t.pmid)}/" style="color:inherit;text-decoration:none">${esc(t.title)}</a>${t.in_meta ? '<span class="badge">in meta-analysis</span>' : ''}${t.oncology ? '<span class="badge" style="background:color-mix(in srgb,var(--d3) 24%,transparent);color:var(--ink)">oncology</span>' : ''}${t.swim ? `<span class="badge" style="background:color-mix(in srgb,${SWIM[t.swim][1]} 22%,transparent);color:var(--ink)">${SWIM[t.swim][0]}</span>` : ''}</div><div class="m">${esc(meta)}</div>${t.swim_basis ? `<div class="res"><b>Direction of effect:</b> ${esc(t.swim_basis)}</div>` : ''}${t.main_result ? `<div class="res">${t.primary_endpoint ? '<b>' + esc(t.primary_endpoint) + ':</b> ' : ''}${esc(t.main_result)}</div>` : ''}</div><span class="tag"><span class="dot" style="background:${DCOL[t.domain] || 'var(--faint)'}"></span>${esc(DLABEL[t.domain] || t.domain || '')}</span></div>`;
 }
-return { VIEW, VIEWS, ALL_DOMAINS, vurl, inView, store, setEmpty, authorLine, SWIM, swimBars, CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
+return { effectsTable, VIEW, VIEWS, ALL_DOMAINS, vurl, inView, store, setEmpty, authorLine, SWIM, swimBars, CONFIG, DOMAINS, DLABEL, DCOL, BYSLUG, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fmtDate, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow };
 })();

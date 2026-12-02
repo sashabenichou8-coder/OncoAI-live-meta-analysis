@@ -140,3 +140,9 @@ Ces informations s'affichent sur la page *About* (`about.html`). Le numéro PROS
 ## 12. Aperçu local (facultatif)
 
 Le site ne fonctionne pas en double-cliquant sur `index.html` (le navigateur bloque la lecture des fichiers de données). Dans un terminal, dans le dossier du dépôt : `python3 -m http.server`, puis ouvrez <http://localhost:8000>.
+
+## Vues du site et revue compagnon
+
+Un sélecteur sous l'en-tête filtre toutes les pages : **Tout** · **Cancer** (toutes les catégories sauf coloscopie et scribes IA) · **Coloscopie** · **Ambient AI**. La vue est dans l'URL (`?view=cancer`) et mémorisée dans le navigateur.
+
+La vue Ambient AI est une revue compagnon des essais randomisés de scribes IA / ambient AI dans **toutes les spécialités** : `results/scribes.json` (15 essais, deux relecteurs en aveugle, fichiers bruts dans `docs/double_extraction/scribes/`). Les critères sont mesurés dans des unités incompatibles : les effets sont présentés côte à côte, sans méta-analyse.
