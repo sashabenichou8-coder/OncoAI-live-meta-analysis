@@ -44,10 +44,10 @@
 </main>
 <script>
 {
-const { DOMAINS, $, esc, fmt, fill, chrome, load, trialRow, fmtDate } = OA;
+const { VIEW, VIEWS, DOMAINS, $, esc, fmt, fill, chrome, load, trialRow, fmtDate } = OA;
 chrome('trials.html');
-let theme = 'All', shown = 25, rows = [];
 const params = new URLSearchParams(location.hash.slice(1));
+let theme = params.get('theme') || 'All', shown = 25, rows = [];
 function render() {
   const q = $('q').value.trim().toLowerCase(), dom = $('fDom').value, cmp = $('fCmp').value, yr = $('fYear').value, meta = $('fMeta').checked;
   const base = rows.filter(t => (!dom || t.domain === dom) && (!cmp || t.comparison === cmp) && (!yr || String(t.year) === yr) && (!meta || t.in_meta)
@@ -66,7 +66,10 @@ function render() {
   const D = await load(['map']);
   if (!D.map) { $('list').innerHTML = '<div class="row"><span></span><span>No trials yet.</span></div>'; return; }
   rows = D.map.trials;
-  $('stageNote').textContent = `Preliminary: ${rows.length} trials included at title/abstract stage (PubMed, ${fmtDate(D.map.snapshot_date)}), pending full-text and human verification. Results are summarised from the abstracts (not yet verified); only the meta-analysis numbers were checked word for word.`;
+  if (VIEW !== 'all') $('lede').textContent = `Every randomized trial in this view (${VIEWS[VIEW].what}), with its main result as summarised from the abstract.`;
+  $('stageNote').textContent = VIEW === 'ambient' ? `Companion review: ${rows.length} randomized trials of ambient AI scribes or AI-drafted documentation in any specialty (PubMed, ${fmtDate(D.scribes.snapshot_date)}), each selected and extracted independently by two AI agents; not yet verified by humans.` : `Preliminary: ${rows.length} trials included at title/abstract stage (PubMed, ${fmtDate(D.map.snapshot_date)}), pending full-text and human verification. Results are summarised from the abstracts (not yet verified); only the meta-analysis numbers were checked word for word.`;
+  if (DOMAINS.length === 1) $('fDom').closest('label').hidden = true;
+  if (VIEW === 'ambient') $('fCmp').closest('label').hidden = true;
   fill($('fDom'), [['', 'All categories'], ...DOMAINS.map(d => [d[0], `${d[1]} (${rows.filter(t => t.domain === d[0]).length})`])]);
   const years = [...new Set(rows.map(t => t.year))].sort((a, b) => b - a);
   fill($('fYear'), [['', 'All years'], ...years.map(y => [String(y), `${y} (${rows.filter(t => t.year === y).length})`])]);

@@ -26,7 +26,7 @@
     <div>
       <div class="pill" id="stage">Preliminary map</div>
       <h1 id="headline">Randomized trials of AI in cancer care</h1>
-      <p class="lede">A living systematic review and meta-analysis of randomized controlled trials that test an artificial-intelligence tool in clinical cancer care against care without it.</p>
+      <p class="lede" id="lede">A living systematic review and meta-analysis of randomized controlled trials that test an artificial-intelligence tool in clinical cancer care against care without it.</p>
       <div class="figs" id="figs"></div>
       <p class="note" id="stageNote"></p>
     </div>
@@ -35,59 +35,107 @@
       <div class="cols" id="cols"></div>
     </div>
   </div>
-  <div class="glass panel" style="margin-top:20px">
-    <h3>Where the evidence sits along the care pathway</h3>
-    <div class="mapfig" id="mapfig" role="img" aria-label="Number of included trials at each step of the cancer care pathway"></div>
+  <div class="glass panel" style="margin-top:20px" id="mapPanel">
+    <h3 id="mapTitle">Where the evidence sits along the care pathway</h3>
+    <div class="mapfig" id="mapfig" role="img" aria-label="Number of included trials at each step of the care pathway"></div>
+    <div id="themes" hidden></div>
   </div>
 </section>
 <section class="wrap">
-  <div class="sec-head"><div><h2>Categories</h2><p class="note">Each category has its own page with its trials and meta-analysis.</p></div><a href="meta-analysis.html">All categories pooled →</a></div>
+  <div class="sec-head"><div><h2 id="cardsTitle">Categories</h2><p class="note" id="cardsNote">Each category has its own page with its trials and meta-analysis.</p></div><a href="meta-analysis.html" id="cardsLink">All categories pooled →</a></div>
   <div class="cards" id="cards"></div>
 </section>
 </main>
 <script>
 {
-const { DOMAINS, DCOL, $, esc, fmt, f2, fmtDate, chrome, load } = OA;
+const { VIEW, VIEWS, DOMAINS, DCOL, $, esc, fmt, f2, fmtDate, chrome, load } = OA;
 chrome('index.html');
+const HEAD = {
+  all: n => `${n} randomized trials of AI in cancer care and clinical documentation`,
+  cancer: n => `${n} randomized trials of AI in cancer care`,
+  colonoscopy: n => `${n} randomized trials of AI in colonoscopy`,
+  ambient: n => `${n} randomized trials of ambient AI scribes`
+};
+const LEDE = {
+  all: 'A living systematic review and meta-analysis of randomized controlled trials that test an artificial-intelligence tool in clinical care against care without it: every cancer category, AI during colonoscopy, and a companion review of ambient AI scribes across all of medicine.',
+  cancer: 'Randomized controlled trials of AI in the care of people with cancer, from screening to follow-up. Colonoscopy (precancerous lesions) and AI scribes are shown in their own views.',
+  colonoscopy: 'Randomized controlled trials of AI during colonoscopy (computer-aided detection and characterisation of adenomas and polyps): precancerous colorectal lesions, the largest body of randomized evidence for AI in gastroenterology.',
+  ambient: 'Companion review: randomized controlled trials of ambient AI scribes and AI-drafted clinical documentation in any medical specialty, because no oncology-specific trial exists yet.'
+};
 (async () => {
   const D = await load(['map', 'forest']);
   const em = D.map; if (!em) return;
-  const trials = em.trials, n = trials.length;
+  const trials = em.trials, n = trials.length, single = DOMAINS.length === 1;
   const byDom = Object.fromEntries(DOMAINS.map(d => [d[0], trials.filter(t => t.domain === d[0]).length]));
-  $('stage').textContent = 'Preliminary map · ' + fmtDate(em.snapshot_date);
-  $('stageNote').textContent = em.stage;
-  $('headline').textContent = `${n} randomized trials of AI in cancer care`;
-  const det = D.forest && D.forest.assist && D.forest.assist.DET;
-  const lastYear = Math.max(...trials.map(t => t.year || 0));
-  $('figs').innerHTML = [[fmt(n), 'trials included'], [fmt(em.prisma.meta_included), 'in the meta-analysis'],
-    [det && det.pooled ? f2(det.pooled.est) : '—', det && det.by_domain && det.by_domain[DOMAINS[0][0]] ? `pooled RR, lesion detection (${det.by_domain[DOMAINS[0][0]].k}/${det.pooled.k} adenoma)` : 'pooled RR, lesion detection'], [fmt(byDom['radiotherapy']), byDom['radiotherapy'] === 1 ? 'trial in radiotherapy' : 'trials in radiotherapy']]
-    .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-  const years = []; for (let y = 2019; y <= lastYear; y++) years.push(y);
+  const snap = VIEW === 'ambient' && D.scribes ? D.scribes.snapshot_date : em.snapshot_date;
+  $('stage').textContent = (VIEW === 'ambient' ? 'Companion review · ' : 'Preliminary map · ') + fmtDate(snap);
+  $('stageNote').textContent = VIEW === 'ambient' && D.scribes ? D.scribes.stage : em.stage;
+  $('headline').textContent = HEAD[VIEW](n);
+  $('lede').textContent = LEDE[VIEW];
+  const F = D.forest && D.forest.assist || {}, det = F.DET, inMeta = trials.filter(t => t.in_meta).length;
+  const lastYear = Math.max(...trials.map(t => t.year || 0)), firstYear = Math.min(2019, ...trials.map(t => t.year || 9999));
+  const pts = trials.reduce((s, t) => s + (t.n || 0), 0);
+  let figs;
+  if (VIEW === 'ambient') {
+    const dt = F.DOCT && F.DOCT.pooled, enc = trials.reduce((s, t) => s + (t.n_encounters || 0), 0);
+    figs = [[fmt(n), 'randomized trials'], [fmt(pts), 'clinicians randomized'], [dt && dt.est != null ? `${dt.est.toFixed(1)} min` : '—', dt && dt.est != null ? `pooled difference, documentation time (${dt.k} trials)` : 'documentation time: not pooled yet'], [fmt(trials.filter(t => t.swim === 'ai').length), 'favour AI on the primary outcome']];
+  } else {
+    figs = [[fmt(n), 'trials included'], [fmt(inMeta), 'in the meta-analysis'],
+      [det && det.pooled && det.pooled.est ? f2(det.pooled.est) : '—', VIEW === 'all' && det && det.by_domain && det.by_domain[DOMAINS[0][0]] ? `pooled RR, lesion detection (${det.by_domain[DOMAINS[0][0]].k}/${det.pooled.k} adenoma)` : `pooled RR, lesion detection${det && det.pooled ? ` (${det.pooled.k} trials)` : ''}`],
+      VIEW === 'all' ? [fmt((D.scribes && D.scribes.trials || []).length), 'ambient AI trials (all medicine)'] : VIEW === 'cancer' ? [fmt(byDom['radiotherapy']), byDom['radiotherapy'] === 1 ? 'trial in radiotherapy' : 'trials in radiotherapy'] : [fmt(pts), 'patients randomized']];
+  }
+  $('figs').innerHTML = figs.map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  const years = []; for (let y = firstYear; y <= lastYear; y++) years.push(y);
   const cnt = years.map(y => trials.filter(t => t.year === y).length), max = Math.max(1, ...cnt);
   $('cols').innerHTML = years.map((y, i) => `<div class="col${i === years.length - 1 ? ' last' : ''}"><em>${cnt[i]}</em><i style="height:${Math.max(2, 80 * cnt[i] / max)}%"></i><small>${$('cols').clientWidth / years.length < 52 ? "'" + String(y).slice(2) : y}</small></div>`).join('');
-  const box = $('mapfig');
-  const draw = () => {
-    const W = box.clientWidth, H = box.clientHeight, mx = Math.max(1, ...Object.values(byDom)), vertical = W < 640, k = DOMAINS.length;
-    const rMax = vertical ? Math.min(46, H / k / 2 - 4) : Math.min(78, W / k / 2 - 10), r = v => v ? 7 + (rMax - 7) * Math.sqrt(v / mx) : 5;
-    let s = '';
-    DOMAINS.forEach((d, i) => {
-      const v = byDom[d[0]] || 0, col = `var(${d[2]})`, x = vertical ? 60 : (W / k) * (i + .5), y = vertical ? (H / k) * (i + .5) : H * .44;
-      if (i < k - 1) s += `<line x1="${x}" y1="${y}" x2="${vertical ? 60 : (W / k) * (i + 1.5)}" y2="${vertical ? (H / k) * (i + 1.5) : y}" stroke="var(--faint)" stroke-width="2" stroke-dasharray="3 6"/>`;
-      s += `<a href="category.html#${d[3]}"><circle cx="${x}" cy="${y}" r="${r(v) + 8}" fill="${col}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r(v)}" fill="${col}" opacity="${v ? .9 : .35}"/>`;
-      if (vertical) s += `<text x="${60 + rMax + 22}" y="${y - 2}" font-size="22" font-weight="800">${v}</text><text x="${60 + rMax + 22}" y="${y + 18}" font-size="14" style="fill:var(--mute)">${esc(d[1])}</text>`;
-      else {
-        const parts = d[1].split(/ & |: /), ly = H * .44 + rMax + 30;
-        s += `<text x="${x}" y="${y - r(v) - 14}" text-anchor="middle" font-size="24" font-weight="800">${v}</text><text x="${x}" y="${ly}" text-anchor="middle" font-size="14" style="fill:var(--mute)">${parts.map((t, j) => `<tspan x="${x}" dy="${j ? 18 : 0}">${esc(t)}${j < parts.length - 1 ? (d[1].includes(':') ? ':' : ' &amp;') : ''}</tspan>`).join('')}</text>`;
-      }
-      s += '</a>';
-      if (v <= 1) s += `<text x="${vertical ? 60 + rMax + 22 : x}" y="${vertical ? y + 38 : H * .44 + rMax + 70}" ${vertical ? '' : 'text-anchor="middle"'} font-size="13" font-weight="700" style="fill:var(--coral)">evidence gap</text>`;
-    });
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  };
-  new ResizeObserver(draw).observe(box);
+  const themes = {}; trials.forEach(t => themes[t.theme || 'Other'] = (themes[t.theme || 'Other'] || 0) + 1);
+  const themeList = Object.entries(themes).sort((a, b) => b[1] - a[1]);
+  if (single) {
+    /* one category: the pathway map has nothing to compare, show what the trials test instead */
+    $('mapfig').hidden = true; $('themes').hidden = false;
+    $('mapTitle').textContent = VIEW === 'ambient' ? 'What the trials test' : 'What the trials test in colonoscopy';
+    const mx = Math.max(...themeList.map(x => x[1]));
+    $('themes').innerHTML = themeList.map(([t, c]) => `<a class="hbar" href="trials.html#theme=${encodeURIComponent(t)}" style="color:var(--ink);text-decoration:none"><span>${esc(t)}</span><i style="width:${100 * c / mx}%"></i><b>${c}</b></a>`).join('');
+  } else {
+    const box = $('mapfig');
+    const draw = () => {
+      const W = box.clientWidth, H = box.clientHeight, mx = Math.max(1, ...Object.values(byDom)), vertical = W < 640, k = DOMAINS.length;
+      const rMax = vertical ? Math.min(46, H / k / 2 - 4) : Math.min(78, W / k / 2 - 10), r = v => v ? 7 + (rMax - 7) * Math.sqrt(v / mx) : 5;
+      let s = '';
+      DOMAINS.forEach((d, i) => {
+        const v = byDom[d[0]] || 0, col = `var(${d[2]})`, x = vertical ? 60 : (W / k) * (i + .5), y = vertical ? (H / k) * (i + .5) : H * .44;
+        if (i < k - 1) s += `<line x1="${x}" y1="${y}" x2="${vertical ? 60 : (W / k) * (i + 1.5)}" y2="${vertical ? (H / k) * (i + 1.5) : y}" stroke="var(--faint)" stroke-width="2" stroke-dasharray="3 6"/>`;
+        s += `<a href="category.html#${d[3]}"><circle cx="${x}" cy="${y}" r="${r(v) + 8}" fill="${col}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r(v)}" fill="${col}" opacity="${v ? .9 : .35}"/>`;
+        if (vertical) s += `<text x="${60 + rMax + 22}" y="${y - 2}" font-size="22" font-weight="800">${v}</text><text x="${60 + rMax + 22}" y="${y + 18}" font-size="14" style="fill:var(--mute)">${esc(d[1])}</text>`;
+        else {
+          const parts = d[1].split(/ & |: /), ly = H * .44 + rMax + 30;
+          s += `<text x="${x}" y="${y - r(v) - 14}" text-anchor="middle" font-size="24" font-weight="800">${v}</text><text x="${x}" y="${ly}" text-anchor="middle" font-size="14" style="fill:var(--mute)">${parts.map((t, j) => `<tspan x="${x}" dy="${j ? 18 : 0}">${esc(t)}${j < parts.length - 1 ? (d[1].includes(':') ? ':' : ' &amp;') : ''}</tspan>`).join('')}</text>`;
+        }
+        s += '</a>';
+        if (v <= 1) s += `<text x="${vertical ? 60 + rMax + 22 : x}" y="${vertical ? y + 38 : H * .44 + rMax + 70}" ${vertical ? '' : 'text-anchor="middle"'} font-size="13" font-weight="700" style="fill:var(--coral)">evidence gap</text>`;
+      });
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    };
+    new ResizeObserver(draw).observe(box);
+  }
+  if (single) {
+    $('cardsTitle').textContent = 'Main results';
+    $('cardsNote').textContent = VIEW === 'ambient' ? 'Pooled where at least two trials report the same outcome; otherwise the direction of each primary outcome.' : 'Pooled lesion detection and the trials synthesised narratively.';
+    $('cardsLink').textContent = 'Full meta-analysis →';
+    const eps = Object.entries(F).filter(([, d]) => d.pooled && d.pooled.est != null);
+    const sw = k => trials.filter(t => !t.in_meta && t.swim === k).length, nm = trials.filter(t => !t.in_meta).length;
+    const cards = eps.map(([ep, d]) => { const lin = !!d.linear, p = d.pooled, v = x => lin ? x.toFixed(1) : f2(x);
+      return `<a class="cat glass" href="meta-analysis.html" style="--c:var(--vtint)"><h3>${esc(d.label || ep)}</h3><div class="k">${v(p.est)}<small>${esc(lin ? (d.unit || '') + ' (mean difference)' : 'risk ratio')}</small></div><div class="r">95% CI <b>${v(p.lo)} to ${v(p.hi)}</b> · ${p.k} trials · I² ${Math.round(p.i2)}%</div></a>`; });
+    cards.push(`<a class="cat glass" href="synthesis.html" style="--c:var(--mint)"><h3>Narrative synthesis</h3><div class="k">${nm}<small>${nm === 1 ? 'trial' : 'trials'}</small></div><div class="r"><b>${sw('ai')}</b> favour AI · <b>${sw('none')}</b> no significant difference · <b>${sw('mixed') + sw('unclear')}</b> mixed or unclear</div></a>`);
+    cards.push(`<a class="cat glass" href="trials.html" style="--c:var(--faint)"><h3>All trials</h3><div class="k">${n}<small>trials</small></div><div class="r">${themeList.slice(0, 3).map(([t, c]) => `${esc(t)} <b>${c}</b>`).join(' · ')}</div></a>`);
+    $('cards').innerHTML = cards.join('');
+    return;
+  }
   $('cards').innerHTML = DOMAINS.map(d => {
-    const b = det && det.by_domain && det.by_domain[d[0]], inMeta = trials.filter(t => t.domain === d[0] && t.in_meta).length;
-    const r = b && b.est ? `Detection rate: <b>RR ${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]</b>, ${b.k} trials` : inMeta ? `${inMeta} trial in the meta-analysis; not enough to pool` : byDom[d[0]] ? 'No common endpoint to pool yet' : 'No eligible trial yet';
+    const b = det && det.by_domain && det.by_domain[d[0]], inM = trials.filter(t => t.domain === d[0] && t.in_meta).length;
+    const dt = d[3] === 'scribes' && F.DOCT && F.DOCT.pooled;
+    const r = dt && dt.est != null ? `Documentation time: <b>${dt.est.toFixed(1)} min [${dt.lo.toFixed(1)}, ${dt.hi.toFixed(1)}]</b>, ${dt.k} trials · all of medicine`
+      : b && b.est ? `Detection rate: <b>RR ${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]</b>, ${b.k} trials` : inM ? `${inM} trial in the meta-analysis; not enough to pool` : byDom[d[0]] ? 'No common endpoint to pool yet' : 'No eligible trial yet';
     return `<a class="cat glass" href="category.html#${d[3]}" style="--c:${DCOL[d[0]]}"><h3>${esc(d[1])}</h3><div class="k">${byDom[d[0]]}<small>${byDom[d[0]] === 1 ? 'trial' : 'trials'}</small></div><div class="r">${r}</div></a>`;
   }).join('');
 })();

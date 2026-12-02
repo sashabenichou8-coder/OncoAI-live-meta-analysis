@@ -316,6 +316,10 @@ for (cmp in names(comparisons)) {
       dd <- de[de$Domain == dm, , drop = FALSE]
       if (nrow(dd) > 0) fdat$by_domain[[dm]] <- c(list(k = nrow(dd)), ci_list(fit_re(dd)))
     }
+    # Site views: "cancer" = every cancer category except precancerous colonoscopy (and AI scribes)
+    dv <- de[!(de$Domain %in% c("precancerous colorectal lesions (colonoscopy)", "ai scribes and ambient documentation")), , drop = FALSE]
+    fv <- fit_re(dv)
+    fdat$by_view <- list(cancer = if (is.null(fv)) list(k = nrow(dv)) else ci_list(fv))
     ep_out <- list(label = endpoints[[ep]]$label, measure = endpoints[[ep]]$measure,
                    k = nrow(de), pooled = pooled_list(fit, de), by_domain = list())
 

@@ -30,7 +30,7 @@
 <section style="padding-top:0">
   <div class="glass panel">
     <div class="sec-head" style="margin-bottom:10px"><div><h3>Meta-analysis in this category</h3><p class="note" id="maNote"></p></div>
-      <div class="seg" id="cmp"><button data-c="assist" aria-pressed="true">AI-assisted</button><button data-c="replace" aria-pressed="false">AI replacing a human step</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="ep" aria-label="Outcome" hidden></select><div class="seg" id="cmp"><button data-c="assist" aria-pressed="true">AI-assisted</button><button data-c="replace" aria-pressed="false">AI replacing a human step</button></div></div></div>
     <div class="est" id="est"></div>
     <div class="fwrap" id="fp"></div>
   </div>
@@ -53,7 +53,7 @@
 </main>
 <script>
 {
-const { setEmpty, swimBars, DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
+const { VIEW, ENDPOINTS, fill, setEmpty, swimBars, DOMAINS, DCOL, BYSLUG, $, esc, fmt, f2, chrome, load, forestSVG, poolRow, estBoxes, prelimNote, trialRow } = OA;
 chrome('category.html');
 const LEDE = {
   colonoscopy: 'AI during colonoscopy to detect or characterise adenomas and polyps: precancerous colorectal lesions, kept apart from cancer screening.',
@@ -61,32 +61,38 @@ const LEDE = {
   diagnosis: 'AI that guides diagnosis and staging, such as targeted prostate biopsy or skin-lesion classification.',
   radiotherapy: 'AI in radiotherapy: auto-contouring, treatment planning and adaptive workflows.',
   systemic: 'AI that drives treatment decisions and procedures: risk prediction and decision support around systemic treatment and surgery, intra-procedural guidance (ablation margins, augmented-reality surgery).',
-  scribes: 'AI scribes and ambient AI that listen to the consultation and draft clinical documentation, to reduce documentation burden and free time for patients.',
+  scribes: 'Companion review across all of medicine: ambient AI scribes that listen to the consultation and draft the note, and generative AI that drafts other clinical documentation (replies to patient messages, letters). No oncology-specific randomized trial exists yet, so the evidence comes from other specialties.',
   supportive: 'AI tools for patients and care teams during and after treatment: chatbots, language models, apps, symptom management.'
 };
 let D = {}, cmp = 'assist';
-function render() {
-  const key = (location.hash.slice(1) || 'colonoscopy'), dm = BYSLUG[key] || DOMAINS[0], col = DCOL[dm[0]];
+function render(keepEp) {
+  if (!keepEp) $('ep').value = '';
+  const key = location.hash.slice(1), dm = DOMAINS.find(d => d[3] === key) || DOMAINS[0], col = DCOL[dm[0]];
+  $('pick').hidden = DOMAINS.length === 1;
   $('pick').innerHTML = DOMAINS.map(d => `<a class="chip" href="#${d[3]}" aria-pressed="${d === dm}" style="text-decoration:none">${esc(d[1])}</a>`).join('');
   document.title = `${dm[1]} · OncoAI Live`;
   $('title').textContent = dm[1]; $('lede').textContent = LEDE[dm[3]];
   $('allLink').href = `trials.html#category=${dm[3]}`;
   const trials = D.map ? D.map.trials.filter(t => t.domain === dm[0]) : [];
-  const F = D.forest && D.forest[cmp] && D.forest[cmp].DET, b = F && F.by_domain && F.by_domain[dm[0]];
+  const FC = (D.forest && D.forest[cmp]) || {}, eps = Object.keys(FC).filter(k => FC[k].studies.some(t => t.domain === dm[0]));
+  fill($('ep'), eps.length ? eps.map(k => [k, ENDPOINTS[k] || k]) : [['', '']]); $('ep').hidden = eps.length < 2;
+  $('cmp').hidden = dm[3] === 'scribes';
+  const F = FC[$('ep').value], b = F && F.by_domain && F.by_domain[dm[0]], lin = F && F.linear, v = x => lin ? x.toFixed(1) : f2(x);
+  const what = F ? (lin ? `pooled ${(F.label || '').toLowerCase()} (${F.unit || 'MD'})` : `pooled RR, ${(F.label || 'lesion detection').toLowerCase()}`) : 'pooled estimate';
   const inMeta = trials.filter(t => t.in_meta).length;
   $('figs').innerHTML = [[fmt(trials.length), trials.length === 1 ? 'trial included' : 'trials included'], [fmt(inMeta), 'in the meta-analysis'],
-    [b && b.est ? f2(b.est) : '—', 'pooled RR, lesion detection'], [b && b.est ? Math.round(b.i2) + '%' : '—', 'heterogeneity (I²)']]
+    [b && b.est != null ? v(b.est) : '—', what], [b && b.est != null ? Math.round(b.i2) + '%' : '—', 'heterogeneity (I²)']]
     .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-  $('maNote').textContent = prelimNote(D);
+  $('maNote').textContent = dm[3] === 'scribes' && D.scribes ? D.scribes.meta_note : prelimNote(D);
   const st = F ? F.studies.filter(t => t.domain === dm[0]).sort((a, c) => a.est - c.est) : [];
   if (!st.length) {
     $('est').innerHTML = '';
-    setEmpty($('fp'), `<div class="empty">No pooled analysis for this category yet: ${!trials.length ? 'no eligible trial yet.' : cmp === 'replace' ? 'no trial in this category compares AI replacing a human step on detection rate.' : 'the included trials do not share a common endpoint with extracted effect sizes (detection rate). Their individual results are listed below.'}</div>`);
+    setEmpty($('fp'), `<div class="empty">No pooled analysis for this category yet: ${!trials.length ? 'no eligible trial yet.' : cmp === 'replace' ? 'no trial in this category compares AI replacing a human step on detection rate.' : 'the included trials do not share a common endpoint with extracted effect sizes. Their individual results are listed below.'}</div>`);
   } else {
     const rows = st.map(t => ({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col }));
     rows.push(poolRow(st.length > 1 ? 'Pooled (random effects)' : 'Single trial, not pooled', st.length > 1 ? b : null, col));
-    forestSVG($('fp'), rows, F.measure, F.favours_low);
-    $('est').innerHTML = estBoxes(b, F.measure);
+    forestSVG($('fp'), rows, F.measure, F.favours_low, lin);
+    $('est').innerHTML = estBoxes(b, F.measure, lin);
   }
   $('swim').innerHTML = swimBars(trials.filter(t => !t.in_meta));
   const ctx = D.map && D.map.context && D.map.context[dm[0]];
@@ -95,6 +101,7 @@ function render() {
   $('list').innerHTML = trials.map(trialRow).join('') || '<div class="row"><span></span><span>No trial in this category yet.</span></div>';
 }
 $('cmp').querySelectorAll('button').forEach(x => x.onclick = () => { cmp = x.dataset.c; $('cmp').querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); render(); });
+$('ep').addEventListener('change', () => render(true));
 addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
 (async () => { D = await load(['map', 'forest']); render(); })();
 }

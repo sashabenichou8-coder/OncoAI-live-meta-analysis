@@ -43,7 +43,7 @@
 </main>
 <script>
 {
-const { SWIM, swimBars, DOMAINS, DCOL, $, esc, fmt, fill, chrome, load, trialRow } = OA;
+const { VIEW, SWIM, swimBars, DOMAINS, DCOL, $, esc, fmt, fill, chrome, load, trialRow } = OA;
 chrome('synthesis.html');
 let rows = [], dir = '';
 function render() {
@@ -64,6 +64,7 @@ function render() {
   $('figs').innerHTML = [[fmt(rows.length), 'trials synthesised narratively'], [fmt(c('ai')), 'favour AI'], [fmt(c('none')), 'no significant difference'], [fmt(c('mixed') + c('unclear')), 'mixed or unclear']]
     .map(f => `<div class="fig1 glass"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
   $('bycat').innerHTML = DOMAINS.map(d => { const t = rows.filter(x => x.domain === d[0]); return `<div class="catrow"><a href="category.html#${d[3]}" style="display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-weight:600"><span class="dot" style="background:${DCOL[d[0]]}"></span>${esc(d[1])} <span style="color:var(--mute);font-weight:500">(${t.length})</span></a><div>${swimBars(t)}</div></div>`; }).join('');
+  if (DOMAINS.length === 1) $('fDom').closest('label').hidden = true;
   fill($('fDom'), [['', 'All categories'], ...DOMAINS.map(d => [d[0], `${d[1]} (${rows.filter(t => t.domain === d[0]).length})`])]);
   $('fDom').addEventListener('change', render);
   render();

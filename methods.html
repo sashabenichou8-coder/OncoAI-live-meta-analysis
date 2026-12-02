@@ -135,6 +135,7 @@
   <p class="note" style="margin-top:12px">These checks were performed by independent AI agents working blinded to each other, with adjudication by the coordinating reviewer. Double human screening and extraction on full texts remain required before publication.</p>
 </section>
 <style>
+.amb-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:700px){.amb-flow{grid-template-columns:minmax(0,1fr)}}
 .qc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .qc .glass{padding:16px;display:flex;flex-direction:column;gap:6px}
 .qc .k{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -143,6 +144,18 @@
 @media(max-width:900px){.qc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.qc{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section id="ambient">
+  <h2 style="margin-bottom:6px">Companion review: ambient AI scribes across medicine</h2>
+  <p class="note" style="margin:0 0 14px">No randomized trial of ambient AI scribes has been run in a cancer population, so this part is a separate review covering every specialty. It feeds the <a href="index.html?view=ambient">Ambient AI view</a> and does not enter the oncology PRISMA flow above.</p>
+  <div class="pico" style="margin-bottom:12px">
+    <div class="glass"><b>Population</b><p>Clinicians (and their patients) in any medical specialty and care setting.</p></div>
+    <div class="glass"><b>Intervention</b><p>Ambient AI scribes that listen to the consultation and draft the note, or generative AI drafting other clinical documentation (patient-message replies, letters, summaries) in real care.</p></div>
+    <div class="glass"><b>Comparator</b><p>Usual documentation (no AI scribe), or another scribe product in head-to-head trials.</p></div>
+    <div class="glass"><b>Outcomes</b><p>Documentation time (mean difference, minutes), clinician burnout, note quality, patient experience.</p></div>
+    <div class="glass"><b>Design</b><p>Randomized trials (parallel, cluster, crossover, stepped-wedge), English, from 2010; preprints indexed in PubMed flagged.</p></div>
+  </div>
+  <div class="glass panel" id="ambFlow"><p class="note">Loading…</p></div>
+</section>
 <section>
   <h2 style="margin-bottom:12px">Search, synthesis and updates</h2>
   <div class="glass panel prose">
@@ -164,8 +177,9 @@ const isNum = v => typeof v === 'number' && isFinite(v);
 const n = v => isNum(v) ? fmt(v) : '—';
 (async () => {
   const D = await load(['map', 'state', 'decisions']);
+  D.map = D.mapAll || D.map; /* the oncology PRISMA flow does not change with the site view */
   (() => {
-    const m = D.map || {}, sr = m.screening_reliability, dr = m.det_reliability, wr = m.swim_reliability;
+    const m = D.mapAll || D.map || {}, sr = m.screening_reliability, dr = m.det_reliability, wr = m.swim_reliability;
     const pc = (a, b) => Math.round(100 * a / b) + '%';
     const cards = [];
     if (sr) cards.push(['Title/abstract screening', `${pc(sr.agreements, sr.double_screened)}`, `${OA.fmt(sr.agreements)} of ${OA.fmt(sr.double_screened)} records screened by both AI screeners agreed; ${sr.conflicts} conflicts adjudicated.`]);
@@ -175,6 +189,20 @@ const n = v => isNum(v) ? fmt(v) : '—';
     OA.$('qc').innerHTML = cards.map(c => `<div class="glass"><span class="t">${OA.esc(c[0])}</span><span class="k">${OA.esc(c[1])}</span><p>${OA.esc(c[2])}</p></div>`).join('');
   })();
 
+
+  /* companion review flow (results/scribes.json) */
+  (() => {
+    const sc = D.scribes, box = $('ambFlow'); if (!box) return;
+    if (!sc || !sc.prisma) { box.innerHTML = '<p class="note">The companion review data could not be loaded.</p>'; return; }
+    const p = sc.prisma, r = sc.reliability || {};
+    const step = (t, v, s) => `<div class="pb${t === 'fin' ? ' fin' : ''}"><span class="h">${OA.esc(v[0])}</span><b>${OA.fmt(v[1])}</b>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+    box.innerHTML = `<div class="amb-flow">
+      ${step('', ['Records identified (PubMed, ClinicalTrials.gov, snowballing)', p.identified], OA.esc(p.identified_note || ''))}
+      ${step('', ['Reports assessed (abstract, full text where open)', p.assessed], (p.excluded_reasons || []).map(x => `${OA.esc(x[0])}: ${x[1]}`).join(' · '))}
+      ${step('fin', ['Randomized trials included', p.included], `${OA.fmt(p.pooled_doct || 0)} pooled for documentation time · ${OA.fmt(p.pooled_burn || 0)} for burnout`)}
+    </div>
+    <p class="note" style="margin-top:12px">${OA.esc(r.text || '')}</p>`;
+  })();
   const dia = $('prismaDia');
   const map = D.map, q = map && map.prisma;
   if (!q) { dia.innerHTML = '<div class="pf-warn"><b>The flow diagram cannot be drawn:</b> results/evidence_map.json could not be loaded.</div>'; return; }

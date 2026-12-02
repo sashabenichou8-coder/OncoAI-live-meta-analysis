@@ -51,7 +51,7 @@
 </main>
 <script>
 {
-const { setEmpty, DOMAINS, DCOL, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote } = OA;
+const { VIEW, VIEWS, setEmpty, DOMAINS, DCOL, ENDPOINTS, FACTORS, $, esc, fmt, f2, pfmt, slug, fill, chrome, load, forestSVG, poolRow, estBoxes, prelimNote } = OA;
 chrome('meta-analysis.html');
 let cmp = 'assist', D = {};
 function render() {
@@ -63,34 +63,41 @@ function render() {
     setEmpty($('fp'), '<div class="empty">No extracted effect sizes for this comparison yet.</div>');
     setEmpty($('sg'), '<div class="empty">Subgroup estimates appear with the first analysis.</div>'); $('fpLinks').textContent = ''; return;
   }
-  const line = (label, col, b, link) => `<tr${col ? '' : ' class="all"'}><td>${col ? `<span class="dot" style="background:${col}"></span>` : ''}${link ? `<a href="${link}">${esc(label)}</a>` : esc(label)}</td><td>${fmt(b ? b.k : 0)}</td><td>${b && b.est ? `${f2(b.est)} [${f2(b.lo)}, ${f2(b.hi)}]` : (b && b.k === 1 ? 'single trial' : '—')}</td><td>${b && b.est ? pfmt(b.p) : '—'}</td><td>${b && b.est ? Math.round(b.i2) + '%' : '—'}</td></tr>`;
+  const v = x => d.linear ? x.toFixed(1) : f2(x);
+  const line = (label, col, b, link) => `<tr${col ? '' : ' class="all"'}><td>${col ? `<span class="dot" style="background:${col}"></span>` : ''}${link ? `<a href="${link}">${esc(label)}</a>` : esc(label)}</td><td>${fmt(b ? b.k : 0)}</td><td>${b && b.est != null ? `${v(b.est)} [${v(b.lo)}, ${v(b.hi)}]` : (b && b.k === 1 ? 'single trial' : '—')}</td><td>${b && b.est != null ? pfmt(b.p) : '—'}</td><td>${b && b.est != null ? Math.round(b.i2) + '%' : '—'}</td></tr>`;
   $('tbl').innerHTML = `<thead><tr><th>Category</th><th>Trials</th><th>${esc(d.measure)} [95% CI]</th><th>p</th><th>I²</th></tr></thead><tbody>`
-    + line('All categories', null, d.pooled || { k: d.studies.length })
+    + (DOMAINS.length > 1 ? line(VIEW === 'all' ? 'All categories' : VIEWS[VIEW].label, null, d.pooled || { k: d.studies.length }) : '')
     + DOMAINS.map(x => line(x[1], DCOL[x[0]], d.by_domain && d.by_domain[x[0]], `category.html#${x[3]}`)).join('') + '</tbody>';
   const rows = [];
   DOMAINS.forEach(x => {
     const st = d.studies.filter(t => t.domain === x[0]).sort((a, b) => a.est - b.est); if (!st.length) return;
     rows.push({ type: 'head', label: `${x[1]} (k = ${st.length})` });
     st.forEach(t => rows.push({ type: 'study', label: t.label, est: t.est, lo: t.lo, hi: t.hi, w: t.weight, col: DCOL[x[0]] }));
-    if (st.length > 1) rows.push(poolRow('Subtotal', d.by_domain[x[0]], DCOL[x[0]]));
+    if (st.length > 1) rows.push(poolRow(DOMAINS.length > 1 ? 'Subtotal' : 'Pooled (random effects)', d.by_domain[x[0]], DCOL[x[0]]));
   });
-  rows.push(poolRow('Overall (random effects)', d.pooled, 'var(--lead)'));
-  forestSVG($('fp'), rows, d.measure, d.favours_low);
-  $('est').innerHTML = estBoxes(d.pooled, d.measure);
-  $('mixNote').hidden = !(d.pooled && Object.keys(d.by_domain || {}).length > 1);
-  const base = `figures/Forest_${ep}_by_domain${cmp === 'replace' ? '_replace' : ''}`;
-  $('fpLinks').innerHTML = `R figure: <a href="${base}.pdf">PDF</a> · <a href="${base}.png">PNG</a>`;
+  if (DOMAINS.length > 1) rows.push(poolRow(VIEW === 'all' ? 'Overall (random effects)' : `Overall, ${VIEWS[VIEW].label.toLowerCase()} (random effects)`, d.pooled, 'var(--lead)'));
+  forestSVG($('fp'), rows, d.measure, d.favours_low, d.linear);
+  $('est').innerHTML = estBoxes(d.pooled, d.measure, d.linear);
+  $('mixNote').hidden = !(d.pooled && d.measure !== 'MD' && Object.keys(d.by_domain || {}).length > 1);
+  const base = d.figure || (VIEW === 'all' ? `figures/Forest_${ep}_by_domain${cmp === 'replace' ? '_replace' : ''}` : null);
+  $('fpLinks').innerHTML = base ? `R figure: <a href="${base}.pdf">PDF</a> · <a href="${base}.png">PNG</a>` : '';
   const facs = Object.keys(d.subgroups || {});
-  fill($('fac'), facs.length ? facs.map(k => [k, FACTORS[k] || k]) : [['', 'No subgroup with ≥ 2 categories yet']]);
+  fill($('fac'), facs.length ? facs.map(k => [k, FACTORS[k] || k]) : [['', d.subgroups_hidden ? 'Subgroups: see the All evidence view' : 'No subgroup with ≥ 2 categories yet']]);
   const sg = d.subgroups && d.subgroups[$('fac').value];
-  if (!sg) { setEmpty($('sg'), '<div class="empty">Not enough trials per subgroup yet.</div>'); return; }
+  if (!sg) { setEmpty($('sg'), `<div class="empty">${d.subgroups_hidden ? 'Subgroup analyses are run across all categories together: switch to the <b>All</b> view to see them.' : 'Not enough trials per subgroup yet.'}</div>`); return; }
   const sr = sg.levels.map(l => poolRow(`${l.level.charAt(0).toUpperCase() + l.level.slice(1)} (k = ${l.k})`, l.est ? l : null, 'var(--lav)'));
   sr.push({ type: 'head', label: `Test for subgroup differences: p ${pfmt(sg.p_interaction)}` });
-  forestSVG($('sg'), sr, d.measure, d.favours_low);
+  forestSVG($('sg'), sr, d.measure, d.favours_low, d.linear);
 }
 $('cmp').querySelectorAll('button').forEach(b => b.onclick = () => { cmp = b.dataset.c; $('cmp').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
 ['ep', 'fac'].forEach(id => $(id).addEventListener('change', render));
-(async () => { D = await load(['map', 'forest']); $('maNote').textContent = prelimNote(D); render(); })();
+(async () => {
+  D = await load(['map', 'forest']);
+  $('maNote').textContent = VIEW === 'ambient' && D.scribes ? D.scribes.meta_note : prelimNote(D);
+  if (VIEW === 'ambient') { $('cmp').hidden = true; }
+  if (VIEW !== 'all') document.querySelector('.pagehead .lede').textContent = DOMAINS.length > 1 ? `${VIEWS[VIEW].label}: categories pooled, then each category separately.` : `${VIEWS[VIEW].label}: pooled estimates.`;
+  render();
+})();
 }
 </script>
 </body>
