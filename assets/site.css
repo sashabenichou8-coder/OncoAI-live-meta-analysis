@@ -229,3 +229,19 @@ html{scroll-padding-top:calc(var(--headh) + var(--lensh) + env(safe-area-inset-t
 table.eff td{vertical-align:top}table.eff td:first-child{display:table-cell;white-space:nowrap}table.eff td:nth-child(3){min-width:14em}
 @media(max-width:600px){table.eff thead{display:none}table.eff tr{display:block;padding:8px 0;border-bottom:1px solid var(--edge)}table.eff td{display:block!important;border:0;padding:2px 0}table.eff td:nth-child(4){font-size:12px;color:var(--mute)}}
 @media(max-width:420px){table.eff td:nth-child(4){display:block!important}}
+/* pathway map: organs unfold on hover */
+.mapfig a.node{cursor:pointer;transition:opacity .2s}
+.mapfig a.node circle{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.mapfig a.node:hover circle,.mapfig a.node.on circle{transform:scale(1.08)}
+.mapfig svg:has(a.node.on) a.node:not(.on){opacity:.45}
+.organs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease,opacity .25s;opacity:0}
+.organs.open{grid-template-rows:1fr;opacity:1}
+.organs-in{overflow:hidden}
+.og-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px 2px 8px;border-top:1px solid var(--edge);margin-top:8px;font-size:14px}
+.og-head span:not(.dot){color:var(--mute)}.og-head a{margin-left:auto;font-weight:600}
+.og-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:6px 22px;padding-bottom:4px}
+.og{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px}
+.og i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--w),color-mix(in srgb,var(--ink) 6%,transparent) var(--w))}
+.og b{text-align:right;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.organs,.mapfig a.node circle{transition:none}}
+.mapfig a.node:focus{outline:none}.mapfig a.node:focus-visible circle{stroke:var(--ink);stroke-width:2}

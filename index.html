@@ -38,6 +38,8 @@
   <div class="glass panel" style="margin-top:20px" id="mapPanel">
     <h3 id="mapTitle">Where the evidence sits along the care pathway</h3>
     <div class="mapfig" id="mapfig" role="img" aria-label="Number of included trials at each step of the care pathway"></div>
+    <div class="organs" id="organs" aria-live="polite"><div class="organs-in" id="organsIn"></div></div>
+    <p class="note" id="mapHint">Hover over a category (tap on a phone) to see the organs it covers.</p>
     <div id="themes" hidden></div>
   </div>
 </section>
@@ -106,7 +108,7 @@ const LEDE = {
       DOMAINS.forEach((d, i) => {
         const v = byDom[d[0]] || 0, col = `var(${d[2]})`, x = vertical ? 60 : (W / k) * (i + .5), y = vertical ? (H / k) * (i + .5) : H * .44;
         if (i < k - 1) s += `<line x1="${x}" y1="${y}" x2="${vertical ? 60 : (W / k) * (i + 1.5)}" y2="${vertical ? (H / k) * (i + 1.5) : y}" stroke="var(--faint)" stroke-width="2" stroke-dasharray="3 6"/>`;
-        s += `<a href="category.html#${d[3]}"><circle cx="${x}" cy="${y}" r="${r(v) + 8}" fill="${col}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r(v)}" fill="${col}" opacity="${v ? .9 : .35}"/>`;
+        s += `<a href="category.html#${d[3]}" data-s="${d[3]}" class="node"><circle cx="${x}" cy="${y}" r="${r(v) + 8}" fill="${col}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r(v)}" fill="${col}" opacity="${v ? .9 : .35}"/>`;
         if (vertical) { const tx = 60 + rMax + 22, fit = (W - tx - 6) / 7.6, two = d[1].length > fit && d[1].includes(' & ');
           s += `<text x="${tx}" y="${y - 2}" font-size="22" font-weight="800">${v}</text><text x="${tx}" y="${y + 18}" font-size="14" style="fill:var(--mute)">${two ? d[1].split(' & ').map((t, j) => `<tspan x="${tx}" dy="${j ? 17 : 0}">${esc(t)}${j ? '' : ' &amp;'}</tspan>`).join('') : esc(d[1])}</text>`; }
         else {
@@ -117,7 +119,30 @@ const LEDE = {
         if (v <= 1) s += `<text x="${vertical ? 60 + rMax + 22 : x}" y="${vertical ? y + 38 : H * .44 + rMax + 70}" ${vertical ? '' : 'text-anchor="middle"'} font-size="13" font-weight="700" style="fill:var(--coral)">evidence gap</text>`;
       });
       box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+      box.querySelectorAll('a.node').forEach(a => {
+        /* touch: first tap unfolds the organs, a second tap opens the category (state read at pointerdown, before the emulated mouse events) */
+        let touchFirst = false;
+        a.addEventListener('pointerdown', e => { touchFirst = e.pointerType !== 'mouse' && openSlug !== a.dataset.s; });
+        a.addEventListener('mouseenter', () => showOrgans(a.dataset.s));
+        a.addEventListener('focus', () => showOrgans(a.dataset.s));
+        a.addEventListener('click', e => { if (touchFirst) { e.preventDefault(); touchFirst = false; showOrgans(a.dataset.s); } });
+      });
+      if (openSlug) mark(openSlug);
     };
+    /* organs (or specialties) covered by each category: unfolds on hover, on tap for touch screens */
+    let openSlug = null, hideT = null;
+    const mark = sl => box.querySelectorAll('a.node').forEach(a => a.classList.toggle('on', a.dataset.s === sl));
+    const showOrgans = sl => {
+      clearTimeout(hideT); openSlug = sl; mark(sl);
+      const d = DOMAINS.find(x => x[3] === sl), ts = trials.filter(t => t.domain === d[0]);
+      const c = {}; ts.forEach(t => { const o = t.organ || 'Not specified'; c[o] = (c[o] || 0) + 1; });
+      const list = Object.entries(c).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...list.map(x => x[1]));
+      $('organsIn').innerHTML = `<div class="og-head"><span class="dot" style="background:${DCOL[d[0]]}"></span><b>${esc(d[1])}</b><span>${ts.length} ${ts.length === 1 ? 'trial' : 'trials'} · ${sl === 'scribes' ? 'specialties' : 'organs'}</span><a href="category.html#${sl}">Open category →</a></div>`
+        + (list.length ? `<div class="og-list">${list.map(([o, n]) => `<div class="og"><span>${esc(o)}</span><i style="--w:${100 * n / mx}%;--c:${DCOL[d[0]]}"></i><b>${n}</b></div>`).join('')}</div>` : '<p class="note">No trial yet.</p>');
+      $('organs').classList.add('open'); $('mapHint').hidden = true;
+    };
+    $('mapPanel').addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) hideT = setTimeout(() => { $('organs').classList.remove('open'); openSlug = null; mark(null); $('mapHint').hidden = false; }, 350); });
+    $('organs').addEventListener('mouseenter', () => clearTimeout(hideT));
     new ResizeObserver(draw).observe(box);
   }
   if (single) {

@@ -245,7 +245,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Multispecialty outpatient"
   },
   {
    "pmid": "43077293",
@@ -273,7 +274,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Multispecialty outpatient"
   },
   {
    "pmid": "41935758",
@@ -301,7 +303,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Orthopaedic surgery"
   },
   {
    "pmid": "42150962",
@@ -329,7 +332,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Internal medicine"
   },
   {
    "pmid": "41852979",
@@ -357,7 +361,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "adjudicated"
+   "screening": "adjudicated",
+   "organ": "Emergency medicine"
   },
   {
    "pmid": "41671532",
@@ -385,7 +390,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": true,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Oncology"
   },
   {
    "pmid": "41625485",
@@ -413,7 +419,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Multispecialty outpatient"
   },
   {
    "pmid": "40097146",
@@ -441,7 +448,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Primary care"
   },
   {
    "pmid": "40691284",
@@ -469,7 +477,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "adjudicated"
+   "screening": "adjudicated",
+   "organ": "Anaesthesiology"
   },
   {
    "pmid": "41497288",
@@ -497,7 +506,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Multispecialty outpatient"
   },
   {
    "pmid": "40675605",
@@ -525,7 +535,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Paediatrics"
   },
   {
    "pmid": "40178837",
@@ -553,7 +564,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "adjudicated"
+   "screening": "adjudicated",
+   "organ": "Ophthalmology"
   },
   {
    "pmid": "40896303",
@@ -581,7 +593,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Primary care"
   },
   {
    "pmid": "38619840",
@@ -609,7 +622,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "both"
+   "screening": "both",
+   "organ": "Primary care"
   },
   {
    "pmid": "37428547",
@@ -637,7 +651,8 @@
    "in_meta": false,
    "preprint": false,
    "oncology": false,
-   "screening": "adjudicated"
+   "screening": "adjudicated",
+   "organ": "Mental health"
   }
  ]
 }

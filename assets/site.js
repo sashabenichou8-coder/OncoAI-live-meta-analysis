@@ -62,7 +62,7 @@ function chrome(current) {
   if (VIEW !== 'all') document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('.lens')) return;
     const href = a.getAttribute('href'); if (!href || !/^[a-z-]+\.html(#.*)?$/.test(href)) return;
-    if (a.namespaceURI === 'http://www.w3.org/2000/svg') { e.preventDefault(); location.href = vurl(href); } else a.setAttribute('href', vurl(href));
+    a.setAttribute('href', vurl(href)); /* works for HTML and SVG links; lets page handlers still cancel the click */
   }, true);
   h.querySelectorAll('.lens a').forEach(a => a.onclick = e => {
     e.preventDefault(); const v = a.dataset.v; if (v === VIEW) return; store.set('oa-view', v);
